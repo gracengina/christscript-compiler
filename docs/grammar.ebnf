@@ -1,0 +1,25 @@
+program       ::= global_decl* scene_decl+ EOF ;
+global_decl   ::= ("character" | "location") IDENTIFIER ";" ;
+scene_decl    ::= "scene" IDENTIFIER "at" IDENTIFIER block ;
+
+block         ::= "{" statement* "}" ;
+statement     ::= var_decl | assign_stmt | speak_stmt | move_stmt | if_stmt | repeat_stmt ;
+
+var_decl      ::= "Christ" IDENTIFIER ":" type "=" expr ";" ;
+type          ::= "int" | "text" | "bool" ;
+assign_stmt   ::= IDENTIFIER "=" expr ";" ;
+speak_stmt    ::= "speak" IDENTIFIER "," expr ";" ;
+move_stmt     ::= "move" IDENTIFIER "to" IDENTIFIER ";" ;
+if_stmt       ::= "if" expr block ( "else" block )? ;
+repeat_stmt   ::= "repeat" expr block ;
+
+(* Expressions: lowest to highest precedence *)
+expr          ::= or_expr ;
+or_expr       ::= and_expr ( "or" and_expr )* ;
+and_expr      ::= eq_expr ( "and" eq_expr )* ;
+eq_expr       ::= rel_expr ( ("==" | "!=") rel_expr )* ;
+rel_expr      ::= add_expr ( ("<" | "<=" | ">" | ">=") add_expr )* ;
+add_expr      ::= mul_expr ( ("+" | "-") mul_expr )* ;
+mul_expr      ::= unary_expr ( ("*" | "/") unary_expr )* ;
+unary_expr    ::= ("not" | "-") unary_expr | primary ;
+primary       ::= INT_LITERAL | TEXT_LITERAL | "true" | "false" | IDENTIFIER | "(" expr ")" ;

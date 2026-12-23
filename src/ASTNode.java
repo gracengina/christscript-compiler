@@ -1,0 +1,108 @@
+import java.util.List;
+
+public interface ASTNode {
+    void print(String indent);
+
+    record GlobalDecl(String kind, String name, int line, int col) implements ASTNode {
+        public void print(String i) { System.out.println(i + "GlobalDecl(" + kind + " " + name + ")"); }
+    }
+
+    record SceneDecl(String name, String location, Block body, int line, int col) implements ASTNode {
+        public void print(String i) {
+            System.out.println(i + "Scene(" + name + " at " + location + ")");
+            body.print(i + "  ");
+        }
+    }
+
+    record Program(List<GlobalDecl> globals, List<SceneDecl> scenes) implements ASTNode {
+        public void print(String i) {
+            System.out.println(i + "Program");
+            globals.forEach(g -> g.print(i + "  "));
+            scenes.forEach(s -> s.print(i + "  "));
+        }
+    }
+
+    // Statements
+    interface Stmt extends ASTNode {}
+
+    record Block(List<Stmt> stmts, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "Block");
+            stmts.forEach(s -> s.print(i + "  "));
+        }
+    }
+
+    record VarDecl(String name, String type, Expr init, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "VarDecl(Christ " + name + ": " + type + ")");
+            init.print(i + "  ");
+        }
+    }
+
+    record AssignStmt(String name, Expr value, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "Assign(" + name + ")");
+            value.print(i + "  ");
+        }
+    }
+
+    record SpeakStmt(String character, Expr message, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "Speak(" + character + ")");
+            message.print(i + "  ");
+        }
+    }
+
+    record MoveStmt(String character, String location, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "Move(" + character + " -> " + location + ")");
+        }
+    }
+
+    record IfStmt(Expr cond, Block thenBranch, Block elseBranch, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "If");
+            cond.print(i + "  cond: ");
+            thenBranch.print(i + "  then: ");
+            if (elseBranch != null) elseBranch.print(i + "  else: ");
+        }
+    }
+
+    record RepeatStmt(Expr count, Block body, int line, int col) implements Stmt {
+        public void print(String i) {
+            System.out.println(i + "Repeat");
+            count.print(i + "  count: ");
+            body.print(i + "  ");
+        }
+    }
+
+    // Expressions
+    interface Expr extends ASTNode {}
+
+    record BinaryExpr(Expr left, String op, Expr right, int line, int col) implements Expr {
+        public void print(String i) {
+            System.out.println(i + "Binary(" + op + ")");
+            left.print(i + "  ");
+            right.print(i + "  ");
+        }
+    }
+
+    record UnaryExpr(String op, Expr operand, int line, int col) implements Expr {
+        public void print(String i) {
+            System.out.println(i + "Unary(" + op + ")");
+            operand.print(i + "  ");
+        }
+    }
+
+    record LiteralExpr(String type, String value, int line, int col) implements Expr {
+        public void print(String i) {
+            System.out.println(i + "Literal(" + type + ": " + value + ")");
+        }
+    }
+
+    record VarExpr(String name, int line, int col) implements Expr {
+        public void print(String i) {
+            System.out.println(i + "Var(" + name + ")");
+        }
+    }
+}

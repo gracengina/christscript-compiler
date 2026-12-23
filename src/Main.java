@@ -12,17 +12,20 @@ public class Main {
         Lexer lexer = new Lexer(source);
         lexer.tokenize();
 
-        System.out.println("=== TOKENS ===");
-        for (Token t : lexer.tokens) {
-            System.out.println(t);
-        }
-
         if (!lexer.errors.isEmpty()) {
-            System.out.println("\n=== ERRORS ===");
-            for (String err : lexer.errors) {
-                System.err.println(err);
-            }
+            lexer.errors.forEach(System.err::println);
             System.exit(1);
         }
+
+        Parser parser = new Parser(lexer.tokens);
+        ASTNode.Program program = parser.parse();
+
+        if (!parser.errors.isEmpty()) {
+            parser.errors.forEach(System.err::println);
+            System.exit(1);
+        }
+
+        System.out.println(" AST ");
+        program.print("");
     }
 }
