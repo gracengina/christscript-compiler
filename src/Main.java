@@ -11,7 +11,6 @@ public class Main {
         String source = Files.readString(Paths.get(args[0]));
         Lexer lexer = new Lexer(source);
         lexer.tokenize();
-
         if (!lexer.errors.isEmpty()) {
             lexer.errors.forEach(System.err::println);
             System.exit(1);
@@ -19,13 +18,22 @@ public class Main {
 
         Parser parser = new Parser(lexer.tokens);
         ASTNode.Program program = parser.parse();
-
         if (!parser.errors.isEmpty()) {
             parser.errors.forEach(System.err::println);
             System.exit(1);
         }
 
-        System.out.println(" AST ");
+        SemanticAnalyzer analyzer = new SemanticAnalyzer();
+        analyzer.analyze(program);
+        if (!analyzer.errors.isEmpty()) {
+            analyzer.errors.forEach(System.err::println);
+            System.exit(1);
+        }
+
+        System.out.println("=== GLOBAL SYMBOL TABLE ===");
+        analyzer.symtab.globals.forEach((k, v) -> System.out.println("  " + v + " -> " + k));
+
+        System.out.println("\n=== VALIDATED AST ===");
         program.print("");
     }
 }
