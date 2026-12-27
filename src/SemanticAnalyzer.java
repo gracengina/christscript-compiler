@@ -87,12 +87,14 @@ public class SemanticAnalyzer {
             String countType = checkExpr(r.count());
             if (!countType.equals("error") && !countType.equals("int")) {
                 error(r.line(), r.col(), "repeat count must be of type int, got " + countType);
-            } else if (isNegativeLiteral(r.count())) {
-                error(r.line(), r.col(), "repeat count cannot be negative");
+            } else {
+                Integer constCount = evalConstInt(r.count());
+                if (constCount != null && constCount < 0) {
+                    error(r.line(), r.col(), "repeat count cannot be negative (evaluates to " + constCount + ")");
+                }
             }
-            checkBlock(r.body());
+            checkBlock(r.body());}
         }
-    }
 
     private String checkExpr(ASTNode.Expr expr) {
         String type = "error";
@@ -122,10 +124,14 @@ public class SemanticAnalyzer {
                     case "+", "-", "*", "/" -> {
                         if (lt.equals("int") && rt.equals("int")) {
                             type = "int";
-                            if (b.op().equals("/") && isZeroLiteral(b.right())) {
-                                error(b.line(), b.col(), "Compile-time division by zero");
+                            if (b.op().equals("/")) {
+                                Integer divisor = evalConstInt(b.right());
+                                if (divisor != null && divisor == 0) {
+                                    error(b.line(), b.col(), "Compile-time division by zero");
+                                }
                             }
-                        } else error(b.line(), b.col(), "Operator '" + b.op() + "' requires int operands, got " + lt + " and " + rt);
+                        } else {error(b.line(), b.col(), "Operator '" + b.op() + "' requires int operands, got " + lt + " and " + rt);
+                        }
                     }
                     case "<", "<=", ">", ">=" -> {
                         if (lt.equals("int") && rt.equals("int")) type = "bool";
@@ -146,16 +152,34 @@ public class SemanticAnalyzer {
         return type;
     }
 
-    private boolean isZeroLiteral(ASTNode.Expr e) {
-        return e instanceof ASTNode.LiteralExpr l && l.type().equals("int") && l.value().equals("0");
-    }
-
-    private boolean isNegativeLiteral(ASTNode.Expr e) {
-        return e instanceof ASTNode.UnaryExpr u && u.op().equals("-") &&
-                u.operand() instanceof ASTNode.LiteralExpr l && l.type().equals("int") && !l.value().equals("0");
-    }
-
     private void error(int line, int col, String msg) {
         errors.add(String.format("[SEMANTIC ERROR] Line %d, Col %d: %s", line, col, msg));
+    }
+
+    private Integer evalConstInt(ASTNode.Expr e) {
+        if (e instanceof ASTNode.LiteralExpr l && l.type().equals("int")) {
+            try {
+                return Integer.parseInt(l.value());
+            } catch (NumberFormatException ex) {
+                return null;
+            }
+        }
+        if (e instanceof ASTNode.UnaryExpr u && u.op().equals("-")) {
+            Integer val = evalConstInt(u.operand());
+            return val == null ? null : -val;
+        }
+        if (e instanceof ASTNode.BinaryExpr b) {
+            Integer left = evalConstInt(b.left());
+            Integer right = evalConstInt(b.right());
+            if (left == null || right == null) return null;
+            return switch (b.op()) {
+                case "+" -> left + right;
+                case "-" -> left - right;
+                case "*" -> left * right;
+                case "/" -> right == 0 ? null : left / right;
+                default -> null;
+            };
+        }
+        return null;
     }
 }

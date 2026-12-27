@@ -62,22 +62,32 @@ public interface ASTNode {
     record IfStmt(Expr cond, Block thenBranch, Block elseBranch, int line, int col) implements Stmt {
         public void print(String i) {
             System.out.println(i + "If");
-            cond.print(i + "  cond: ");
-            thenBranch.print(i + "  then: ");
-            if (elseBranch != null) elseBranch.print(i + "  else: ");
+            System.out.println(i + "  cond:");
+            cond.print(i + "    ");
+            System.out.println(i + "  then:");
+            thenBranch.print(i + "    ");
+            if (elseBranch != null) {
+                System.out.println(i + "  else:");
+                elseBranch.print(i + "    ");
+            }
         }
     }
 
     record RepeatStmt(Expr count, Block body, int line, int col) implements Stmt {
         public void print(String i) {
             System.out.println(i + "Repeat");
-            count.print(i + "  count: ");
-            body.print(i + "  ");
+            System.out.println(i + "  count:");
+            count.print(i + "    ");
+            System.out.println(i + "  body:");
+            body.print(i + "    ");
         }
     }
 
     // Expressions
-    interface Expr extends ASTNode {}
+    interface Expr extends ASTNode {
+        int line();
+        int col();
+    }
 
     record BinaryExpr(Expr left, String op, Expr right, int line, int col) implements Expr {
         public void print(String i) {

@@ -115,6 +115,12 @@ public class Lexer {
         }
 
         String num = source.substring(start, pos);
+        try {
+            Integer.parseInt(num);
+        } catch (NumberFormatException e) {
+            addError(startLine, startCol, "Integer literal '" + num + "' exceeds 32-bit signed int range");
+            return;
+        }
         tokens.add(new Token(TokenType.INT_LITERAL, num, startLine, startCol));
     }
 

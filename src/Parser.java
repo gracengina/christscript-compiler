@@ -217,6 +217,7 @@ public class Parser {
     }
 
     private void synchronize() {
+        if (check(TokenType.RBRACE) || isAtEnd()) return;
         advance();
         while (!isAtEnd()) {
             if (previous().type == TokenType.SEMICOLON) return;

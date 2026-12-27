@@ -29,8 +29,8 @@ public class Main {
             System.exit(1);
         }
 
-        System.out.println("\n AST ");
-        System.out.println(program);
+        System.out.println("\nAST ");
+        program.print("");
 
         SemanticAnalyzer analyzer = new SemanticAnalyzer();
         analyzer.analyze(program);
@@ -43,11 +43,20 @@ public class Main {
         System.out.println("\n SYMBOL TABLE (GLOBALS) ");
         System.out.println(analyzer.symtab.globals);
 
-        System.out.println("\n ANNOTATED EXPRESSION TYPES ");
-        analyzer.exprTypes.forEach((expr, type) ->
-            System.out.println(expr.getClass().getSimpleName() + " : " + type)
-        );
-
+        System.out.println("\nANNOTATED EXPRESSION TYPES");
+        analyzer.exprTypes.entrySet().stream()
+            .sorted(java.util.Comparator
+                .comparingInt((java.util.Map.Entry<ASTNode.Expr, String> e) -> e.getKey().line())
+                .thenComparingInt(e -> e.getKey().col()))
+            .forEach(e -> {
+                ASTNode.Expr expr = e.getKey();
+                System.out.printf("Line %2d, Col %2d | %-11s %-20s : %s%n",
+                    expr.line(),
+                    expr.col(),
+                    expr.getClass().getSimpleName(),
+                    "(" + describeExpr(expr) + ")",
+                    e.getValue());
+    });
         IRGenerator ir = new IRGenerator();
         ir.generate(program);
 
@@ -55,5 +64,26 @@ public class Main {
         for (String line : ir.code) {
             System.out.println(line);
         }
+    }
+    private static String describeExpr(ASTNode.Expr e) {
+        if (e instanceof ASTNode.LiteralExpr l) {
+            return l.type().equals("text") ? "\"" + l.value() + "\"" : l.value();
+        }
+        if (e instanceof ASTNode.VarExpr v) {
+            return v.name();
+        }
+        if (e instanceof ASTNode.UnaryExpr u) {
+            String inner = describeExpr(u.operand());
+            if (u.operand() instanceof ASTNode.BinaryExpr) inner = "(" + inner + ")";
+            return u.op() + " " + inner;
+        }
+        if (e instanceof ASTNode.BinaryExpr b) {
+            String left = describeExpr(b.left());
+            String right = describeExpr(b.right());
+            if (b.left() instanceof ASTNode.BinaryExpr) left = "(" + left + ")";
+            if (b.right() instanceof ASTNode.BinaryExpr) right = "(" + right + ")";
+            return left + " " + b.op() + " " + right;
+        }
+        return "";
     }
 }
