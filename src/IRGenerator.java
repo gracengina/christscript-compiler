@@ -84,13 +84,31 @@ public class IRGenerator {
         } else if (expr instanceof ASTNode.BinaryExpr b) {
             String left = genExpr(b.left());
             String right = genExpr(b.right());
+
+            // Original Improvement: Constant folding for integer literals
+            if (isIntLiteral(left) && isIntLiteral(right)) {
+                int l = Integer.parseInt(left);
+                int r = Integer.parseInt(right);
+                Integer folded = switch (b.op()) {
+                    case "+" -> l + r;
+                    case "-" -> l - r;
+                    case "*" -> l * r;
+                    case "/" -> (r != 0) ? l / r : null;
+                    default -> null;
+                };
+                if (folded != null) return String.valueOf(folded);
+            }
+
             if (b.op().equals("/")) {
-                emit("CHECK_NONZERO " + right); // runtime check marker
+                emit("CHECK_NONZERO " + right);
             }
             String t = newTemp();
             emit(t + " = " + left + " " + b.op() + " " + right);
             return t;
-        }
-        return "";
+    }
+    return "";
+}
+    private boolean isIntLiteral(String s) {
+        return s.matches("-?\\d+");
     }
 }
