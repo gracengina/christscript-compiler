@@ -168,12 +168,12 @@ scene TeachingsAndMiracles at Hillside {
     Christ loaves: int = 5;
     Christ fish: int = 2;
     Christ menFed: int = 5000;
-    Christ basketsLeft: int = 12;
     Christ totalItems: int = loaves + fish;
     if totalItems > 0 and menFed >= 5000 {
         speak Jesus, "Give thanks and distribute the food.";
         loaves = 0;
         fish = 0;
+        Christ basketsLeft: int = 12;
         repeat basketsLeft {
             speak Disciples, "Collecting a basket of leftovers.";
         }

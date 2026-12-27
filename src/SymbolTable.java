@@ -15,10 +15,12 @@ public class SymbolTable {
 
     public void enterScope() {
         scopes.push(new LinkedHashMap<>());
+        System.out.println("  [SCOPE ENTER] depth=" + scopes.size());
     }
 
     public void exitScope() {
-        if (!scopes.isEmpty()) scopes.pop();
+        System.out.println("  [SCOPE EXIT]  depth=" + scopes.size() + " -> " + scopes.peek());
+        scopes.pop();
     }
 
     public boolean defineLocal(String name, String type) {
