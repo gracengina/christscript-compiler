@@ -30,10 +30,12 @@ public class Main {
             System.exit(1);
         }
 
-        System.out.println("=== GLOBAL SYMBOL TABLE ===");
-        analyzer.symtab.globals.forEach((k, v) -> System.out.println("  " + v + " -> " + k));
+        IRGenerator ir = new IRGenerator();
+        ir.generate(program);
 
-        System.out.println("\n=== VALIDATED AST ===");
-        program.print("");
+        System.out.println(" THREE-ADDRESS CODE (IR) ");
+        for (String line : ir.code) {
+            System.out.println(line);
+        }
     }
 }
