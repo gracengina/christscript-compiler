@@ -165,8 +165,8 @@ scene TeachingsAndMiracles at Hillside {
     speak Jesus, "Get up, take your mat, and go home.";
 
     move Jesus to Bethsaida;
-    Christ loaves: int = 0;
-    Christ fish: int = 0;
+    Christ loaves: int = 5;
+    Christ fish: int = 2;
     Christ menFed: int = 5000;
     Christ basketsLeft: int = 12;
     Christ totalItems: int = loaves + fish;
@@ -176,7 +176,6 @@ scene TeachingsAndMiracles at Hillside {
         fish = 0;
         repeat basketsLeft {
             speak Disciples, "Collecting a basket of leftovers.";
-        
         }
     }
 }
