@@ -165,19 +165,21 @@ scene TeachingsAndMiracles at Hillside {
     speak Jesus, "Get up, take your mat, and go home.";
 
     move Jesus to Bethsaida;
-    Christ loaves: int = 5;
-    Christ fish: int = 2;
+    Christ loaves: int = 0;
+    Christ fish: int = 0;
     Christ menFed: int = 5000;
     Christ basketsLeft: int = 12;
     Christ totalItems: int = loaves + fish;
     if totalItems > 0 and menFed >= 5000 {
         speak Jesus, "Give thanks and distribute the food.";
+        loaves = 0;
+        fish = 0;
         repeat basketsLeft {
             speak Disciples, "Collecting a basket of leftovers.";
+        
         }
     }
 }
-
 scene StormAndLazarus at Boat {
     Christ stormActive: bool = true;
     move Disciples to Boat;

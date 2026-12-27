@@ -1,5 +1,5 @@
 public enum TokenType {
-    // Keywords (19 total)
+    // Keywords
     CHARACTER, LOCATION, SCENE, AT, CHRIST,
     INT, TEXT, BOOL,
     SPEAK, MOVE, TO,

@@ -8,13 +8,14 @@ public class Lexer {
     private final int length;
     private int pos = 0;
     private int line = 1;
-    private int col = 1;
+    private int col = 1; //Tracks the position for error messages
 
     public final List<Token> tokens = new ArrayList<>();
     public final List<String> errors = new ArrayList<>();
 
     private static final Map<String, TokenType> KEYWORDS = new HashMap<>();
     static {
+        //Reads sourec text one character at a time and turns it into a list of tokens 
         KEYWORDS.put("character", TokenType.CHARACTER);
         KEYWORDS.put("location",  TokenType.LOCATION);
         KEYWORDS.put("scene",     TokenType.SCENE);
@@ -35,7 +36,7 @@ public class Lexer {
         KEYWORDS.put("or",        TokenType.OR);
         KEYWORDS.put("not",       TokenType.NOT);
     }
-
+//Source is the whole program as one string
     public Lexer(String source) {
         this.source = source;
         this.length = source.length();
@@ -43,33 +44,33 @@ public class Lexer {
 
     public List<Token> tokenize() {
         while (!isAtEnd()) {
-            char c = peek();
+            char c = peek(); //peak looks ahead without consuming
 
-            // 1. Whitespace
+            // Whitespace, tabs and newlines are skipped
             if (c == ' ' || c == '\t' || c == '\r') {
                 advance();
             } else if (c == '\n') {
-                advanceLine();
+                advanceLine();//Moves to the next Line
             }
-            // 2. Comments (// to end of line)
-            else if (c == '/' && peekNext() == '/') {
+            // Skips the rest of the line
+            else if (c == '/' && peekNext() == '/') {// PeekNext looks ahead without consuming
                 while (!isAtEnd() && peek() != '\n') {
-                    advance();
+                    advance();//Consumes a character and moves the colum
                 }
             }
-            // 3. Identifiers & Keywords
+            // Identifiers & Keywords since a leeter or _ starts a word
             else if (isLetter(c) || c == '_') {
                 scanIdentifierOrKeyword();
             }
-            // 4. Integer literals
+            // Integer literals
             else if (isDigit(c)) {
                 scanNumber();
             }
-            // 5. Text literals
+            // Text literals since " starts a string
             else if (c == '"') {
                 scanString();
             }
-            // 6. Operators & Delimiters
+            // Operators & Delimiters
             else {
                 scanOperatorOrDelimiter();
             }
@@ -79,6 +80,7 @@ public class Lexer {
         return tokens;
     }
 
+    //Reads whole word first then checks the map
     private void scanIdentifierOrKeyword() {
         int start = pos;
         int startLine = line;
@@ -102,7 +104,7 @@ public class Lexer {
             advance();
         }
 
-        // Spec: contiguous digit sequence followed by letters or underscores is invalid
+        // Contiguous digit sequence followed by letters or underscores is invalid
         if (!isAtEnd() && (isLetter(peek()) || peek() == '_')) {
             while (!isAtEnd() && (isAlphaNumeric(peek()) || peek() == '_')) {
                 advance();
@@ -116,20 +118,31 @@ public class Lexer {
         tokens.add(new Token(TokenType.INT_LITERAL, num, startLine, startCol));
     }
 
-    private void scanString() {
+private void scanString() {
         int startLine = line;
         int startCol = col;
         advance(); // consume opening quote
 
         StringBuilder sb = new StringBuilder();
+        boolean hadInvalidEscape = false;
+
         while (!isAtEnd() && peek() != '"' && peek() != '\n') {
+            int escLine = line;
+            int escCol = col;
             char c = advance();
-            if (c == '\\' && !isAtEnd()) {
+
+            if (c == '\\') {
+                if (isAtEnd() || peek() == '\n') {
+                    addError(startLine, startCol, "Unterminated string literal");
+                    return;
+                }
                 char next = peek();
                 if (next == '"' || next == '\\') {
                     sb.append(advance());
                 } else {
-                    sb.append(c);
+                    advance(); // consume the invalid escaped character
+                    addError(escLine, escCol, "Invalid escape sequence '\\" + next + "'");
+                    hadInvalidEscape = true;
                 }
             } else {
                 sb.append(c);
@@ -142,7 +155,9 @@ public class Lexer {
         }
 
         advance(); // consume closing quote
-        tokens.add(new Token(TokenType.TEXT_LITERAL, sb.toString(), startLine, startCol));
+        if (!hadInvalidEscape) {
+            tokens.add(new Token(TokenType.TEXT_LITERAL, sb.toString(), startLine, startCol));
+        }
     }
 
     private void scanOperatorOrDelimiter() {
@@ -162,7 +177,7 @@ public class Lexer {
             case ')': addToken(TokenType.RPAREN, ")", startLine, startCol); break;
             case '{': addToken(TokenType.LBRACE, "{", startLine, startCol); break;
             case '}': addToken(TokenType.RBRACE, "}", startLine, startCol); break;
-            case '=':
+            case '=': //= to look one character ahead
                 if (match('=')) addToken(TokenType.EQ, "==", startLine, startCol);
                 else addToken(TokenType.ASSIGN, "=", startLine, startCol);
                 break;
@@ -183,11 +198,11 @@ public class Lexer {
                 break;
         }
     }
-
+    //AddToken records results
     private void addToken(TokenType type, String lexeme, int l, int c) {
         tokens.add(new Token(type, lexeme, l, c));
     }
-
+    //Records results
     private void addError(int l, int c, String msg) {
         errors.add(String.format("[LEXICAL ERROR] Line %d, Col %d: %s", l, c, msg));
     }
