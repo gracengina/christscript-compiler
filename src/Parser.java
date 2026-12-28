@@ -5,7 +5,9 @@ public class Parser {
     private int current = 0;
     public final List<String> errors = new ArrayList<>();
 
-    private static class ParseError extends RuntimeException {}
+    private static class ParseError extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+    }
 
     public Parser(List<Token> tokens) {
         this.tokens = tokens;
@@ -21,13 +23,13 @@ public class Parser {
                 Token name = consume(TokenType.IDENTIFIER, "Expected identifier after '" + kw.lexeme + "'");
                 consume(TokenType.SEMICOLON, "Expected ';' after global declaration");
                 globals.add(new ASTNode.GlobalDecl(kw.lexeme, name.lexeme, kw.line, kw.column));
-            } catch (ParseError e) { synchronize(); }
+            } catch (ParseError e) { synchronizeTopLevel(); }
         }
 
         while (!isAtEnd()) {
             try {
                 scenes.add(parseScene());
-            } catch (ParseError e) { synchronize(); }
+            } catch (ParseError e) { synchronizeTopLevel(); }
         }
 
         if (scenes.isEmpty() && errors.isEmpty()) {
@@ -72,10 +74,11 @@ public class Parser {
     private ASTNode.Stmt parseVarDecl(Token kw) {
         Token name = consume(TokenType.IDENTIFIER, "Expected variable name after 'Christ'");
         consume(TokenType.COLON, "Expected ':' after variable name");
-        Token typeTok = advance();
+        Token typeTok = peek();
         if (typeTok.type != TokenType.INT && typeTok.type != TokenType.TEXT && typeTok.type != TokenType.BOOL) {
             throw error(typeTok, "Expected type 'int', 'text', or 'bool'");
         }
+        advance();
         consume(TokenType.ASSIGN, "Expected '=' for mandatory initialization");
         ASTNode.Expr init = parseOr();
         consume(TokenType.SEMICOLON, "Expected ';' after variable declaration");
@@ -216,13 +219,31 @@ public class Parser {
         return new ParseError();
     }
 
+private void synchronizeTopLevel() {
+        if (isAtEnd()) return;
+        advance(); // always make progress, even on stray '}'
+        while (!isAtEnd()) {
+            if (previous().type == TokenType.SEMICOLON) return;
+            switch (peek().type) {
+                case CHARACTER, LOCATION, SCENE -> { return; }
+                default -> advance();
+            }
+        }
+    }
+
     private void synchronize() {
-        if (check(TokenType.RBRACE) || isAtEnd()) return;
+        if (isAtEnd()) return;
+        // Already at the start of the next statement or the end of the block:
+        // skipping it would cause a second, misleading error.
+        switch (peek().type) {
+            case CHRIST, SPEAK, MOVE, IF, REPEAT, RBRACE -> { return; }
+            default -> { }
+        }
         advance();
         while (!isAtEnd()) {
             if (previous().type == TokenType.SEMICOLON) return;
             switch (peek().type) {
-                case SCENE, CHRIST, SPEAK, MOVE, IF, REPEAT, RBRACE -> { return; }
+                case SCENE, CHRIST, SPEAK, MOVE, IF, REPEAT, IDENTIFIER, RBRACE -> { return; }
                 default -> advance();
             }
         }

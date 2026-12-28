@@ -1,0 +1,92 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Jesus'
+[1:16] SEMICOLON    ';'
+[2:1] CHARACTER    'character'
+[2:11] IDENTIFIER   'Mary'
+[2:15] SEMICOLON    ';'
+[3:1] LOCATION     'location'
+[3:10] IDENTIFIER   'Cana'
+[3:14] SEMICOLON    ';'
+[5:1] SCENE        'scene'
+[5:7] IDENTIFIER   'ScopeTest'
+[5:17] AT           'at'
+[5:20] IDENTIFIER   'Cana'
+[5:25] LBRACE       '{'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'outer'
+[6:17] COLON        ':'
+[6:19] INT          'int'
+[6:23] ASSIGN       '='
+[6:25] INT_LITERAL  '1'
+[6:26] SEMICOLON    ';'
+[7:5] IF           'if'
+[7:8] IDENTIFIER   'outer'
+[7:14] GT           '>'
+[7:16] INT_LITERAL  '0'
+[7:18] LBRACE       '{'
+[8:9] CHRIST       'Christ'
+[8:16] IDENTIFIER   'inner'
+[8:21] COLON        ':'
+[8:23] INT          'int'
+[8:27] ASSIGN       '='
+[8:29] IDENTIFIER   'outer'
+[8:35] PLUS         '+'
+[8:37] INT_LITERAL  '1'
+[8:38] SEMICOLON    ';'
+[9:9] REPEAT       'repeat'
+[9:16] IDENTIFIER   'inner'
+[9:22] LBRACE       '{'
+[10:13] CHRIST       'Christ'
+[10:20] IDENTIFIER   'deepest'
+[10:27] COLON        ':'
+[10:29] BOOL         'bool'
+[10:34] ASSIGN       '='
+[10:36] TRUE         'true'
+[10:40] SEMICOLON    ';'
+[11:9] RBRACE       '}'
+[12:9] IDENTIFIER   'outer'
+[12:15] ASSIGN       '='
+[12:17] IDENTIFIER   'deepest'
+[12:24] SEMICOLON    ';'
+[13:5] RBRACE       '}'
+[14:5] IDENTIFIER   'outer'
+[14:11] ASSIGN       '='
+[14:13] IDENTIFIER   'inner'
+[14:18] SEMICOLON    ';'
+[15:1] RBRACE       '}'
+[16:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Jesus)
+  GlobalDecl(character Mary)
+  GlobalDecl(location Cana)
+  Scene(ScopeTest at Cana)
+    Block
+      VarDecl(Christ outer: int)
+        Literal(int: 1)
+      If
+        cond:
+          Binary(>)
+            Var(outer)
+            Literal(int: 0)
+        then:
+          Block
+            VarDecl(Christ inner: int)
+              Binary(+)
+                Var(outer)
+                Literal(int: 1)
+            Repeat
+              count:
+                Var(inner)
+              body:
+                Block
+                  VarDecl(Christ deepest: bool)
+                    Literal(bool: true)
+            Assign(outer)
+              Var(deepest)
+      Assign(outer)
+        Var(inner)
+[SEMANTIC ERROR] Line 12, Col 17: Undeclared variable 'deepest'
+[SEMANTIC ERROR] Line 14, Col 13: Undeclared variable 'inner'

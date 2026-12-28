@@ -1,0 +1,53 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'C'
+[1:12] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'L'
+[2:11] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'OverflowTest'
+[4:20] AT           'at'
+[4:23] IDENTIFIER   'L'
+[4:25] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'overflow'
+[5:20] COLON        ':'
+[5:22] INT          'int'
+[5:26] ASSIGN       '='
+[5:28] INT_LITERAL  '2147483647'
+[5:39] PLUS         '+'
+[5:41] INT_LITERAL  '1'
+[5:42] SEMICOLON    ';'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'minDivide'
+[6:21] COLON        ':'
+[6:23] INT          'int'
+[6:27] ASSIGN       '='
+[6:29] MINUS        '-'
+[6:30] INT_LITERAL  '2147483648'
+[6:41] SLASH        '/'
+[6:43] MINUS        '-'
+[6:44] INT_LITERAL  '1'
+[6:45] SEMICOLON    ';'
+[7:1] RBRACE       '}'
+[8:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character C)
+  GlobalDecl(location L)
+  Scene(OverflowTest at L)
+    Block
+      VarDecl(Christ overflow: int)
+        Binary(+)
+          Literal(int: 2147483647)
+          Literal(int: 1)
+      VarDecl(Christ minDivide: int)
+        Binary(/)
+          Unary(-)
+            Literal(int: 2147483648)
+          Unary(-)
+            Literal(int: 1)
+[SEMANTIC ERROR] Line 5, Col 39: Integer overflow in constant expression
+[SEMANTIC ERROR] Line 6, Col 41: Integer overflow in constant expression

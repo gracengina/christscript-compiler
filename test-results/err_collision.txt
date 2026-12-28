@@ -1,0 +1,41 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'x'
+[1:12] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'L'
+[2:11] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'CollisionTest'
+[4:21] AT           'at'
+[4:24] IDENTIFIER   'L'
+[4:26] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'x'
+[5:13] COLON        ':'
+[5:15] INT          'int'
+[5:19] ASSIGN       '='
+[5:21] INT_LITERAL  '1'
+[5:22] SEMICOLON    ';'
+[6:5] IDENTIFIER   'x'
+[6:7] ASSIGN       '='
+[6:9] IDENTIFIER   'x'
+[6:11] PLUS         '+'
+[6:13] INT_LITERAL  '1'
+[6:14] SEMICOLON    ';'
+[7:1] RBRACE       '}'
+[8:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character x)
+  GlobalDecl(location L)
+  Scene(CollisionTest at L)
+    Block
+      VarDecl(Christ x: int)
+        Literal(int: 1)
+      Assign(x)
+        Binary(+)
+          Var(x)
+          Literal(int: 1)
+[SEMANTIC ERROR] Line 5, Col 5: Variable 'x' cannot share a name with a global declaration

@@ -1,0 +1,103 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Person'
+[1:17] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'Square'
+[2:16] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'ShadowTest'
+[4:18] AT           'at'
+[4:21] IDENTIFIER   'Square'
+[4:28] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'x'
+[5:13] COLON        ':'
+[5:15] INT          'int'
+[5:19] ASSIGN       '='
+[5:21] INT_LITERAL  '7'
+[5:22] SEMICOLON    ';'
+[6:5] IF           'if'
+[6:8] TRUE         'true'
+[6:13] LBRACE       '{'
+[7:9] CHRIST       'Christ'
+[7:16] IDENTIFIER   'x'
+[7:17] COLON        ':'
+[7:19] INT          'int'
+[7:23] ASSIGN       '='
+[7:25] IDENTIFIER   'x'
+[7:26] SEMICOLON    ';'
+[8:5] RBRACE       '}'
+[9:5] IDENTIFIER   'x'
+[9:7] ASSIGN       '='
+[9:9] IDENTIFIER   'x'
+[9:11] PLUS         '+'
+[9:13] INT_LITERAL  '1'
+[9:14] SEMICOLON    ';'
+[10:1] RBRACE       '}'
+[11:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Person)
+  GlobalDecl(location Square)
+  Scene(ShadowTest at Square)
+    Block
+      VarDecl(Christ x: int)
+        Literal(int: 7)
+      If
+        cond:
+          Literal(bool: true)
+        then:
+          Block
+            VarDecl(Christ x: int)
+              Var(x)
+      Assign(x)
+        Binary(+)
+          Var(x)
+          Literal(int: 1)
+
+ SYMBOL TABLE (GLOBALS) 
+{Person=character, Square=location, ShadowTest=scene}
+
+ SYMBOL TABLE (LOCAL BINDINGS) 
+x -> int (scope=1, binding=1, ir=x$1$1)
+x -> int (scope=2, binding=2, ir=x$2$2)
+
+ANNOTATED AST
+Program
+  GlobalDecl(character Person)
+  GlobalDecl(location Square)
+  Scene(ShadowTest at Square)
+    Block
+      VarDecl(Christ x: int)
+        Literal(int: 7) : int
+      If
+        cond:
+          Literal(bool: true) : bool
+        then:
+          Block
+            VarDecl(Christ x: int)
+              Var(x) : int -> x$1$1
+      Assign(x)
+        Binary(+) : int
+          Var(x) : int -> x$1$1
+          Literal(int: 1) : int
+
+THREE-ADDRESS CODE (IR) 
+DECLARE_CHARACTER Person
+DECLARE_LOCATION Square
+SCENE_START ShadowTest AT Square
+SCOPE_ENTER
+DECL x$1$1 : int
+x$1$1 = 7
+IF_FALSE true GOTO L0
+SCOPE_ENTER
+DECL x$2$2 : int
+x$2$2 = x$1$1
+SCOPE_EXIT
+L0:
+t0 = x$1$1 + 1
+x$1$1 = t0
+SCOPE_EXIT
+SCENE_END ShadowTest

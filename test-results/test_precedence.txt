@@ -1,0 +1,153 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Jesus'
+[1:16] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'Cana'
+[2:14] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'MathCheck'
+[4:17] AT           'at'
+[4:20] IDENTIFIER   'Cana'
+[4:25] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'a'
+[5:13] COLON        ':'
+[5:15] INT          'int'
+[5:19] ASSIGN       '='
+[5:21] INT_LITERAL  '2'
+[5:23] PLUS         '+'
+[5:25] INT_LITERAL  '3'
+[5:27] STAR         '*'
+[5:29] INT_LITERAL  '4'
+[5:30] SEMICOLON    ';'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'b'
+[6:13] COLON        ':'
+[6:15] INT          'int'
+[6:19] ASSIGN       '='
+[6:21] LPAREN       '('
+[6:22] INT_LITERAL  '2'
+[6:24] PLUS         '+'
+[6:26] INT_LITERAL  '3'
+[6:27] RPAREN       ')'
+[6:29] STAR         '*'
+[6:31] INT_LITERAL  '4'
+[6:32] SEMICOLON    ';'
+[7:5] CHRIST       'Christ'
+[7:12] IDENTIFIER   'c'
+[7:13] COLON        ':'
+[7:15] INT          'int'
+[7:19] ASSIGN       '='
+[7:21] INT_LITERAL  '10'
+[7:24] MINUS        '-'
+[7:26] INT_LITERAL  '3'
+[7:28] MINUS        '-'
+[7:30] INT_LITERAL  '2'
+[7:31] SEMICOLON    ';'
+[8:5] CHRIST       'Christ'
+[8:12] IDENTIFIER   'd'
+[8:13] COLON        ':'
+[8:15] BOOL         'bool'
+[8:20] ASSIGN       '='
+[8:22] NOT          'not'
+[8:26] FALSE        'false'
+[8:32] AND          'and'
+[8:36] IDENTIFIER   'a'
+[8:38] GT           '>'
+[8:40] INT_LITERAL  '10'
+[8:42] SEMICOLON    ';'
+[9:1] RBRACE       '}'
+[9:2] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Jesus)
+  GlobalDecl(location Cana)
+  Scene(MathCheck at Cana)
+    Block
+      VarDecl(Christ a: int)
+        Binary(+)
+          Literal(int: 2)
+          Binary(*)
+            Literal(int: 3)
+            Literal(int: 4)
+      VarDecl(Christ b: int)
+        Binary(*)
+          Binary(+)
+            Literal(int: 2)
+            Literal(int: 3)
+          Literal(int: 4)
+      VarDecl(Christ c: int)
+        Binary(-)
+          Binary(-)
+            Literal(int: 10)
+            Literal(int: 3)
+          Literal(int: 2)
+      VarDecl(Christ d: bool)
+        Binary(and)
+          Unary(not)
+            Literal(bool: false)
+          Binary(>)
+            Var(a)
+            Literal(int: 10)
+
+ SYMBOL TABLE (GLOBALS) 
+{Jesus=character, Cana=location, MathCheck=scene}
+
+ SYMBOL TABLE (LOCAL BINDINGS) 
+a -> int (scope=1, binding=1, ir=a$1$1)
+b -> int (scope=1, binding=2, ir=b$1$2)
+c -> int (scope=1, binding=3, ir=c$1$3)
+d -> bool (scope=1, binding=4, ir=d$1$4)
+
+ANNOTATED AST
+Program
+  GlobalDecl(character Jesus)
+  GlobalDecl(location Cana)
+  Scene(MathCheck at Cana)
+    Block
+      VarDecl(Christ a: int)
+        Binary(+) : int
+          Literal(int: 2) : int
+          Binary(*) : int
+            Literal(int: 3) : int
+            Literal(int: 4) : int
+      VarDecl(Christ b: int)
+        Binary(*) : int
+          Binary(+) : int
+            Literal(int: 2) : int
+            Literal(int: 3) : int
+          Literal(int: 4) : int
+      VarDecl(Christ c: int)
+        Binary(-) : int
+          Binary(-) : int
+            Literal(int: 10) : int
+            Literal(int: 3) : int
+          Literal(int: 2) : int
+      VarDecl(Christ d: bool)
+        Binary(and) : bool
+          Unary(not) : bool
+            Literal(bool: false) : bool
+          Binary(>) : bool
+            Var(a) : int -> a$1$1
+            Literal(int: 10) : int
+
+THREE-ADDRESS CODE (IR) 
+DECLARE_CHARACTER Jesus
+DECLARE_LOCATION Cana
+SCENE_START MathCheck AT Cana
+SCOPE_ENTER
+DECL a$1$1 : int
+a$1$1 = 14
+DECL b$1$2 : int
+b$1$2 = 20
+DECL c$1$3 : int
+c$1$3 = 5
+t0 = not false
+t1 = a$1$1 > 10
+t2 = t0 and t1
+DECL d$1$4 : bool
+d$1$4 = t2
+SCOPE_EXIT
+SCENE_END MathCheck

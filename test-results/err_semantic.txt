@@ -1,0 +1,68 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Mary'
+[1:15] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'Nazareth'
+[2:18] SEMICOLON    ';'
+[3:1] SCENE        'scene'
+[3:7] IDENTIFIER   'Mary'
+[3:12] AT           'at'
+[3:15] IDENTIFIER   'Nowhere'
+[3:23] LBRACE       '{'
+[4:5] CHRIST       'Christ'
+[4:12] IDENTIFIER   'x'
+[4:13] COLON        ':'
+[4:15] INT          'int'
+[4:19] ASSIGN       '='
+[4:21] TEXT_LITERAL 'hello'
+[4:28] SEMICOLON    ';'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'y'
+[5:13] COLON        ':'
+[5:15] INT          'int'
+[5:19] ASSIGN       '='
+[5:21] INT_LITERAL  '10'
+[5:24] SLASH        '/'
+[5:26] INT_LITERAL  '0'
+[5:27] SEMICOLON    ';'
+[6:5] SPEAK        'speak'
+[6:11] IDENTIFIER   'Unknown'
+[6:18] COMMA        ','
+[6:20] INT_LITERAL  '123'
+[6:23] SEMICOLON    ';'
+[7:5] REPEAT       'repeat'
+[7:12] MINUS        '-'
+[7:13] INT_LITERAL  '3'
+[7:15] LBRACE       '{'
+[7:17] RBRACE       '}'
+[8:1] RBRACE       '}'
+[8:2] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Mary)
+  GlobalDecl(location Nazareth)
+  Scene(Mary at Nowhere)
+    Block
+      VarDecl(Christ x: int)
+        Literal(text: hello)
+      VarDecl(Christ y: int)
+        Binary(/)
+          Literal(int: 10)
+          Literal(int: 0)
+      Speak(Unknown)
+        Literal(int: 123)
+      Repeat
+        count:
+          Unary(-)
+            Literal(int: 3)
+        body:
+          Block
+[SEMANTIC ERROR] Line 3, Col 1: Duplicate global name 'Mary' for scene
+[SEMANTIC ERROR] Line 3, Col 1: Scene 'Mary' references undeclared location 'Nowhere'
+[SEMANTIC ERROR] Line 4, Col 5: Type mismatch in declaration of 'x': expected int, got text
+[SEMANTIC ERROR] Line 5, Col 24: Compile-time division by zero
+[SEMANTIC ERROR] Line 6, Col 5: Undeclared character 'Unknown' in speak statement
+[SEMANTIC ERROR] Line 6, Col 5: speak message must be of type text, got int
+[SEMANTIC ERROR] Line 7, Col 5: repeat count cannot be negative (evaluates to -3)

@@ -1,0 +1,68 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Jesus'
+[1:16] SEMICOLON    ';'
+[2:1] CHARACTER    'character'
+[2:11] IDENTIFIER   'Mary'
+[2:15] SEMICOLON    ';'
+[3:1] LOCATION     'location'
+[3:10] IDENTIFIER   'Cana'
+[3:14] SEMICOLON    ';'
+[5:1] SCENE        'scene'
+[5:7] IDENTIFIER   'SuggestTest'
+[5:19] AT           'at'
+[5:22] IDENTIFIER   'Canna'
+[5:28] LBRACE       '{'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'jars'
+[6:16] COLON        ':'
+[6:18] INT          'int'
+[6:22] ASSIGN       '='
+[6:24] INT_LITERAL  '6'
+[6:25] SEMICOLON    ';'
+[7:5] IDENTIFIER   'jar'
+[7:9] ASSIGN       '='
+[7:11] IDENTIFIER   'jars'
+[7:16] MINUS        '-'
+[7:18] INT_LITERAL  '1'
+[7:19] SEMICOLON    ';'
+[8:5] SPEAK        'speak'
+[8:11] IDENTIFIER   'Jesu'
+[8:15] COMMA        ','
+[8:17] TEXT_LITERAL 'Fill the jars.'
+[8:33] SEMICOLON    ';'
+[9:5] MOVE         'move'
+[9:10] IDENTIFIER   'Mray'
+[9:15] TO           'to'
+[9:18] IDENTIFIER   'Cana'
+[9:22] SEMICOLON    ';'
+[10:5] MOVE         'move'
+[10:10] IDENTIFIER   'Jesus'
+[10:16] TO           'to'
+[10:19] IDENTIFIER   'cana'
+[10:23] SEMICOLON    ';'
+[11:1] RBRACE       '}'
+[12:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Jesus)
+  GlobalDecl(character Mary)
+  GlobalDecl(location Cana)
+  Scene(SuggestTest at Canna)
+    Block
+      VarDecl(Christ jars: int)
+        Literal(int: 6)
+      Assign(jar)
+        Binary(-)
+          Var(jars)
+          Literal(int: 1)
+      Speak(Jesu)
+        Literal(text: Fill the jars.)
+      Move(Mray -> Cana)
+      Move(Jesus -> cana)
+[SEMANTIC ERROR] Line 5, Col 1: Scene 'SuggestTest' references undeclared location 'Canna' (did you mean 'Cana'?)
+[SEMANTIC ERROR] Line 7, Col 5: Undeclared variable 'jar' (did you mean 'jars'?)
+[SEMANTIC ERROR] Line 8, Col 5: Undeclared character 'Jesu' in speak statement (did you mean 'Jesus'?)
+[SEMANTIC ERROR] Line 9, Col 5: Undeclared character 'Mray' in move statement (did you mean 'Mary'?)
+[SEMANTIC ERROR] Line 10, Col 5: Undeclared location 'cana' in move statement (did you mean 'Cana'?)

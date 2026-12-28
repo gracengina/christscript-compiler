@@ -8,7 +8,12 @@ public class Main {
             return;
         }
 
-        String source = Files.readString(Paths.get(args[0]));
+        java.nio.file.Path sourcePath = Paths.get(args[0]);
+        if (!Files.isRegularFile(sourcePath)) {
+            System.err.println("[INPUT ERROR] Source file not found: " + sourcePath);
+            System.exit(1);
+        }
+        String source = Files.readString(sourcePath);
         Lexer lexer = new Lexer(source);
         lexer.tokenize();
 
@@ -42,48 +47,33 @@ public class Main {
 
         System.out.println("\n SYMBOL TABLE (GLOBALS) ");
         System.out.println(analyzer.symtab.globals);
+        System.out.println("\n SYMBOL TABLE (LOCAL BINDINGS) ");
+        if (analyzer.symtab.localBindings.isEmpty()) {
+            System.out.println("{}");
+        } else {
+            analyzer.symtab.localBindings.values().stream()
+                .sorted(java.util.Comparator
+                    .comparingInt((SymbolTable.Symbol s) -> s.scopeId)
+                    .thenComparingInt(s -> s.bindingId))
+                .forEach(s -> System.out.printf("%s -> %s (scope=%d, binding=%d, ir=%s)%n",
+                    s.name, s.type, s.scopeId, s.bindingId, s.irName));
+        }
 
-        System.out.println("\nANNOTATED EXPRESSION TYPES");
-        analyzer.exprTypes.entrySet().stream()
-            .sorted(java.util.Comparator
-                .comparingInt((java.util.Map.Entry<ASTNode.Expr, String> e) -> e.getKey().line())
-                .thenComparingInt(e -> e.getKey().col()))
-            .forEach(e -> {
-                ASTNode.Expr expr = e.getKey();
-                System.out.printf("Line %2d, Col %2d | %-11s %-20s : %s%n",
-                    expr.line(),
-                    expr.col(),
-                    expr.getClass().getSimpleName(),
-                    "(" + describeExpr(expr) + ")",
-                    e.getValue());
-    });
-        IRGenerator ir = new IRGenerator();
+        System.out.println("\nANNOTATED AST");
+        program.print("", e -> {
+            String type = analyzer.exprTypes.get(e);
+            String note = type == null ? "" : " : " + type;
+            if (e instanceof ASTNode.VarExpr v && analyzer.varSymbols.containsKey(v)) {
+                note += " -> " + analyzer.varSymbols.get(v).irName;
+            }
+            return note;
+        });
+        IRGenerator ir = new IRGenerator(analyzer);
         ir.generate(program);
 
         System.out.println("\nTHREE-ADDRESS CODE (IR) ");
         for (String line : ir.code) {
             System.out.println(line);
         }
-    }
-    private static String describeExpr(ASTNode.Expr e) {
-        if (e instanceof ASTNode.LiteralExpr l) {
-            return l.type().equals("text") ? "\"" + l.value() + "\"" : l.value();
-        }
-        if (e instanceof ASTNode.VarExpr v) {
-            return v.name();
-        }
-        if (e instanceof ASTNode.UnaryExpr u) {
-            String inner = describeExpr(u.operand());
-            if (u.operand() instanceof ASTNode.BinaryExpr) inner = "(" + inner + ")";
-            return u.op() + " " + inner;
-        }
-        if (e instanceof ASTNode.BinaryExpr b) {
-            String left = describeExpr(b.left());
-            String right = describeExpr(b.right());
-            if (b.left() instanceof ASTNode.BinaryExpr) left = "(" + left + ")";
-            if (b.right() instanceof ASTNode.BinaryExpr) right = "(" + right + ")";
-            return left + " " + b.op() + " " + right;
-        }
-        return "";
     }
 }

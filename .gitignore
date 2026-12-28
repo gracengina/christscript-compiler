@@ -1,1 +1,4 @@
-printf "build/\n*.class\n.DS_Store\n" > .gitignore
+build/
+test-results/build/
+*.class
+.DS_Store

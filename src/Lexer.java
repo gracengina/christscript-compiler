@@ -38,8 +38,8 @@ public class Lexer {
     }
 //Source is the whole program as one string
     public Lexer(String source) {
-        this.source = source;
-        this.length = source.length();
+        this.source = source.startsWith("\ufeff") ? source.substring(1) : source;
+        this.length = this.source.length();
     }
 
     public List<Token> tokenize() {
@@ -47,8 +47,14 @@ public class Lexer {
             char c = peek(); //peak looks ahead without consuming
 
             // Whitespace, tabs and newlines are skipped
-            if (c == ' ' || c == '\t' || c == '\r') {
+            if (c == ' ' || c == '\t') {
                 advance();
+            } else if (c == '\r') {
+                if (peekNext() == '\n') {
+                    advance();
+                } else {
+                    advanceLine();
+                }
             } else if (c == '\n') {
                 advanceLine();//Moves to the next Line
             }
@@ -118,6 +124,10 @@ public class Lexer {
         try {
             Integer.parseInt(num);
         } catch (NumberFormatException e) {
+            if (num.equals("2147483648")) {
+                tokens.add(new Token(TokenType.INT_LITERAL, num, startLine, startCol));
+                return;
+            }
             addError(startLine, startCol, "Integer literal '" + num + "' exceeds 32-bit signed int range");
             return;
         }

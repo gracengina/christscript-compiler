@@ -1,0 +1,4 @@
+ChristScript Compiler Test Summary
+Valid tests: 4
+Invalid tests: 11
+Result: PASS

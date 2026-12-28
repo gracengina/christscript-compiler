@@ -1,0 +1,49 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'C'
+[1:12] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'L'
+[2:11] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'RepeatTest'
+[4:18] AT           'at'
+[4:21] IDENTIFIER   'L'
+[4:23] LBRACE       '{'
+[5:5] REPEAT       'repeat'
+[5:12] MINUS        '-'
+[5:13] INT_LITERAL  '1'
+[5:15] LBRACE       '{'
+[6:5] RBRACE       '}'
+[7:5] REPEAT       'repeat'
+[7:12] INT_LITERAL  '0'
+[7:14] LBRACE       '{'
+[8:9] SPEAK        'speak'
+[8:15] IDENTIFIER   'C'
+[8:16] COMMA        ','
+[8:18] TEXT_LITERAL 'This block is skipped.'
+[8:42] SEMICOLON    ';'
+[9:5] RBRACE       '}'
+[10:1] RBRACE       '}'
+[11:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character C)
+  GlobalDecl(location L)
+  Scene(RepeatTest at L)
+    Block
+      Repeat
+        count:
+          Unary(-)
+            Literal(int: 1)
+        body:
+          Block
+      Repeat
+        count:
+          Literal(int: 0)
+        body:
+          Block
+            Speak(C)
+              Literal(text: This block is skipped.)
+[SEMANTIC ERROR] Line 5, Col 5: repeat count cannot be negative (evaluates to -1)

@@ -1,0 +1,143 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Jesus'
+[1:16] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'Cana'
+[2:14] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'WaterToWine'
+[4:19] AT           'at'
+[4:22] IDENTIFIER   'Cana'
+[4:27] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'jars'
+[5:16] COLON        ':'
+[5:18] INT          'int'
+[5:22] ASSIGN       '='
+[5:24] INT_LITERAL  '6'
+[5:25] SEMICOLON    ';'
+[6:5] SPEAK        'speak'
+[6:11] IDENTIFIER   'Jesus'
+[6:16] COMMA        ','
+[6:18] TEXT_LITERAL 'Fill the jars.'
+[6:34] SEMICOLON    ';'
+[8:5] IF           'if'
+[8:8] LPAREN       '('
+[8:9] IDENTIFIER   'jars'
+[8:14] GT           '>'
+[8:16] INT_LITERAL  '0'
+[8:17] RPAREN       ')'
+[8:19] LBRACE       '{'
+[10:9] CHRIST       'Christ'
+[10:16] IDENTIFIER   'jars'
+[10:20] COLON        ':'
+[10:22] INT          'int'
+[10:26] ASSIGN       '='
+[10:28] IDENTIFIER   'jars'
+[10:33] PLUS         '+'
+[10:35] INT_LITERAL  '6'
+[10:36] SEMICOLON    ';'
+[11:9] CHRIST       'Christ'
+[11:16] IDENTIFIER   'filled'
+[11:22] COLON        ':'
+[11:24] BOOL         'bool'
+[11:29] ASSIGN       '='
+[11:31] TRUE         'true'
+[11:35] SEMICOLON    ';'
+[12:5] RBRACE       '}'
+[15:5] IDENTIFIER   'jars'
+[15:10] ASSIGN       '='
+[15:12] IDENTIFIER   'jars'
+[15:17] MINUS        '-'
+[15:19] INT_LITERAL  '1'
+[15:20] SEMICOLON    ';'
+[16:1] RBRACE       '}'
+[16:2] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Jesus)
+  GlobalDecl(location Cana)
+  Scene(WaterToWine at Cana)
+    Block
+      VarDecl(Christ jars: int)
+        Literal(int: 6)
+      Speak(Jesus)
+        Literal(text: Fill the jars.)
+      If
+        cond:
+          Binary(>)
+            Var(jars)
+            Literal(int: 0)
+        then:
+          Block
+            VarDecl(Christ jars: int)
+              Binary(+)
+                Var(jars)
+                Literal(int: 6)
+            VarDecl(Christ filled: bool)
+              Literal(bool: true)
+      Assign(jars)
+        Binary(-)
+          Var(jars)
+          Literal(int: 1)
+
+ SYMBOL TABLE (GLOBALS) 
+{Jesus=character, Cana=location, WaterToWine=scene}
+
+ SYMBOL TABLE (LOCAL BINDINGS) 
+jars -> int (scope=1, binding=1, ir=jars$1$1)
+jars -> int (scope=2, binding=2, ir=jars$2$2)
+filled -> bool (scope=2, binding=3, ir=filled$2$3)
+
+ANNOTATED AST
+Program
+  GlobalDecl(character Jesus)
+  GlobalDecl(location Cana)
+  Scene(WaterToWine at Cana)
+    Block
+      VarDecl(Christ jars: int)
+        Literal(int: 6) : int
+      Speak(Jesus)
+        Literal(text: Fill the jars.) : text
+      If
+        cond:
+          Binary(>) : bool
+            Var(jars) : int -> jars$1$1
+            Literal(int: 0) : int
+        then:
+          Block
+            VarDecl(Christ jars: int)
+              Binary(+) : int
+                Var(jars) : int -> jars$1$1
+                Literal(int: 6) : int
+            VarDecl(Christ filled: bool)
+              Literal(bool: true) : bool
+      Assign(jars)
+        Binary(-) : int
+          Var(jars) : int -> jars$1$1
+          Literal(int: 1) : int
+
+THREE-ADDRESS CODE (IR) 
+DECLARE_CHARACTER Jesus
+DECLARE_LOCATION Cana
+SCENE_START WaterToWine AT Cana
+SCOPE_ENTER
+DECL jars$1$1 : int
+jars$1$1 = 6
+SPEAK Jesus, "Fill the jars."
+t0 = jars$1$1 > 0
+IF_FALSE t0 GOTO L0
+SCOPE_ENTER
+t1 = jars$1$1 + 6
+DECL jars$2$2 : int
+jars$2$2 = t1
+DECL filled$2$3 : bool
+filled$2$3 = true
+SCOPE_EXIT
+L0:
+t2 = jars$1$1 - 1
+jars$1$1 = t2
+SCOPE_EXIT
+SCENE_END WaterToWine

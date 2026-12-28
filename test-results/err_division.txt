@@ -1,0 +1,63 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'C'
+[1:12] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'L'
+[2:11] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'DivisionTest'
+[4:20] AT           'at'
+[4:23] IDENTIFIER   'L'
+[4:25] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'zero'
+[5:16] COLON        ':'
+[5:18] INT          'int'
+[5:22] ASSIGN       '='
+[5:24] INT_LITERAL  '0'
+[5:25] SEMICOLON    ';'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'folded'
+[6:18] COLON        ':'
+[6:20] INT          'int'
+[6:24] ASSIGN       '='
+[6:26] INT_LITERAL  '10'
+[6:29] SLASH        '/'
+[6:31] LPAREN       '('
+[6:32] INT_LITERAL  '5'
+[6:34] MINUS        '-'
+[6:36] INT_LITERAL  '5'
+[6:37] RPAREN       ')'
+[6:38] SEMICOLON    ';'
+[7:5] CHRIST       'Christ'
+[7:12] IDENTIFIER   'variable'
+[7:20] COLON        ':'
+[7:22] INT          'int'
+[7:26] ASSIGN       '='
+[7:28] INT_LITERAL  '10'
+[7:31] SLASH        '/'
+[7:33] IDENTIFIER   'zero'
+[7:37] SEMICOLON    ';'
+[8:1] RBRACE       '}'
+[9:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character C)
+  GlobalDecl(location L)
+  Scene(DivisionTest at L)
+    Block
+      VarDecl(Christ zero: int)
+        Literal(int: 0)
+      VarDecl(Christ folded: int)
+        Binary(/)
+          Literal(int: 10)
+          Binary(-)
+            Literal(int: 5)
+            Literal(int: 5)
+      VarDecl(Christ variable: int)
+        Binary(/)
+          Literal(int: 10)
+          Var(zero)
+[SEMANTIC ERROR] Line 6, Col 29: Compile-time division by zero
