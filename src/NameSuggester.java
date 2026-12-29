@@ -1,6 +1,6 @@
 import java.util.List;
 
-/** "Did you mean ...?" hints for names that fail to resolve. */
+//Has "Did you mean ...?" hints for names that fail to resolve.
 public final class NameSuggester {
     private NameSuggester() {}
 

@@ -2,7 +2,7 @@ import java.util.List;
 import java.util.function.Function;
 
 public interface ASTNode {
-    /** note supplies the annotation for each expression ("" before semantic analysis). */
+    // supplies the annotation for each expression ("" before semantic analysis).
     void print(String indent, Function<Expr, String> note);
 
     default void print(String indent) { print(indent, e -> ""); }
