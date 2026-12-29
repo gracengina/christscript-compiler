@@ -1937,1063 +1937,1098 @@
 [492:22] AT           'at'
 [492:25] IDENTIFIER   'Jerusalem'
 [492:35] LBRACE       '{'
-[493:5] MOVE         'move'
-[493:10] IDENTIFIER   'Crowd'
-[493:16] TO           'to'
-[493:19] IDENTIFIER   'Jerusalem'
-[493:28] SEMICOLON    ';'
-[494:5] SPEAK        'speak'
-[494:11] IDENTIFIER   'Jesus'
-[494:16] COMMA        ','
-[494:18] TEXT_LITERAL 'I enter Jerusalem riding on a donkey.'
-[494:57] SEMICOLON    ';'
-[495:5] REPEAT       'repeat'
-[495:12] INT_LITERAL  '3'
-[495:14] LBRACE       '{'
-[496:9] SPEAK        'speak'
-[496:15] IDENTIFIER   'Crowd'
-[496:20] COMMA        ','
-[496:22] TEXT_LITERAL 'Hosanna! Blessed is he who comes in the name of the Lord!'
-[496:81] SEMICOLON    ';'
-[497:5] RBRACE       '}'
-[498:1] RBRACE       '}'
-[500:1] SCENE        'scene'
-[500:7] IDENTIFIER   'CleansingTheTemple'
-[500:26] AT           'at'
-[500:29] IDENTIFIER   'Temple'
-[500:36] LBRACE       '{'
-[501:5] CHRIST       'Christ'
-[501:12] IDENTIFIER   'tradersPresent'
-[501:26] COLON        ':'
-[501:28] BOOL         'bool'
-[501:33] ASSIGN       '='
-[501:35] TRUE         'true'
-[501:39] SEMICOLON    ';'
-[502:5] MOVE         'move'
-[502:10] IDENTIFIER   'Jesus'
-[502:16] TO           'to'
-[502:19] IDENTIFIER   'Temple'
-[502:25] SEMICOLON    ';'
-[503:5] IF           'if'
-[503:8] IDENTIFIER   'tradersPresent'
-[503:23] LBRACE       '{'
-[504:9] SPEAK        'speak'
-[504:15] IDENTIFIER   'Jesus'
-[504:20] COMMA        ','
-[504:22] TEXT_LITERAL 'My house is a house of prayer, not a den of robbers!'
-[504:76] SEMICOLON    ';'
-[505:9] IDENTIFIER   'tradersPresent'
-[505:24] ASSIGN       '='
-[505:26] FALSE        'false'
-[505:31] SEMICOLON    ';'
-[506:5] RBRACE       '}'
-[507:5] IF           'if'
-[507:8] NOT          'not'
-[507:12] IDENTIFIER   'tradersPresent'
-[507:27] LBRACE       '{'
-[508:9] SPEAK        'speak'
-[508:15] IDENTIFIER   'Jesus'
-[508:20] COMMA        ','
-[508:22] TEXT_LITERAL 'Now listen, and I will teach you.'
-[508:57] SEMICOLON    ';'
-[509:5] RBRACE       '}'
-[510:1] RBRACE       '}'
-[512:1] SCENE        'scene'
-[512:7] IDENTIFIER   'Betrayal'
-[512:16] AT           'at'
-[512:19] IDENTIFIER   'Council'
-[512:27] LBRACE       '{'
-[513:5] CHRIST       'Christ'
-[513:12] IDENTIFIER   'silver'
-[513:18] COLON        ':'
-[513:20] INT          'int'
+[493:5] CHRIST       'Christ'
+[493:12] IDENTIFIER   'branches'
+[493:20] COLON        ':'
+[493:22] INT          'int'
+[493:26] ASSIGN       '='
+[493:28] INT_LITERAL  '12'
+[493:30] SEMICOLON    ';'
+[494:5] CHRIST       'Christ'
+[494:12] IDENTIFIER   'waved'
+[494:17] COLON        ':'
+[494:19] INT          'int'
+[494:23] ASSIGN       '='
+[494:25] INT_LITERAL  '0'
+[494:26] SEMICOLON    ';'
+[495:5] MOVE         'move'
+[495:10] IDENTIFIER   'Crowd'
+[495:16] TO           'to'
+[495:19] IDENTIFIER   'Jerusalem'
+[495:28] SEMICOLON    ';'
+[496:5] SPEAK        'speak'
+[496:11] IDENTIFIER   'Jesus'
+[496:16] COMMA        ','
+[496:18] TEXT_LITERAL 'I enter Jerusalem riding on a donkey.'
+[496:57] SEMICOLON    ';'
+[497:5] REPEAT       'repeat'
+[497:12] IDENTIFIER   'branches'
+[497:21] LBRACE       '{'
+[498:9] IDENTIFIER   'waved'
+[498:15] ASSIGN       '='
+[498:17] IDENTIFIER   'waved'
+[498:23] PLUS         '+'
+[498:25] INT_LITERAL  '1'
+[498:26] SEMICOLON    ';'
+[499:9] SPEAK        'speak'
+[499:15] IDENTIFIER   'Crowd'
+[499:20] COMMA        ','
+[499:22] TEXT_LITERAL 'We lay a palm branch on the road.'
+[499:57] SEMICOLON    ';'
+[500:5] RBRACE       '}'
+[501:5] IF           'if'
+[501:8] IDENTIFIER   'waved'
+[501:14] EQ           '=='
+[501:17] IDENTIFIER   'branches'
+[501:26] LBRACE       '{'
+[502:9] REPEAT       'repeat'
+[502:16] INT_LITERAL  '3'
+[502:18] LBRACE       '{'
+[503:13] SPEAK        'speak'
+[503:19] IDENTIFIER   'Crowd'
+[503:24] COMMA        ','
+[503:26] TEXT_LITERAL 'Hosanna! Blessed is he who comes in the name of the Lord!'
+[503:85] SEMICOLON    ';'
+[504:9] RBRACE       '}'
+[505:5] RBRACE       '}'
+[506:1] RBRACE       '}'
+[508:1] SCENE        'scene'
+[508:7] IDENTIFIER   'CleansingTheTemple'
+[508:26] AT           'at'
+[508:29] IDENTIFIER   'Temple'
+[508:36] LBRACE       '{'
+[509:5] CHRIST       'Christ'
+[509:12] IDENTIFIER   'tradersPresent'
+[509:26] COLON        ':'
+[509:28] BOOL         'bool'
+[509:33] ASSIGN       '='
+[509:35] TRUE         'true'
+[509:39] SEMICOLON    ';'
+[510:5] MOVE         'move'
+[510:10] IDENTIFIER   'Jesus'
+[510:16] TO           'to'
+[510:19] IDENTIFIER   'Temple'
+[510:25] SEMICOLON    ';'
+[511:5] IF           'if'
+[511:8] IDENTIFIER   'tradersPresent'
+[511:23] LBRACE       '{'
+[512:9] SPEAK        'speak'
+[512:15] IDENTIFIER   'Jesus'
+[512:20] COMMA        ','
+[512:22] TEXT_LITERAL 'My house is a house of prayer, not a den of robbers!'
+[512:76] SEMICOLON    ';'
+[513:9] IDENTIFIER   'tradersPresent'
 [513:24] ASSIGN       '='
-[513:26] INT_LITERAL  '0'
-[513:27] SEMICOLON    ';'
-[514:5] CHRIST       'Christ'
-[514:12] IDENTIFIER   'price'
-[514:17] COLON        ':'
-[514:19] INT          'int'
-[514:23] ASSIGN       '='
-[514:25] INT_LITERAL  '30'
-[514:27] SEMICOLON    ';'
-[515:5] MOVE         'move'
-[515:10] IDENTIFIER   'ChiefPriests'
-[515:23] TO           'to'
-[515:26] IDENTIFIER   'Council'
-[515:33] SEMICOLON    ';'
-[516:5] MOVE         'move'
-[516:10] IDENTIFIER   'Judas'
-[516:16] TO           'to'
-[516:19] IDENTIFIER   'Council'
-[516:26] SEMICOLON    ';'
-[517:5] SPEAK        'speak'
-[517:11] IDENTIFIER   'Judas'
-[517:16] COMMA        ','
-[517:18] TEXT_LITERAL 'What will you give me if I hand him over?'
-[517:61] SEMICOLON    ';'
-[518:5] SPEAK        'speak'
-[518:11] IDENTIFIER   'ChiefPriests'
-[518:23] COMMA        ','
-[518:25] TEXT_LITERAL 'Thirty pieces of silver.'
-[518:51] SEMICOLON    ';'
-[519:5] IDENTIFIER   'silver'
-[519:12] ASSIGN       '='
-[519:14] IDENTIFIER   'silver'
-[519:21] PLUS         '+'
-[519:23] IDENTIFIER   'price'
-[519:28] SEMICOLON    ';'
-[520:5] IF           'if'
-[520:8] IDENTIFIER   'silver'
-[520:15] EQ           '=='
-[520:18] INT_LITERAL  '30'
-[520:21] LBRACE       '{'
-[521:9] SPEAK        'speak'
-[521:15] IDENTIFIER   'Judas'
-[521:20] COMMA        ','
-[521:22] TEXT_LITERAL 'Agreed.'
-[521:31] SEMICOLON    ';'
-[522:5] RBRACE       '}'
-[523:1] RBRACE       '}'
-[525:1] SCENE        'scene'
-[525:7] IDENTIFIER   'LastSupper'
-[525:18] AT           'at'
-[525:21] IDENTIFIER   'UpperRoom'
-[525:31] LBRACE       '{'
-[526:5] CHRIST       'Christ'
-[526:12] IDENTIFIER   'disciplesAtTable'
-[526:28] COLON        ':'
-[526:30] INT          'int'
-[526:34] ASSIGN       '='
-[526:36] INT_LITERAL  '12'
-[526:38] SEMICOLON    ';'
-[527:5] CHRIST       'Christ'
-[527:12] IDENTIFIER   'feetWashed'
-[527:22] COLON        ':'
-[527:24] INT          'int'
-[527:28] ASSIGN       '='
-[527:30] INT_LITERAL  '0'
-[527:31] SEMICOLON    ';'
-[528:5] MOVE         'move'
-[528:10] IDENTIFIER   'Jesus'
-[528:16] TO           'to'
-[528:19] IDENTIFIER   'UpperRoom'
-[528:28] SEMICOLON    ';'
-[529:5] MOVE         'move'
-[529:10] IDENTIFIER   'Disciples'
-[529:20] TO           'to'
-[529:23] IDENTIFIER   'UpperRoom'
-[529:32] SEMICOLON    ';'
-[530:5] MOVE         'move'
-[530:10] IDENTIFIER   'Judas'
-[530:16] TO           'to'
-[530:19] IDENTIFIER   'UpperRoom'
-[530:28] SEMICOLON    ';'
-[531:5] SPEAK        'speak'
-[531:11] IDENTIFIER   'Jesus'
-[531:16] COMMA        ','
-[531:18] TEXT_LITERAL 'This bread is my body. I give thanks and break it.'
-[531:70] SEMICOLON    ';'
-[532:5] SPEAK        'speak'
-[532:11] IDENTIFIER   'Jesus'
-[532:16] COMMA        ','
-[532:18] TEXT_LITERAL 'This cup is the covenant in my blood.'
-[532:57] SEMICOLON    ';'
-[533:5] SPEAK        'speak'
-[533:11] IDENTIFIER   'Jesus'
-[533:16] COMMA        ','
-[533:18] TEXT_LITERAL 'Soon I will be taken from you.'
-[533:50] SEMICOLON    ';'
-[534:5] REPEAT       'repeat'
+[513:26] FALSE        'false'
+[513:31] SEMICOLON    ';'
+[514:5] RBRACE       '}'
+[515:5] IF           'if'
+[515:8] NOT          'not'
+[515:12] IDENTIFIER   'tradersPresent'
+[515:27] LBRACE       '{'
+[516:9] SPEAK        'speak'
+[516:15] IDENTIFIER   'Jesus'
+[516:20] COMMA        ','
+[516:22] TEXT_LITERAL 'Now listen, and I will teach you.'
+[516:57] SEMICOLON    ';'
+[517:5] RBRACE       '}'
+[518:1] RBRACE       '}'
+[520:1] SCENE        'scene'
+[520:7] IDENTIFIER   'Betrayal'
+[520:16] AT           'at'
+[520:19] IDENTIFIER   'Council'
+[520:27] LBRACE       '{'
+[521:5] CHRIST       'Christ'
+[521:12] IDENTIFIER   'silver'
+[521:18] COLON        ':'
+[521:20] INT          'int'
+[521:24] ASSIGN       '='
+[521:26] INT_LITERAL  '0'
+[521:27] SEMICOLON    ';'
+[522:5] CHRIST       'Christ'
+[522:12] IDENTIFIER   'price'
+[522:17] COLON        ':'
+[522:19] INT          'int'
+[522:23] ASSIGN       '='
+[522:25] INT_LITERAL  '30'
+[522:27] SEMICOLON    ';'
+[523:5] MOVE         'move'
+[523:10] IDENTIFIER   'ChiefPriests'
+[523:23] TO           'to'
+[523:26] IDENTIFIER   'Council'
+[523:33] SEMICOLON    ';'
+[524:5] MOVE         'move'
+[524:10] IDENTIFIER   'Judas'
+[524:16] TO           'to'
+[524:19] IDENTIFIER   'Council'
+[524:26] SEMICOLON    ';'
+[525:5] SPEAK        'speak'
+[525:11] IDENTIFIER   'Judas'
+[525:16] COMMA        ','
+[525:18] TEXT_LITERAL 'What will you give me if I hand him over?'
+[525:61] SEMICOLON    ';'
+[526:5] SPEAK        'speak'
+[526:11] IDENTIFIER   'ChiefPriests'
+[526:23] COMMA        ','
+[526:25] TEXT_LITERAL 'Thirty pieces of silver.'
+[526:51] SEMICOLON    ';'
+[527:5] IDENTIFIER   'silver'
+[527:12] ASSIGN       '='
+[527:14] IDENTIFIER   'silver'
+[527:21] PLUS         '+'
+[527:23] IDENTIFIER   'price'
+[527:28] SEMICOLON    ';'
+[528:5] IF           'if'
+[528:8] IDENTIFIER   'silver'
+[528:15] EQ           '=='
+[528:18] INT_LITERAL  '30'
+[528:21] LBRACE       '{'
+[529:9] SPEAK        'speak'
+[529:15] IDENTIFIER   'Judas'
+[529:20] COMMA        ','
+[529:22] TEXT_LITERAL 'Agreed.'
+[529:31] SEMICOLON    ';'
+[530:5] RBRACE       '}'
+[531:1] RBRACE       '}'
+[533:1] SCENE        'scene'
+[533:7] IDENTIFIER   'LastSupper'
+[533:18] AT           'at'
+[533:21] IDENTIFIER   'UpperRoom'
+[533:31] LBRACE       '{'
+[534:5] CHRIST       'Christ'
 [534:12] IDENTIFIER   'disciplesAtTable'
-[534:29] LBRACE       '{'
-[535:9] IDENTIFIER   'feetWashed'
-[535:20] ASSIGN       '='
-[535:22] IDENTIFIER   'feetWashed'
-[535:33] PLUS         '+'
-[535:35] INT_LITERAL  '1'
-[535:36] SEMICOLON    ';'
-[536:5] RBRACE       '}'
-[537:5] IF           'if'
-[537:8] IDENTIFIER   'feetWashed'
-[537:19] EQ           '=='
-[537:22] IDENTIFIER   'disciplesAtTable'
-[537:39] LBRACE       '{'
-[538:9] SPEAK        'speak'
-[538:15] IDENTIFIER   'Jesus'
-[538:20] COMMA        ','
-[538:22] TEXT_LITERAL 'I have washed your feet. Serve one another.'
-[538:67] SEMICOLON    ';'
-[539:5] RBRACE       '}'
-[540:5] MOVE         'move'
-[540:10] IDENTIFIER   'Judas'
-[540:16] TO           'to'
-[540:19] IDENTIFIER   'Road'
-[540:23] SEMICOLON    ';'
-[541:5] IDENTIFIER   'disciplesAtTable'
-[541:22] ASSIGN       '='
-[541:24] IDENTIFIER   'disciplesAtTable'
-[541:41] MINUS        '-'
-[541:43] INT_LITERAL  '1'
-[541:44] SEMICOLON    ';'
-[542:5] IF           'if'
-[542:8] IDENTIFIER   'disciplesAtTable'
-[542:25] EQ           '=='
-[542:28] INT_LITERAL  '11'
-[542:31] LBRACE       '{'
-[543:9] SPEAK        'speak'
-[543:15] IDENTIFIER   'Disciples'
-[543:24] COMMA        ','
-[543:26] TEXT_LITERAL 'We will stay with you.'
-[543:50] SEMICOLON    ';'
+[534:28] COLON        ':'
+[534:30] INT          'int'
+[534:34] ASSIGN       '='
+[534:36] INT_LITERAL  '12'
+[534:38] SEMICOLON    ';'
+[535:5] CHRIST       'Christ'
+[535:12] IDENTIFIER   'feetWashed'
+[535:22] COLON        ':'
+[535:24] INT          'int'
+[535:28] ASSIGN       '='
+[535:30] INT_LITERAL  '0'
+[535:31] SEMICOLON    ';'
+[536:5] MOVE         'move'
+[536:10] IDENTIFIER   'Jesus'
+[536:16] TO           'to'
+[536:19] IDENTIFIER   'UpperRoom'
+[536:28] SEMICOLON    ';'
+[537:5] MOVE         'move'
+[537:10] IDENTIFIER   'Disciples'
+[537:20] TO           'to'
+[537:23] IDENTIFIER   'UpperRoom'
+[537:32] SEMICOLON    ';'
+[538:5] MOVE         'move'
+[538:10] IDENTIFIER   'Judas'
+[538:16] TO           'to'
+[538:19] IDENTIFIER   'UpperRoom'
+[538:28] SEMICOLON    ';'
+[539:5] SPEAK        'speak'
+[539:11] IDENTIFIER   'Jesus'
+[539:16] COMMA        ','
+[539:18] TEXT_LITERAL 'This bread is my body. I give thanks and break it.'
+[539:70] SEMICOLON    ';'
+[540:5] SPEAK        'speak'
+[540:11] IDENTIFIER   'Jesus'
+[540:16] COMMA        ','
+[540:18] TEXT_LITERAL 'This cup is the covenant in my blood.'
+[540:57] SEMICOLON    ';'
+[541:5] SPEAK        'speak'
+[541:11] IDENTIFIER   'Jesus'
+[541:16] COMMA        ','
+[541:18] TEXT_LITERAL 'Soon I will be taken from you.'
+[541:50] SEMICOLON    ';'
+[542:5] REPEAT       'repeat'
+[542:12] IDENTIFIER   'disciplesAtTable'
+[542:29] LBRACE       '{'
+[543:9] IDENTIFIER   'feetWashed'
+[543:20] ASSIGN       '='
+[543:22] IDENTIFIER   'feetWashed'
+[543:33] PLUS         '+'
+[543:35] INT_LITERAL  '1'
+[543:36] SEMICOLON    ';'
 [544:5] RBRACE       '}'
-[545:1] RBRACE       '}'
-[547:1] SCENE        'scene'
-[547:7] IDENTIFIER   'PrayerInGethsemane'
-[547:26] AT           'at'
-[547:29] IDENTIFIER   'Gethsemane'
-[547:40] LBRACE       '{'
-[548:5] CHRIST       'Christ'
-[548:12] IDENTIFIER   'prayers'
-[548:19] COLON        ':'
-[548:21] INT          'int'
-[548:25] ASSIGN       '='
-[548:27] INT_LITERAL  '0'
-[548:28] SEMICOLON    ';'
-[549:5] CHRIST       'Christ'
-[549:12] IDENTIFIER   'asleep'
-[549:18] COLON        ':'
-[549:20] BOOL         'bool'
-[549:25] ASSIGN       '='
-[549:27] FALSE        'false'
-[549:32] SEMICOLON    ';'
-[550:5] MOVE         'move'
-[550:10] IDENTIFIER   'Jesus'
-[550:16] TO           'to'
-[550:19] IDENTIFIER   'Gethsemane'
-[550:29] SEMICOLON    ';'
-[551:5] MOVE         'move'
-[551:10] IDENTIFIER   'Peter'
-[551:16] TO           'to'
-[551:19] IDENTIFIER   'Gethsemane'
-[551:29] SEMICOLON    ';'
-[552:5] MOVE         'move'
-[552:10] IDENTIFIER   'James'
-[552:16] TO           'to'
-[552:19] IDENTIFIER   'Gethsemane'
-[552:29] SEMICOLON    ';'
-[553:5] MOVE         'move'
-[553:10] IDENTIFIER   'John'
-[553:15] TO           'to'
-[553:18] IDENTIFIER   'Gethsemane'
-[553:28] SEMICOLON    ';'
-[554:5] REPEAT       'repeat'
-[554:12] INT_LITERAL  '3'
-[554:14] LBRACE       '{'
-[555:9] IDENTIFIER   'prayers'
-[555:17] ASSIGN       '='
-[555:19] IDENTIFIER   'prayers'
-[555:27] PLUS         '+'
-[555:29] INT_LITERAL  '1'
-[555:30] SEMICOLON    ';'
-[556:9] SPEAK        'speak'
-[556:15] IDENTIFIER   'Jesus'
-[556:20] COMMA        ','
-[556:22] TEXT_LITERAL 'Stay here and keep watch while I pray.'
-[556:62] SEMICOLON    ';'
-[557:9] IDENTIFIER   'asleep'
-[557:16] ASSIGN       '='
-[557:18] TRUE         'true'
-[557:22] SEMICOLON    ';'
-[558:9] IF           'if'
-[558:12] IDENTIFIER   'asleep'
-[558:19] LBRACE       '{'
-[559:13] SPEAK        'speak'
-[559:19] IDENTIFIER   'Peter'
-[559:24] COMMA        ','
-[559:26] TEXT_LITERAL 'Our eyes are heavy... (the three fall asleep)'
-[559:73] SEMICOLON    ';'
-[560:13] SPEAK        'speak'
-[560:19] IDENTIFIER   'Jesus'
-[560:24] COMMA        ','
-[560:26] TEXT_LITERAL 'Could you not watch with me for one hour?'
-[560:69] SEMICOLON    ';'
-[561:13] IDENTIFIER   'asleep'
-[561:20] ASSIGN       '='
-[561:22] FALSE        'false'
-[561:27] SEMICOLON    ';'
-[562:9] RBRACE       '}'
-[563:5] RBRACE       '}'
-[564:5] IF           'if'
-[564:8] IDENTIFIER   'prayers'
-[564:16] EQ           '=='
-[564:19] INT_LITERAL  '3'
-[564:21] LBRACE       '{'
-[565:9] SPEAK        'speak'
-[565:15] IDENTIFIER   'Jesus'
-[565:20] COMMA        ','
-[565:22] TEXT_LITERAL 'Rise. My betrayer is here.'
-[565:50] SEMICOLON    ';'
-[566:9] MOVE         'move'
-[566:14] IDENTIFIER   'Judas'
-[566:20] TO           'to'
-[566:23] IDENTIFIER   'Gethsemane'
-[566:33] SEMICOLON    ';'
-[567:9] MOVE         'move'
-[567:14] IDENTIFIER   'Guards'
-[567:21] TO           'to'
-[567:24] IDENTIFIER   'Gethsemane'
-[567:34] SEMICOLON    ';'
-[568:9] SPEAK        'speak'
-[568:15] IDENTIFIER   'Judas'
-[568:20] COMMA        ','
-[568:22] TEXT_LITERAL 'Greetings, Teacher.'
-[568:43] SEMICOLON    ';'
-[569:9] SPEAK        'speak'
-[569:15] IDENTIFIER   'Guards'
-[569:21] COMMA        ','
-[569:23] TEXT_LITERAL 'Jesus of Nazareth, you are under arrest.'
-[569:65] SEMICOLON    ';'
-[570:5] RBRACE       '}'
-[571:1] RBRACE       '}'
-[573:1] SCENE        'scene'
-[573:7] IDENTIFIER   'PetersDenial'
-[573:20] AT           'at'
-[573:23] IDENTIFIER   'Courtyard'
-[573:33] LBRACE       '{'
-[574:5] CHRIST       'Christ'
-[574:12] IDENTIFIER   'denials'
-[574:19] COLON        ':'
-[574:21] INT          'int'
-[574:25] ASSIGN       '='
-[574:27] INT_LITERAL  '0'
-[574:28] SEMICOLON    ';'
-[575:5] CHRIST       'Christ'
-[575:12] IDENTIFIER   'warning'
-[575:19] COLON        ':'
-[575:21] TEXT         'text'
-[575:26] ASSIGN       '='
-[575:28] TEXT_LITERAL 'Before the rooster crows, you will deny me three times.'
-[575:85] SEMICOLON    ';'
-[576:5] MOVE         'move'
-[576:10] IDENTIFIER   'Jesus'
-[576:16] TO           'to'
-[576:19] IDENTIFIER   'Courtyard'
-[576:28] SEMICOLON    ';'
-[577:5] MOVE         'move'
-[577:10] IDENTIFIER   'Peter'
-[577:16] TO           'to'
-[577:19] IDENTIFIER   'Courtyard'
-[577:28] SEMICOLON    ';'
-[578:5] MOVE         'move'
-[578:10] IDENTIFIER   'Bystanders'
-[578:21] TO           'to'
-[578:24] IDENTIFIER   'Courtyard'
-[578:33] SEMICOLON    ';'
-[579:5] REPEAT       'repeat'
-[579:12] INT_LITERAL  '3'
-[579:14] LBRACE       '{'
-[580:9] SPEAK        'speak'
-[580:15] IDENTIFIER   'Bystanders'
-[580:25] COMMA        ','
-[580:27] TEXT_LITERAL 'Were you not with Jesus?'
-[580:53] SEMICOLON    ';'
-[581:9] SPEAK        'speak'
-[581:15] IDENTIFIER   'Peter'
-[581:20] COMMA        ','
-[581:22] TEXT_LITERAL 'I do not know him!'
-[581:42] SEMICOLON    ';'
-[582:9] IDENTIFIER   'denials'
-[582:17] ASSIGN       '='
-[582:19] IDENTIFIER   'denials'
-[582:27] PLUS         '+'
-[582:29] INT_LITERAL  '1'
-[582:30] SEMICOLON    ';'
-[583:5] RBRACE       '}'
-[584:5] IF           'if'
-[584:8] IDENTIFIER   'denials'
-[584:16] EQ           '=='
-[584:19] INT_LITERAL  '3'
-[584:21] LBRACE       '{'
-[585:9] SPEAK        'speak'
-[585:15] IDENTIFIER   'Bystanders'
-[585:25] COMMA        ','
-[585:27] TEXT_LITERAL 'Listen, the rooster is crowing.'
-[585:60] SEMICOLON    ';'
-[586:9] SPEAK        'speak'
-[586:15] IDENTIFIER   'Peter'
-[586:20] COMMA        ','
-[586:22] TEXT_LITERAL 'I remember what he told me:'
-[586:51] SEMICOLON    ';'
-[587:9] SPEAK        'speak'
-[587:15] IDENTIFIER   'Peter'
-[587:20] COMMA        ','
-[587:22] IDENTIFIER   'warning'
-[587:29] SEMICOLON    ';'
+[545:5] IF           'if'
+[545:8] IDENTIFIER   'feetWashed'
+[545:19] EQ           '=='
+[545:22] IDENTIFIER   'disciplesAtTable'
+[545:39] LBRACE       '{'
+[546:9] SPEAK        'speak'
+[546:15] IDENTIFIER   'Jesus'
+[546:20] COMMA        ','
+[546:22] TEXT_LITERAL 'I have washed your feet. Serve one another.'
+[546:67] SEMICOLON    ';'
+[547:5] RBRACE       '}'
+[548:5] MOVE         'move'
+[548:10] IDENTIFIER   'Judas'
+[548:16] TO           'to'
+[548:19] IDENTIFIER   'Road'
+[548:23] SEMICOLON    ';'
+[549:5] IDENTIFIER   'disciplesAtTable'
+[549:22] ASSIGN       '='
+[549:24] IDENTIFIER   'disciplesAtTable'
+[549:41] MINUS        '-'
+[549:43] INT_LITERAL  '1'
+[549:44] SEMICOLON    ';'
+[550:5] IF           'if'
+[550:8] IDENTIFIER   'disciplesAtTable'
+[550:25] EQ           '=='
+[550:28] INT_LITERAL  '11'
+[550:31] LBRACE       '{'
+[551:9] SPEAK        'speak'
+[551:15] IDENTIFIER   'Disciples'
+[551:24] COMMA        ','
+[551:26] TEXT_LITERAL 'We will stay with you.'
+[551:50] SEMICOLON    ';'
+[552:5] RBRACE       '}'
+[553:1] RBRACE       '}'
+[555:1] SCENE        'scene'
+[555:7] IDENTIFIER   'PrayerInGethsemane'
+[555:26] AT           'at'
+[555:29] IDENTIFIER   'Gethsemane'
+[555:40] LBRACE       '{'
+[556:5] CHRIST       'Christ'
+[556:12] IDENTIFIER   'prayers'
+[556:19] COLON        ':'
+[556:21] INT          'int'
+[556:25] ASSIGN       '='
+[556:27] INT_LITERAL  '0'
+[556:28] SEMICOLON    ';'
+[557:5] CHRIST       'Christ'
+[557:12] IDENTIFIER   'asleep'
+[557:18] COLON        ':'
+[557:20] BOOL         'bool'
+[557:25] ASSIGN       '='
+[557:27] FALSE        'false'
+[557:32] SEMICOLON    ';'
+[558:5] MOVE         'move'
+[558:10] IDENTIFIER   'Jesus'
+[558:16] TO           'to'
+[558:19] IDENTIFIER   'Gethsemane'
+[558:29] SEMICOLON    ';'
+[559:5] MOVE         'move'
+[559:10] IDENTIFIER   'Peter'
+[559:16] TO           'to'
+[559:19] IDENTIFIER   'Gethsemane'
+[559:29] SEMICOLON    ';'
+[560:5] MOVE         'move'
+[560:10] IDENTIFIER   'James'
+[560:16] TO           'to'
+[560:19] IDENTIFIER   'Gethsemane'
+[560:29] SEMICOLON    ';'
+[561:5] MOVE         'move'
+[561:10] IDENTIFIER   'John'
+[561:15] TO           'to'
+[561:18] IDENTIFIER   'Gethsemane'
+[561:28] SEMICOLON    ';'
+[562:5] REPEAT       'repeat'
+[562:12] INT_LITERAL  '3'
+[562:14] LBRACE       '{'
+[563:9] IDENTIFIER   'prayers'
+[563:17] ASSIGN       '='
+[563:19] IDENTIFIER   'prayers'
+[563:27] PLUS         '+'
+[563:29] INT_LITERAL  '1'
+[563:30] SEMICOLON    ';'
+[564:9] SPEAK        'speak'
+[564:15] IDENTIFIER   'Jesus'
+[564:20] COMMA        ','
+[564:22] TEXT_LITERAL 'Stay here and keep watch while I pray.'
+[564:62] SEMICOLON    ';'
+[565:9] IDENTIFIER   'asleep'
+[565:16] ASSIGN       '='
+[565:18] TRUE         'true'
+[565:22] SEMICOLON    ';'
+[566:9] IF           'if'
+[566:12] IDENTIFIER   'asleep'
+[566:19] LBRACE       '{'
+[567:13] SPEAK        'speak'
+[567:19] IDENTIFIER   'Peter'
+[567:24] COMMA        ','
+[567:26] TEXT_LITERAL 'Our eyes are heavy... (the three fall asleep)'
+[567:73] SEMICOLON    ';'
+[568:13] SPEAK        'speak'
+[568:19] IDENTIFIER   'Jesus'
+[568:24] COMMA        ','
+[568:26] TEXT_LITERAL 'Could you not watch with me for one hour?'
+[568:69] SEMICOLON    ';'
+[569:13] IDENTIFIER   'asleep'
+[569:20] ASSIGN       '='
+[569:22] FALSE        'false'
+[569:27] SEMICOLON    ';'
+[570:9] RBRACE       '}'
+[571:5] RBRACE       '}'
+[572:5] IF           'if'
+[572:8] IDENTIFIER   'prayers'
+[572:16] EQ           '=='
+[572:19] INT_LITERAL  '3'
+[572:21] LBRACE       '{'
+[573:9] SPEAK        'speak'
+[573:15] IDENTIFIER   'Jesus'
+[573:20] COMMA        ','
+[573:22] TEXT_LITERAL 'Rise. My betrayer is here.'
+[573:50] SEMICOLON    ';'
+[574:9] MOVE         'move'
+[574:14] IDENTIFIER   'Judas'
+[574:20] TO           'to'
+[574:23] IDENTIFIER   'Gethsemane'
+[574:33] SEMICOLON    ';'
+[575:9] MOVE         'move'
+[575:14] IDENTIFIER   'Guards'
+[575:21] TO           'to'
+[575:24] IDENTIFIER   'Gethsemane'
+[575:34] SEMICOLON    ';'
+[576:9] SPEAK        'speak'
+[576:15] IDENTIFIER   'Judas'
+[576:20] COMMA        ','
+[576:22] TEXT_LITERAL 'Greetings, Teacher.'
+[576:43] SEMICOLON    ';'
+[577:9] SPEAK        'speak'
+[577:15] IDENTIFIER   'Guards'
+[577:21] COMMA        ','
+[577:23] TEXT_LITERAL 'Jesus of Nazareth, you are under arrest.'
+[577:65] SEMICOLON    ';'
+[578:5] RBRACE       '}'
+[579:1] RBRACE       '}'
+[581:1] SCENE        'scene'
+[581:7] IDENTIFIER   'PetersDenial'
+[581:20] AT           'at'
+[581:23] IDENTIFIER   'Courtyard'
+[581:33] LBRACE       '{'
+[582:5] CHRIST       'Christ'
+[582:12] IDENTIFIER   'denials'
+[582:19] COLON        ':'
+[582:21] INT          'int'
+[582:25] ASSIGN       '='
+[582:27] INT_LITERAL  '0'
+[582:28] SEMICOLON    ';'
+[583:5] CHRIST       'Christ'
+[583:12] IDENTIFIER   'warning'
+[583:19] COLON        ':'
+[583:21] TEXT         'text'
+[583:26] ASSIGN       '='
+[583:28] TEXT_LITERAL 'Before the rooster crows, you will deny me three times.'
+[583:85] SEMICOLON    ';'
+[584:5] MOVE         'move'
+[584:10] IDENTIFIER   'Jesus'
+[584:16] TO           'to'
+[584:19] IDENTIFIER   'Courtyard'
+[584:28] SEMICOLON    ';'
+[585:5] MOVE         'move'
+[585:10] IDENTIFIER   'Peter'
+[585:16] TO           'to'
+[585:19] IDENTIFIER   'Courtyard'
+[585:28] SEMICOLON    ';'
+[586:5] MOVE         'move'
+[586:10] IDENTIFIER   'Bystanders'
+[586:21] TO           'to'
+[586:24] IDENTIFIER   'Courtyard'
+[586:33] SEMICOLON    ';'
+[587:5] REPEAT       'repeat'
+[587:12] INT_LITERAL  '3'
+[587:14] LBRACE       '{'
 [588:9] SPEAK        'speak'
-[588:15] IDENTIFIER   'Peter'
-[588:20] COMMA        ','
-[588:22] TEXT_LITERAL 'What have I done?'
-[588:41] SEMICOLON    ';'
-[589:9] MOVE         'move'
-[589:14] IDENTIFIER   'Peter'
-[589:20] TO           'to'
-[589:23] IDENTIFIER   'Road'
-[589:27] SEMICOLON    ';'
-[590:5] RBRACE       '}'
-[591:1] RBRACE       '}'
-[593:1] SCENE        'scene'
-[593:7] IDENTIFIER   'BeforeTheCouncil'
-[593:24] AT           'at'
-[593:27] IDENTIFIER   'Council'
-[593:35] LBRACE       '{'
-[594:5] MOVE         'move'
-[594:10] IDENTIFIER   'Jesus'
-[594:16] TO           'to'
-[594:19] IDENTIFIER   'Council'
-[594:26] SEMICOLON    ';'
-[595:5] MOVE         'move'
-[595:10] IDENTIFIER   'ChiefPriests'
-[595:23] TO           'to'
-[595:26] IDENTIFIER   'Council'
-[595:33] SEMICOLON    ';'
-[596:5] SPEAK        'speak'
-[596:11] IDENTIFIER   'ChiefPriests'
-[596:23] COMMA        ','
-[596:25] TEXT_LITERAL 'Are you the Christ, the Son of God?'
-[596:62] SEMICOLON    ';'
-[597:5] SPEAK        'speak'
-[597:11] IDENTIFIER   'Jesus'
-[597:16] COMMA        ','
-[597:18] TEXT_LITERAL 'You have said it.'
-[597:37] SEMICOLON    ';'
-[598:5] SPEAK        'speak'
-[598:11] IDENTIFIER   'ChiefPriests'
-[598:23] COMMA        ','
-[598:25] TEXT_LITERAL 'Take him to Pilate.'
-[598:46] SEMICOLON    ';'
+[588:15] IDENTIFIER   'Bystanders'
+[588:25] COMMA        ','
+[588:27] TEXT_LITERAL 'Were you not with Jesus?'
+[588:53] SEMICOLON    ';'
+[589:9] SPEAK        'speak'
+[589:15] IDENTIFIER   'Peter'
+[589:20] COMMA        ','
+[589:22] TEXT_LITERAL 'I do not know him!'
+[589:42] SEMICOLON    ';'
+[590:9] IDENTIFIER   'denials'
+[590:17] ASSIGN       '='
+[590:19] IDENTIFIER   'denials'
+[590:27] PLUS         '+'
+[590:29] INT_LITERAL  '1'
+[590:30] SEMICOLON    ';'
+[591:5] RBRACE       '}'
+[592:5] IF           'if'
+[592:8] IDENTIFIER   'denials'
+[592:16] EQ           '=='
+[592:19] INT_LITERAL  '3'
+[592:21] LBRACE       '{'
+[593:9] SPEAK        'speak'
+[593:15] IDENTIFIER   'Bystanders'
+[593:25] COMMA        ','
+[593:27] TEXT_LITERAL 'Listen, the rooster is crowing.'
+[593:60] SEMICOLON    ';'
+[594:9] SPEAK        'speak'
+[594:15] IDENTIFIER   'Peter'
+[594:20] COMMA        ','
+[594:22] TEXT_LITERAL 'I remember what he told me:'
+[594:51] SEMICOLON    ';'
+[595:9] SPEAK        'speak'
+[595:15] IDENTIFIER   'Peter'
+[595:20] COMMA        ','
+[595:22] IDENTIFIER   'warning'
+[595:29] SEMICOLON    ';'
+[596:9] SPEAK        'speak'
+[596:15] IDENTIFIER   'Peter'
+[596:20] COMMA        ','
+[596:22] TEXT_LITERAL 'What have I done?'
+[596:41] SEMICOLON    ';'
+[597:9] MOVE         'move'
+[597:14] IDENTIFIER   'Peter'
+[597:20] TO           'to'
+[597:23] IDENTIFIER   'Road'
+[597:27] SEMICOLON    ';'
+[598:5] RBRACE       '}'
 [599:1] RBRACE       '}'
 [601:1] SCENE        'scene'
-[601:7] IDENTIFIER   'TrialBeforePilate'
-[601:25] AT           'at'
-[601:28] IDENTIFIER   'Praetorium'
-[601:39] LBRACE       '{'
-[602:5] CHRIST       'Christ'
-[602:12] IDENTIFIER   'condemned'
-[602:21] COLON        ':'
-[602:23] BOOL         'bool'
-[602:28] ASSIGN       '='
-[602:30] FALSE        'false'
-[602:35] SEMICOLON    ';'
+[601:7] IDENTIFIER   'BeforeTheCouncil'
+[601:24] AT           'at'
+[601:27] IDENTIFIER   'Council'
+[601:35] LBRACE       '{'
+[602:5] MOVE         'move'
+[602:10] IDENTIFIER   'Jesus'
+[602:16] TO           'to'
+[602:19] IDENTIFIER   'Council'
+[602:26] SEMICOLON    ';'
 [603:5] MOVE         'move'
-[603:10] IDENTIFIER   'Jesus'
-[603:16] TO           'to'
-[603:19] IDENTIFIER   'Praetorium'
-[603:29] SEMICOLON    ';'
-[604:5] MOVE         'move'
-[604:10] IDENTIFIER   'Pilate'
-[604:17] TO           'to'
-[604:20] IDENTIFIER   'Praetorium'
-[604:30] SEMICOLON    ';'
-[605:5] MOVE         'move'
-[605:10] IDENTIFIER   'Crowd'
-[605:16] TO           'to'
-[605:19] IDENTIFIER   'Praetorium'
-[605:29] SEMICOLON    ';'
+[603:10] IDENTIFIER   'ChiefPriests'
+[603:23] TO           'to'
+[603:26] IDENTIFIER   'Council'
+[603:33] SEMICOLON    ';'
+[604:5] SPEAK        'speak'
+[604:11] IDENTIFIER   'ChiefPriests'
+[604:23] COMMA        ','
+[604:25] TEXT_LITERAL 'Are you the Christ, the Son of God?'
+[604:62] SEMICOLON    ';'
+[605:5] SPEAK        'speak'
+[605:11] IDENTIFIER   'Jesus'
+[605:16] COMMA        ','
+[605:18] TEXT_LITERAL 'You have said it.'
+[605:37] SEMICOLON    ';'
 [606:5] SPEAK        'speak'
-[606:11] IDENTIFIER   'Pilate'
-[606:17] COMMA        ','
-[606:19] TEXT_LITERAL 'Are you the king of the Jews?'
-[606:50] SEMICOLON    ';'
-[607:5] SPEAK        'speak'
-[607:11] IDENTIFIER   'Jesus'
-[607:16] COMMA        ','
-[607:18] TEXT_LITERAL 'My kingdom is not of this world.'
-[607:52] SEMICOLON    ';'
-[608:5] SPEAK        'speak'
-[608:11] IDENTIFIER   'Pilate'
-[608:17] COMMA        ','
-[608:19] TEXT_LITERAL 'What shall I do with him?'
-[608:46] SEMICOLON    ';'
-[609:5] SPEAK        'speak'
-[609:11] IDENTIFIER   'Crowd'
-[609:16] COMMA        ','
-[609:18] TEXT_LITERAL 'Crucify him!'
-[609:32] SEMICOLON    ';'
-[610:5] IDENTIFIER   'condemned'
-[610:15] ASSIGN       '='
-[610:17] TRUE         'true'
-[610:21] SEMICOLON    ';'
-[611:5] IF           'if'
-[611:8] IDENTIFIER   'condemned'
-[611:18] LBRACE       '{'
-[612:9] SPEAK        'speak'
-[612:15] IDENTIFIER   'Pilate'
-[612:21] COMMA        ','
-[612:23] TEXT_LITERAL 'Take him away to be crucified.'
-[612:55] SEMICOLON    ';'
-[613:5] RBRACE       '}'
-[614:1] RBRACE       '}'
-[616:1] SCENE        'scene'
-[616:7] IDENTIFIER   'Crucifixion'
-[616:19] AT           'at'
-[616:22] IDENTIFIER   'Golgotha'
-[616:31] LBRACE       '{'
-[617:5] CHRIST       'Christ'
-[617:12] IDENTIFIER   'alive'
-[617:17] COLON        ':'
-[617:19] BOOL         'bool'
-[617:24] ASSIGN       '='
-[617:26] TRUE         'true'
-[617:30] SEMICOLON    ';'
-[618:5] CHRIST       'Christ'
-[618:12] IDENTIFIER   'others'
-[618:18] COLON        ':'
-[618:20] INT          'int'
-[618:24] ASSIGN       '='
-[618:26] INT_LITERAL  '2'
-[618:27] SEMICOLON    ';'
-[619:5] MOVE         'move'
-[619:10] IDENTIFIER   'Jesus'
-[619:16] TO           'to'
-[619:19] IDENTIFIER   'Golgotha'
-[619:27] SEMICOLON    ';'
-[620:5] MOVE         'move'
-[620:10] IDENTIFIER   'CriminalLeft'
-[620:23] TO           'to'
-[620:26] IDENTIFIER   'Golgotha'
-[620:34] SEMICOLON    ';'
-[621:5] MOVE         'move'
-[621:10] IDENTIFIER   'CriminalRight'
-[621:24] TO           'to'
-[621:27] IDENTIFIER   'Golgotha'
-[621:35] SEMICOLON    ';'
-[622:5] MOVE         'move'
-[622:10] IDENTIFIER   'Mary'
-[622:15] TO           'to'
-[622:18] IDENTIFIER   'Golgotha'
-[622:26] SEMICOLON    ';'
-[623:5] MOVE         'move'
-[623:10] IDENTIFIER   'Followers'
-[623:20] TO           'to'
-[623:23] IDENTIFIER   'Golgotha'
-[623:31] SEMICOLON    ';'
-[624:5] IF           'if'
-[624:8] IDENTIFIER   'others'
-[624:15] EQ           '=='
-[624:18] INT_LITERAL  '2'
-[624:20] LBRACE       '{'
-[625:9] SPEAK        'speak'
-[625:15] IDENTIFIER   'CriminalLeft'
-[625:27] COMMA        ','
-[625:29] TEXT_LITERAL 'Save yourself and us!'
-[625:52] SEMICOLON    ';'
-[626:9] SPEAK        'speak'
-[626:15] IDENTIFIER   'CriminalRight'
-[626:28] COMMA        ','
-[626:30] TEXT_LITERAL 'Jesus, remember me in your kingdom.'
-[626:67] SEMICOLON    ';'
-[627:5] RBRACE       '}'
-[628:5] SPEAK        'speak'
-[628:11] IDENTIFIER   'Jesus'
-[628:16] COMMA        ','
-[628:18] TEXT_LITERAL 'It is finished.'
-[628:35] SEMICOLON    ';'
-[629:5] IDENTIFIER   'alive'
-[629:11] ASSIGN       '='
-[629:13] FALSE        'false'
-[629:18] SEMICOLON    ';'
-[630:5] IF           'if'
-[630:8] NOT          'not'
-[630:12] IDENTIFIER   'alive'
-[630:18] LBRACE       '{'
-[631:9] SPEAK        'speak'
-[631:15] IDENTIFIER   'Followers'
-[631:24] COMMA        ','
-[631:26] TEXT_LITERAL 'He has died.'
-[631:40] SEMICOLON    ';'
-[632:9] MOVE         'move'
-[632:14] IDENTIFIER   'JosephArimathea'
-[632:30] TO           'to'
-[632:33] IDENTIFIER   'Golgotha'
-[632:41] SEMICOLON    ';'
+[606:11] IDENTIFIER   'ChiefPriests'
+[606:23] COMMA        ','
+[606:25] TEXT_LITERAL 'Take him to Pilate.'
+[606:46] SEMICOLON    ';'
+[607:1] RBRACE       '}'
+[609:1] SCENE        'scene'
+[609:7] IDENTIFIER   'TrialBeforePilate'
+[609:25] AT           'at'
+[609:28] IDENTIFIER   'Praetorium'
+[609:39] LBRACE       '{'
+[610:5] CHRIST       'Christ'
+[610:12] IDENTIFIER   'condemned'
+[610:21] COLON        ':'
+[610:23] BOOL         'bool'
+[610:28] ASSIGN       '='
+[610:30] FALSE        'false'
+[610:35] SEMICOLON    ';'
+[611:5] MOVE         'move'
+[611:10] IDENTIFIER   'Jesus'
+[611:16] TO           'to'
+[611:19] IDENTIFIER   'Praetorium'
+[611:29] SEMICOLON    ';'
+[612:5] MOVE         'move'
+[612:10] IDENTIFIER   'Pilate'
+[612:17] TO           'to'
+[612:20] IDENTIFIER   'Praetorium'
+[612:30] SEMICOLON    ';'
+[613:5] MOVE         'move'
+[613:10] IDENTIFIER   'Crowd'
+[613:16] TO           'to'
+[613:19] IDENTIFIER   'Praetorium'
+[613:29] SEMICOLON    ';'
+[614:5] SPEAK        'speak'
+[614:11] IDENTIFIER   'Pilate'
+[614:17] COMMA        ','
+[614:19] TEXT_LITERAL 'Are you the king of the Jews?'
+[614:50] SEMICOLON    ';'
+[615:5] SPEAK        'speak'
+[615:11] IDENTIFIER   'Jesus'
+[615:16] COMMA        ','
+[615:18] TEXT_LITERAL 'My kingdom is not of this world.'
+[615:52] SEMICOLON    ';'
+[616:5] SPEAK        'speak'
+[616:11] IDENTIFIER   'Pilate'
+[616:17] COMMA        ','
+[616:19] TEXT_LITERAL 'What shall I do with him?'
+[616:46] SEMICOLON    ';'
+[617:5] SPEAK        'speak'
+[617:11] IDENTIFIER   'Crowd'
+[617:16] COMMA        ','
+[617:18] TEXT_LITERAL 'Crucify him!'
+[617:32] SEMICOLON    ';'
+[618:5] IDENTIFIER   'condemned'
+[618:15] ASSIGN       '='
+[618:17] TRUE         'true'
+[618:21] SEMICOLON    ';'
+[619:5] IF           'if'
+[619:8] IDENTIFIER   'condemned'
+[619:18] LBRACE       '{'
+[620:9] SPEAK        'speak'
+[620:15] IDENTIFIER   'Pilate'
+[620:21] COMMA        ','
+[620:23] TEXT_LITERAL 'Take him away to be crucified.'
+[620:55] SEMICOLON    ';'
+[621:5] RBRACE       '}'
+[622:1] RBRACE       '}'
+[624:1] SCENE        'scene'
+[624:7] IDENTIFIER   'Crucifixion'
+[624:19] AT           'at'
+[624:22] IDENTIFIER   'Golgotha'
+[624:31] LBRACE       '{'
+[625:5] CHRIST       'Christ'
+[625:12] IDENTIFIER   'alive'
+[625:17] COLON        ':'
+[625:19] BOOL         'bool'
+[625:24] ASSIGN       '='
+[625:26] TRUE         'true'
+[625:30] SEMICOLON    ';'
+[626:5] CHRIST       'Christ'
+[626:12] IDENTIFIER   'others'
+[626:18] COLON        ':'
+[626:20] INT          'int'
+[626:24] ASSIGN       '='
+[626:26] INT_LITERAL  '2'
+[626:27] SEMICOLON    ';'
+[627:5] MOVE         'move'
+[627:10] IDENTIFIER   'Jesus'
+[627:16] TO           'to'
+[627:19] IDENTIFIER   'Golgotha'
+[627:27] SEMICOLON    ';'
+[628:5] MOVE         'move'
+[628:10] IDENTIFIER   'CriminalLeft'
+[628:23] TO           'to'
+[628:26] IDENTIFIER   'Golgotha'
+[628:34] SEMICOLON    ';'
+[629:5] MOVE         'move'
+[629:10] IDENTIFIER   'CriminalRight'
+[629:24] TO           'to'
+[629:27] IDENTIFIER   'Golgotha'
+[629:35] SEMICOLON    ';'
+[630:5] MOVE         'move'
+[630:10] IDENTIFIER   'Mary'
+[630:15] TO           'to'
+[630:18] IDENTIFIER   'Golgotha'
+[630:26] SEMICOLON    ';'
+[631:5] MOVE         'move'
+[631:10] IDENTIFIER   'Followers'
+[631:20] TO           'to'
+[631:23] IDENTIFIER   'Golgotha'
+[631:31] SEMICOLON    ';'
+[632:5] IF           'if'
+[632:8] IDENTIFIER   'others'
+[632:15] EQ           '=='
+[632:18] INT_LITERAL  '2'
+[632:20] LBRACE       '{'
 [633:9] SPEAK        'speak'
-[633:15] IDENTIFIER   'JosephArimathea'
-[633:30] COMMA        ','
-[633:32] TEXT_LITERAL 'Pilate has allowed me to take his body.'
-[633:73] SEMICOLON    ';'
-[634:5] RBRACE       '}'
-[635:1] RBRACE       '}'
-[637:1] SCENE        'scene'
-[637:7] IDENTIFIER   'Burial'
-[637:14] AT           'at'
-[637:17] IDENTIFIER   'Tomb'
-[637:22] LBRACE       '{'
-[638:5] CHRIST       'Christ'
-[638:12] IDENTIFIER   'entranceSealed'
-[638:26] COLON        ':'
-[638:28] BOOL         'bool'
-[638:33] ASSIGN       '='
-[638:35] FALSE        'false'
-[638:40] SEMICOLON    ';'
-[639:5] MOVE         'move'
-[639:10] IDENTIFIER   'JosephArimathea'
-[639:26] TO           'to'
-[639:29] IDENTIFIER   'Tomb'
-[639:33] SEMICOLON    ';'
-[640:5] SPEAK        'speak'
-[640:11] IDENTIFIER   'JosephArimathea'
-[640:26] COMMA        ','
-[640:28] TEXT_LITERAL 'I lay his body in this tomb.'
-[640:58] SEMICOLON    ';'
-[641:5] SPEAK        'speak'
-[641:11] IDENTIFIER   'JosephArimathea'
-[641:26] COMMA        ','
-[641:28] TEXT_LITERAL 'Now roll the large stone across the entrance.'
-[641:75] SEMICOLON    ';'
-[642:5] IDENTIFIER   'entranceSealed'
-[642:20] ASSIGN       '='
-[642:22] TRUE         'true'
-[642:26] SEMICOLON    ';'
-[643:5] IF           'if'
-[643:8] IDENTIFIER   'entranceSealed'
-[643:23] LBRACE       '{'
-[644:9] MOVE         'move'
-[644:14] IDENTIFIER   'JosephArimathea'
-[644:30] TO           'to'
-[644:33] IDENTIFIER   'Road'
-[644:37] SEMICOLON    ';'
-[645:5] RBRACE       '}'
-[646:1] RBRACE       '}'
-[649:1] SCENE        'scene'
-[649:7] IDENTIFIER   'EmptyTomb'
-[649:17] AT           'at'
-[649:20] IDENTIFIER   'Tomb'
-[649:25] LBRACE       '{'
-[650:5] CHRIST       'Christ'
-[650:12] IDENTIFIER   'dayInNarrative'
-[650:26] COLON        ':'
-[650:28] INT          'int'
-[650:32] ASSIGN       '='
-[650:34] INT_LITERAL  '3'
-[650:35] SEMICOLON    ';'
-[651:5] CHRIST       'Christ'
-[651:12] IDENTIFIER   'stoneRolledAway'
-[651:27] COLON        ':'
-[651:29] BOOL         'bool'
-[651:34] ASSIGN       '='
-[651:36] FALSE        'false'
-[651:41] SEMICOLON    ';'
-[652:5] CHRIST       'Christ'
-[652:12] IDENTIFIER   'bodyPresent'
-[652:23] COLON        ':'
-[652:25] BOOL         'bool'
-[652:30] ASSIGN       '='
-[652:32] TRUE         'true'
-[652:36] SEMICOLON    ';'
-[653:5] MOVE         'move'
-[653:10] IDENTIFIER   'MaryMagdalene'
-[653:24] TO           'to'
-[653:27] IDENTIFIER   'Tomb'
-[653:31] SEMICOLON    ';'
-[654:5] MOVE         'move'
-[654:10] IDENTIFIER   'Women'
-[654:16] TO           'to'
-[654:19] IDENTIFIER   'Tomb'
-[654:23] SEMICOLON    ';'
-[655:5] IF           'if'
-[655:8] IDENTIFIER   'dayInNarrative'
-[655:23] EQ           '=='
-[655:26] INT_LITERAL  '3'
-[655:28] LBRACE       '{'
-[656:9] IDENTIFIER   'stoneRolledAway'
-[656:25] ASSIGN       '='
-[656:27] TRUE         'true'
-[656:31] SEMICOLON    ';'
-[657:9] IDENTIFIER   'bodyPresent'
-[657:21] ASSIGN       '='
-[657:23] FALSE        'false'
-[657:28] SEMICOLON    ';'
-[658:5] RBRACE       '}'
-[659:5] IF           'if'
-[659:8] IDENTIFIER   'stoneRolledAway'
-[659:24] AND          'and'
-[659:28] NOT          'not'
-[659:32] IDENTIFIER   'bodyPresent'
-[659:44] LBRACE       '{'
-[660:9] SPEAK        'speak'
-[660:15] IDENTIFIER   'Women'
-[660:20] COMMA        ','
-[660:22] TEXT_LITERAL 'The stone is moved and his body is not here!'
-[660:68] SEMICOLON    ';'
-[661:9] MOVE         'move'
-[661:14] IDENTIFIER   'Messenger'
+[633:15] IDENTIFIER   'CriminalLeft'
+[633:27] COMMA        ','
+[633:29] TEXT_LITERAL 'Save yourself and us!'
+[633:52] SEMICOLON    ';'
+[634:9] SPEAK        'speak'
+[634:15] IDENTIFIER   'CriminalRight'
+[634:28] COMMA        ','
+[634:30] TEXT_LITERAL 'Jesus, remember me in your kingdom.'
+[634:67] SEMICOLON    ';'
+[635:5] RBRACE       '}'
+[636:5] SPEAK        'speak'
+[636:11] IDENTIFIER   'Jesus'
+[636:16] COMMA        ','
+[636:18] TEXT_LITERAL 'It is finished.'
+[636:35] SEMICOLON    ';'
+[637:5] IDENTIFIER   'alive'
+[637:11] ASSIGN       '='
+[637:13] FALSE        'false'
+[637:18] SEMICOLON    ';'
+[638:5] IF           'if'
+[638:8] NOT          'not'
+[638:12] IDENTIFIER   'alive'
+[638:18] LBRACE       '{'
+[639:9] SPEAK        'speak'
+[639:15] IDENTIFIER   'Followers'
+[639:24] COMMA        ','
+[639:26] TEXT_LITERAL 'He has died.'
+[639:40] SEMICOLON    ';'
+[640:9] MOVE         'move'
+[640:14] IDENTIFIER   'JosephArimathea'
+[640:30] TO           'to'
+[640:33] IDENTIFIER   'Golgotha'
+[640:41] SEMICOLON    ';'
+[641:9] SPEAK        'speak'
+[641:15] IDENTIFIER   'JosephArimathea'
+[641:30] COMMA        ','
+[641:32] TEXT_LITERAL 'Pilate has allowed me to take his body.'
+[641:73] SEMICOLON    ';'
+[642:5] RBRACE       '}'
+[643:1] RBRACE       '}'
+[645:1] SCENE        'scene'
+[645:7] IDENTIFIER   'Burial'
+[645:14] AT           'at'
+[645:17] IDENTIFIER   'Tomb'
+[645:22] LBRACE       '{'
+[646:5] CHRIST       'Christ'
+[646:12] IDENTIFIER   'entranceSealed'
+[646:26] COLON        ':'
+[646:28] BOOL         'bool'
+[646:33] ASSIGN       '='
+[646:35] FALSE        'false'
+[646:40] SEMICOLON    ';'
+[647:5] MOVE         'move'
+[647:10] IDENTIFIER   'JosephArimathea'
+[647:26] TO           'to'
+[647:29] IDENTIFIER   'Tomb'
+[647:33] SEMICOLON    ';'
+[648:5] SPEAK        'speak'
+[648:11] IDENTIFIER   'JosephArimathea'
+[648:26] COMMA        ','
+[648:28] TEXT_LITERAL 'I lay his body in this tomb.'
+[648:58] SEMICOLON    ';'
+[649:5] SPEAK        'speak'
+[649:11] IDENTIFIER   'JosephArimathea'
+[649:26] COMMA        ','
+[649:28] TEXT_LITERAL 'Now roll the large stone across the entrance.'
+[649:75] SEMICOLON    ';'
+[650:5] IDENTIFIER   'entranceSealed'
+[650:20] ASSIGN       '='
+[650:22] TRUE         'true'
+[650:26] SEMICOLON    ';'
+[651:5] IF           'if'
+[651:8] IDENTIFIER   'entranceSealed'
+[651:23] LBRACE       '{'
+[652:9] MOVE         'move'
+[652:14] IDENTIFIER   'JosephArimathea'
+[652:30] TO           'to'
+[652:33] IDENTIFIER   'Road'
+[652:37] SEMICOLON    ';'
+[653:5] RBRACE       '}'
+[654:1] RBRACE       '}'
+[657:1] SCENE        'scene'
+[657:7] IDENTIFIER   'EmptyTomb'
+[657:17] AT           'at'
+[657:20] IDENTIFIER   'Tomb'
+[657:25] LBRACE       '{'
+[658:5] CHRIST       'Christ'
+[658:12] IDENTIFIER   'dayInNarrative'
+[658:26] COLON        ':'
+[658:28] INT          'int'
+[658:32] ASSIGN       '='
+[658:34] INT_LITERAL  '3'
+[658:35] SEMICOLON    ';'
+[659:5] CHRIST       'Christ'
+[659:12] IDENTIFIER   'stoneRolledAway'
+[659:27] COLON        ':'
+[659:29] BOOL         'bool'
+[659:34] ASSIGN       '='
+[659:36] FALSE        'false'
+[659:41] SEMICOLON    ';'
+[660:5] CHRIST       'Christ'
+[660:12] IDENTIFIER   'bodyPresent'
+[660:23] COLON        ':'
+[660:25] BOOL         'bool'
+[660:30] ASSIGN       '='
+[660:32] TRUE         'true'
+[660:36] SEMICOLON    ';'
+[661:5] MOVE         'move'
+[661:10] IDENTIFIER   'MaryMagdalene'
 [661:24] TO           'to'
 [661:27] IDENTIFIER   'Tomb'
 [661:31] SEMICOLON    ';'
-[662:9] SPEAK        'speak'
-[662:15] IDENTIFIER   'Messenger'
-[662:24] COMMA        ','
-[662:26] TEXT_LITERAL 'He is not here; he has risen. Tell his disciples.'
-[662:77] SEMICOLON    ';'
-[663:9] SPEAK        'speak'
-[663:15] IDENTIFIER   'Women'
-[663:20] COMMA        ','
-[663:22] TEXT_LITERAL 'We will take them the news.'
-[663:51] SEMICOLON    ';'
-[664:9] MOVE         'move'
-[664:14] IDENTIFIER   'Women'
-[664:20] TO           'to'
-[664:23] IDENTIFIER   'Jerusalem'
-[664:32] SEMICOLON    ';'
-[665:5] RBRACE       '}'
-[666:1] RBRACE       '}'
-[668:1] SCENE        'scene'
-[668:7] IDENTIFIER   'AppearanceToMary'
-[668:24] AT           'at'
-[668:27] IDENTIFIER   'Tomb'
-[668:32] LBRACE       '{'
-[669:5] MOVE         'move'
-[669:10] IDENTIFIER   'Jesus'
-[669:16] TO           'to'
-[669:19] IDENTIFIER   'Tomb'
-[669:23] SEMICOLON    ';'
-[670:5] SPEAK        'speak'
-[670:11] IDENTIFIER   'Jesus'
-[670:16] COMMA        ','
-[670:18] TEXT_LITERAL 'Mary.'
-[670:25] SEMICOLON    ';'
-[671:5] SPEAK        'speak'
-[671:11] IDENTIFIER   'MaryMagdalene'
-[671:24] COMMA        ','
-[671:26] TEXT_LITERAL 'Teacher!'
-[671:36] SEMICOLON    ';'
-[672:5] SPEAK        'speak'
-[672:11] IDENTIFIER   'Jesus'
-[672:16] COMMA        ','
-[672:18] TEXT_LITERAL 'Go and tell my brothers.'
-[672:44] SEMICOLON    ';'
-[673:5] MOVE         'move'
-[673:10] IDENTIFIER   'MaryMagdalene'
-[673:24] TO           'to'
-[673:27] IDENTIFIER   'Jerusalem'
-[673:36] SEMICOLON    ';'
-[674:5] SPEAK        'speak'
-[674:11] IDENTIFIER   'MaryMagdalene'
-[674:24] COMMA        ','
-[674:26] TEXT_LITERAL 'I have seen the Lord!'
-[674:49] SEMICOLON    ';'
-[675:1] RBRACE       '}'
-[677:1] SCENE        'scene'
-[677:7] IDENTIFIER   'RoadToEmmaus'
-[677:20] AT           'at'
-[677:23] IDENTIFIER   'EmmausRoad'
-[677:34] LBRACE       '{'
-[678:5] CHRIST       'Christ'
-[678:12] IDENTIFIER   'recognised'
-[678:22] COLON        ':'
-[678:24] BOOL         'bool'
-[678:29] ASSIGN       '='
-[678:31] FALSE        'false'
-[678:36] SEMICOLON    ';'
-[679:5] MOVE         'move'
-[679:10] IDENTIFIER   'Cleopas'
-[679:18] TO           'to'
-[679:21] IDENTIFIER   'EmmausRoad'
-[679:31] SEMICOLON    ';'
-[680:5] MOVE         'move'
-[680:10] IDENTIFIER   'Companion'
-[680:20] TO           'to'
-[680:23] IDENTIFIER   'EmmausRoad'
-[680:33] SEMICOLON    ';'
+[662:5] MOVE         'move'
+[662:10] IDENTIFIER   'Women'
+[662:16] TO           'to'
+[662:19] IDENTIFIER   'Tomb'
+[662:23] SEMICOLON    ';'
+[663:5] IF           'if'
+[663:8] IDENTIFIER   'dayInNarrative'
+[663:23] EQ           '=='
+[663:26] INT_LITERAL  '3'
+[663:28] LBRACE       '{'
+[664:9] IDENTIFIER   'stoneRolledAway'
+[664:25] ASSIGN       '='
+[664:27] TRUE         'true'
+[664:31] SEMICOLON    ';'
+[665:9] IDENTIFIER   'bodyPresent'
+[665:21] ASSIGN       '='
+[665:23] FALSE        'false'
+[665:28] SEMICOLON    ';'
+[666:5] RBRACE       '}'
+[667:5] IF           'if'
+[667:8] IDENTIFIER   'stoneRolledAway'
+[667:24] AND          'and'
+[667:28] NOT          'not'
+[667:32] IDENTIFIER   'bodyPresent'
+[667:44] LBRACE       '{'
+[668:9] SPEAK        'speak'
+[668:15] IDENTIFIER   'Women'
+[668:20] COMMA        ','
+[668:22] TEXT_LITERAL 'The stone is moved and his body is not here!'
+[668:68] SEMICOLON    ';'
+[669:9] MOVE         'move'
+[669:14] IDENTIFIER   'Messenger'
+[669:24] TO           'to'
+[669:27] IDENTIFIER   'Tomb'
+[669:31] SEMICOLON    ';'
+[670:9] SPEAK        'speak'
+[670:15] IDENTIFIER   'Messenger'
+[670:24] COMMA        ','
+[670:26] TEXT_LITERAL 'He is not here; he has risen. Tell his disciples.'
+[670:77] SEMICOLON    ';'
+[671:9] SPEAK        'speak'
+[671:15] IDENTIFIER   'Women'
+[671:20] COMMA        ','
+[671:22] TEXT_LITERAL 'We will take them the news.'
+[671:51] SEMICOLON    ';'
+[672:9] MOVE         'move'
+[672:14] IDENTIFIER   'Women'
+[672:20] TO           'to'
+[672:23] IDENTIFIER   'Jerusalem'
+[672:32] SEMICOLON    ';'
+[673:5] RBRACE       '}'
+[674:1] RBRACE       '}'
+[676:1] SCENE        'scene'
+[676:7] IDENTIFIER   'AppearanceToMary'
+[676:24] AT           'at'
+[676:27] IDENTIFIER   'Tomb'
+[676:32] LBRACE       '{'
+[677:5] MOVE         'move'
+[677:10] IDENTIFIER   'Jesus'
+[677:16] TO           'to'
+[677:19] IDENTIFIER   'Tomb'
+[677:23] SEMICOLON    ';'
+[678:5] SPEAK        'speak'
+[678:11] IDENTIFIER   'Jesus'
+[678:16] COMMA        ','
+[678:18] TEXT_LITERAL 'Mary.'
+[678:25] SEMICOLON    ';'
+[679:5] SPEAK        'speak'
+[679:11] IDENTIFIER   'MaryMagdalene'
+[679:24] COMMA        ','
+[679:26] TEXT_LITERAL 'Teacher!'
+[679:36] SEMICOLON    ';'
+[680:5] SPEAK        'speak'
+[680:11] IDENTIFIER   'Jesus'
+[680:16] COMMA        ','
+[680:18] TEXT_LITERAL 'Go and tell my brothers.'
+[680:44] SEMICOLON    ';'
 [681:5] MOVE         'move'
-[681:10] IDENTIFIER   'Jesus'
-[681:16] TO           'to'
-[681:19] IDENTIFIER   'EmmausRoad'
-[681:29] SEMICOLON    ';'
+[681:10] IDENTIFIER   'MaryMagdalene'
+[681:24] TO           'to'
+[681:27] IDENTIFIER   'Jerusalem'
+[681:36] SEMICOLON    ';'
 [682:5] SPEAK        'speak'
-[682:11] IDENTIFIER   'Cleopas'
-[682:18] COMMA        ','
-[682:20] TEXT_LITERAL 'Have you not heard what happened in Jerusalem?'
-[682:68] SEMICOLON    ';'
-[683:5] SPEAK        'speak'
-[683:11] IDENTIFIER   'Jesus'
-[683:16] COMMA        ','
-[683:18] TEXT_LITERAL 'Let me explain what the prophets said.'
-[683:58] SEMICOLON    ';'
-[684:5] IF           'if'
-[684:8] NOT          'not'
-[684:12] IDENTIFIER   'recognised'
-[684:23] LBRACE       '{'
-[685:9] SPEAK        'speak'
-[685:15] IDENTIFIER   'Companion'
-[685:24] COMMA        ','
-[685:26] TEXT_LITERAL 'It is getting late. Stay and eat with us.'
-[685:69] SEMICOLON    ';'
-[686:5] RBRACE       '}'
-[687:1] RBRACE       '}'
-[689:1] SCENE        'scene'
-[689:7] IDENTIFIER   'SupperAtEmmaus'
-[689:22] AT           'at'
-[689:25] IDENTIFIER   'Emmaus'
-[689:32] LBRACE       '{'
-[690:5] CHRIST       'Christ'
-[690:12] IDENTIFIER   'recognised'
-[690:22] COLON        ':'
-[690:24] BOOL         'bool'
-[690:29] ASSIGN       '='
-[690:31] FALSE        'false'
-[690:36] SEMICOLON    ';'
-[691:5] MOVE         'move'
-[691:10] IDENTIFIER   'Cleopas'
-[691:18] TO           'to'
-[691:21] IDENTIFIER   'Emmaus'
-[691:27] SEMICOLON    ';'
-[692:5] MOVE         'move'
-[692:10] IDENTIFIER   'Companion'
-[692:20] TO           'to'
-[692:23] IDENTIFIER   'Emmaus'
-[692:29] SEMICOLON    ';'
-[693:5] MOVE         'move'
-[693:10] IDENTIFIER   'Jesus'
-[693:16] TO           'to'
-[693:19] IDENTIFIER   'Emmaus'
-[693:25] SEMICOLON    ';'
-[694:5] SPEAK        'speak'
-[694:11] IDENTIFIER   'Jesus'
-[694:16] COMMA        ','
-[694:18] TEXT_LITERAL 'I give thanks and break the bread.'
-[694:54] SEMICOLON    ';'
-[695:5] IDENTIFIER   'recognised'
-[695:16] ASSIGN       '='
-[695:18] TRUE         'true'
-[695:22] SEMICOLON    ';'
-[696:5] IF           'if'
-[696:8] IDENTIFIER   'recognised'
-[696:19] LBRACE       '{'
-[697:9] SPEAK        'speak'
-[697:15] IDENTIFIER   'Cleopas'
-[697:22] COMMA        ','
-[697:24] TEXT_LITERAL 'It is the Lord!'
-[697:41] SEMICOLON    ';'
-[698:9] MOVE         'move'
-[698:14] IDENTIFIER   'Cleopas'
-[698:22] TO           'to'
-[698:25] IDENTIFIER   'Jerusalem'
-[698:34] SEMICOLON    ';'
-[699:9] MOVE         'move'
-[699:14] IDENTIFIER   'Companion'
-[699:24] TO           'to'
-[699:27] IDENTIFIER   'Jerusalem'
-[699:36] SEMICOLON    ';'
-[700:5] RBRACE       '}'
-[701:1] RBRACE       '}'
-[703:1] SCENE        'scene'
-[703:7] IDENTIFIER   'AppearanceToDisciples'
-[703:29] AT           'at'
-[703:32] IDENTIFIER   'Jerusalem'
-[703:42] LBRACE       '{'
-[704:5] CHRIST       'Christ'
-[704:12] IDENTIFIER   'thomasPresent'
-[704:25] COLON        ':'
-[704:27] BOOL         'bool'
-[704:32] ASSIGN       '='
-[704:34] FALSE        'false'
-[704:39] SEMICOLON    ';'
-[705:5] MOVE         'move'
-[705:10] IDENTIFIER   'Disciples'
-[705:20] TO           'to'
-[705:23] IDENTIFIER   'Jerusalem'
-[705:32] SEMICOLON    ';'
-[706:5] MOVE         'move'
-[706:10] IDENTIFIER   'Jesus'
-[706:16] TO           'to'
-[706:19] IDENTIFIER   'Jerusalem'
-[706:28] SEMICOLON    ';'
-[707:5] SPEAK        'speak'
-[707:11] IDENTIFIER   'Jesus'
-[707:16] COMMA        ','
-[707:18] TEXT_LITERAL 'Peace be with you.'
-[707:38] SEMICOLON    ';'
-[708:5] IF           'if'
-[708:8] NOT          'not'
-[708:12] IDENTIFIER   'thomasPresent'
-[708:26] LBRACE       '{'
-[709:9] MOVE         'move'
-[709:14] IDENTIFIER   'Thomas'
-[709:21] TO           'to'
-[709:24] IDENTIFIER   'Jerusalem'
-[709:33] SEMICOLON    ';'
-[710:9] SPEAK        'speak'
-[710:15] IDENTIFIER   'Disciples'
-[710:24] COMMA        ','
-[710:26] TEXT_LITERAL 'Thomas, we have seen the Lord!'
-[710:58] SEMICOLON    ';'
-[711:9] SPEAK        'speak'
-[711:15] IDENTIFIER   'Thomas'
-[711:21] COMMA        ','
-[711:23] TEXT_LITERAL 'I will not believe until I see and touch his wounds.'
-[711:77] SEMICOLON    ';'
-[712:5] RBRACE       '}'
-[713:1] RBRACE       '}'
-[715:1] SCENE        'scene'
-[715:7] IDENTIFIER   'ThomasBelieves'
-[715:22] AT           'at'
-[715:25] IDENTIFIER   'Jerusalem'
-[715:35] LBRACE       '{'
-[716:5] CHRIST       'Christ'
-[716:12] IDENTIFIER   'thomasDoubts'
-[716:24] COLON        ':'
-[716:26] BOOL         'bool'
-[716:31] ASSIGN       '='
-[716:33] TRUE         'true'
-[716:37] SEMICOLON    ';'
-[717:5] MOVE         'move'
-[717:10] IDENTIFIER   'Jesus'
-[717:16] TO           'to'
-[717:19] IDENTIFIER   'Jerusalem'
-[717:28] SEMICOLON    ';'
-[718:5] SPEAK        'speak'
-[718:11] IDENTIFIER   'Jesus'
-[718:16] COMMA        ','
-[718:18] TEXT_LITERAL 'Thomas, touch my hands. Stop doubting and believe.'
-[718:70] SEMICOLON    ';'
-[719:5] IDENTIFIER   'thomasDoubts'
-[719:18] ASSIGN       '='
-[719:20] FALSE        'false'
-[719:25] SEMICOLON    ';'
-[720:5] IF           'if'
-[720:8] NOT          'not'
-[720:12] IDENTIFIER   'thomasDoubts'
-[720:25] LBRACE       '{'
-[721:9] SPEAK        'speak'
-[721:15] IDENTIFIER   'Thomas'
-[721:21] COMMA        ','
-[721:23] TEXT_LITERAL 'My Lord and my God!'
-[721:44] SEMICOLON    ';'
-[722:5] RBRACE       '}'
-[723:1] RBRACE       '}'
-[725:1] SCENE        'scene'
-[725:7] IDENTIFIER   'Ascension'
-[725:17] AT           'at'
-[725:20] IDENTIFIER   'MountOfOlives'
-[725:34] LBRACE       '{'
-[726:5] CHRIST       'Christ'
-[726:12] IDENTIFIER   'appearanceDays'
-[726:26] COLON        ':'
-[726:28] INT          'int'
-[726:32] ASSIGN       '='
-[726:34] INT_LITERAL  '40'
-[726:36] SEMICOLON    ';'
-[727:5] CHRIST       'Christ'
-[727:12] IDENTIFIER   'day'
-[727:15] COLON        ':'
-[727:17] INT          'int'
-[727:21] ASSIGN       '='
-[727:23] INT_LITERAL  '0'
-[727:24] SEMICOLON    ';'
-[728:5] CHRIST       'Christ'
-[728:12] IDENTIFIER   'ascended'
-[728:20] COLON        ':'
-[728:22] BOOL         'bool'
-[728:27] ASSIGN       '='
-[728:29] FALSE        'false'
-[728:34] SEMICOLON    ';'
-[729:5] REPEAT       'repeat'
-[729:12] IDENTIFIER   'appearanceDays'
-[729:27] LBRACE       '{'
-[730:9] IDENTIFIER   'day'
-[730:13] ASSIGN       '='
-[730:15] IDENTIFIER   'day'
-[730:19] PLUS         '+'
-[730:21] INT_LITERAL  '1'
-[730:22] SEMICOLON    ';'
-[731:9] IF           'if'
-[731:12] IDENTIFIER   'day'
-[731:16] EQ           '=='
-[731:19] INT_LITERAL  '1'
-[731:21] LBRACE       '{'
-[732:13] SPEAK        'speak'
-[732:19] IDENTIFIER   'Disciples'
-[732:28] COMMA        ','
-[732:30] TEXT_LITERAL 'He is risen and is with us.'
-[732:59] SEMICOLON    ';'
-[733:9] RBRACE       '}'
-[734:9] IF           'if'
-[734:12] IDENTIFIER   'day'
-[734:16] EQ           '=='
-[734:19] INT_LITERAL  '8'
-[734:21] LBRACE       '{'
-[735:13] SPEAK        'speak'
-[735:19] IDENTIFIER   'Jesus'
-[735:24] COMMA        ','
-[735:26] TEXT_LITERAL 'Peace be with you again.'
-[735:52] SEMICOLON    ';'
-[736:9] RBRACE       '}'
-[737:9] IF           'if'
-[737:12] IDENTIFIER   'day'
-[737:16] EQ           '=='
-[737:19] INT_LITERAL  '20'
-[737:22] LBRACE       '{'
-[738:13] SPEAK        'speak'
-[738:19] IDENTIFIER   'Jesus'
-[738:24] COMMA        ','
-[738:26] TEXT_LITERAL 'Peter, feed my sheep.'
-[738:49] SEMICOLON    ';'
-[739:9] RBRACE       '}'
-[740:9] IF           'if'
-[740:12] IDENTIFIER   'day'
-[740:16] EQ           '=='
-[740:19] INT_LITERAL  '40'
-[740:22] LBRACE       '{'
-[741:13] SPEAK        'speak'
-[741:19] IDENTIFIER   'Jesus'
-[741:24] COMMA        ','
-[741:26] TEXT_LITERAL 'Come with me to the Mount of Olives.'
-[741:64] SEMICOLON    ';'
-[742:9] RBRACE       '}'
-[743:5] RBRACE       '}'
-[744:5] MOVE         'move'
-[744:10] IDENTIFIER   'Jesus'
-[744:16] TO           'to'
-[744:19] IDENTIFIER   'MountOfOlives'
-[744:32] SEMICOLON    ';'
-[745:5] MOVE         'move'
-[745:10] IDENTIFIER   'Disciples'
-[745:20] TO           'to'
-[745:23] IDENTIFIER   'MountOfOlives'
-[745:36] SEMICOLON    ';'
-[746:5] IF           'if'
-[746:8] IDENTIFIER   'day'
-[746:12] EQ           '=='
-[746:15] IDENTIFIER   'appearanceDays'
-[746:30] LBRACE       '{'
-[747:9] SPEAK        'speak'
-[747:15] IDENTIFIER   'Jesus'
-[747:20] COMMA        ','
-[747:22] TEXT_LITERAL 'Go and make disciples of all nations.'
-[747:61] SEMICOLON    ';'
-[748:9] IDENTIFIER   'ascended'
-[748:18] ASSIGN       '='
-[748:20] TRUE         'true'
-[748:24] SEMICOLON    ';'
-[749:5] RBRACE       '}'
-[750:5] IF           'if'
-[750:8] IDENTIFIER   'ascended'
-[750:17] LBRACE       '{'
-[751:9] SPEAK        'speak'
-[751:15] IDENTIFIER   'Disciples'
-[751:24] COMMA        ','
-[751:26] TEXT_LITERAL 'He is taken up into heaven!'
-[751:55] SEMICOLON    ';'
-[752:9] MOVE         'move'
-[752:14] IDENTIFIER   'Disciples'
-[752:24] TO           'to'
-[752:27] IDENTIFIER   'Jerusalem'
-[752:36] SEMICOLON    ';'
-[753:5] RBRACE       '}'
-[754:1] RBRACE       '}'
-[755:1] EOF          ''
+[682:11] IDENTIFIER   'MaryMagdalene'
+[682:24] COMMA        ','
+[682:26] TEXT_LITERAL 'I have seen the Lord!'
+[682:49] SEMICOLON    ';'
+[683:1] RBRACE       '}'
+[685:1] SCENE        'scene'
+[685:7] IDENTIFIER   'RoadToEmmaus'
+[685:20] AT           'at'
+[685:23] IDENTIFIER   'EmmausRoad'
+[685:34] LBRACE       '{'
+[686:5] CHRIST       'Christ'
+[686:12] IDENTIFIER   'recognised'
+[686:22] COLON        ':'
+[686:24] BOOL         'bool'
+[686:29] ASSIGN       '='
+[686:31] FALSE        'false'
+[686:36] SEMICOLON    ';'
+[687:5] MOVE         'move'
+[687:10] IDENTIFIER   'Cleopas'
+[687:18] TO           'to'
+[687:21] IDENTIFIER   'EmmausRoad'
+[687:31] SEMICOLON    ';'
+[688:5] MOVE         'move'
+[688:10] IDENTIFIER   'Companion'
+[688:20] TO           'to'
+[688:23] IDENTIFIER   'EmmausRoad'
+[688:33] SEMICOLON    ';'
+[689:5] MOVE         'move'
+[689:10] IDENTIFIER   'Jesus'
+[689:16] TO           'to'
+[689:19] IDENTIFIER   'EmmausRoad'
+[689:29] SEMICOLON    ';'
+[690:5] SPEAK        'speak'
+[690:11] IDENTIFIER   'Cleopas'
+[690:18] COMMA        ','
+[690:20] TEXT_LITERAL 'Have you not heard what happened in Jerusalem?'
+[690:68] SEMICOLON    ';'
+[691:5] SPEAK        'speak'
+[691:11] IDENTIFIER   'Jesus'
+[691:16] COMMA        ','
+[691:18] TEXT_LITERAL 'Let me explain what the prophets said.'
+[691:58] SEMICOLON    ';'
+[692:5] IF           'if'
+[692:8] NOT          'not'
+[692:12] IDENTIFIER   'recognised'
+[692:23] LBRACE       '{'
+[693:9] SPEAK        'speak'
+[693:15] IDENTIFIER   'Companion'
+[693:24] COMMA        ','
+[693:26] TEXT_LITERAL 'It is getting late. Stay and eat with us.'
+[693:69] SEMICOLON    ';'
+[694:5] RBRACE       '}'
+[695:1] RBRACE       '}'
+[697:1] SCENE        'scene'
+[697:7] IDENTIFIER   'SupperAtEmmaus'
+[697:22] AT           'at'
+[697:25] IDENTIFIER   'Emmaus'
+[697:32] LBRACE       '{'
+[698:5] CHRIST       'Christ'
+[698:12] IDENTIFIER   'recognised'
+[698:22] COLON        ':'
+[698:24] BOOL         'bool'
+[698:29] ASSIGN       '='
+[698:31] FALSE        'false'
+[698:36] SEMICOLON    ';'
+[699:5] MOVE         'move'
+[699:10] IDENTIFIER   'Cleopas'
+[699:18] TO           'to'
+[699:21] IDENTIFIER   'Emmaus'
+[699:27] SEMICOLON    ';'
+[700:5] MOVE         'move'
+[700:10] IDENTIFIER   'Companion'
+[700:20] TO           'to'
+[700:23] IDENTIFIER   'Emmaus'
+[700:29] SEMICOLON    ';'
+[701:5] MOVE         'move'
+[701:10] IDENTIFIER   'Jesus'
+[701:16] TO           'to'
+[701:19] IDENTIFIER   'Emmaus'
+[701:25] SEMICOLON    ';'
+[702:5] SPEAK        'speak'
+[702:11] IDENTIFIER   'Jesus'
+[702:16] COMMA        ','
+[702:18] TEXT_LITERAL 'I give thanks and break the bread.'
+[702:54] SEMICOLON    ';'
+[703:5] IDENTIFIER   'recognised'
+[703:16] ASSIGN       '='
+[703:18] TRUE         'true'
+[703:22] SEMICOLON    ';'
+[704:5] IF           'if'
+[704:8] IDENTIFIER   'recognised'
+[704:19] LBRACE       '{'
+[705:9] SPEAK        'speak'
+[705:15] IDENTIFIER   'Cleopas'
+[705:22] COMMA        ','
+[705:24] TEXT_LITERAL 'It is the Lord!'
+[705:41] SEMICOLON    ';'
+[706:9] MOVE         'move'
+[706:14] IDENTIFIER   'Cleopas'
+[706:22] TO           'to'
+[706:25] IDENTIFIER   'Jerusalem'
+[706:34] SEMICOLON    ';'
+[707:9] MOVE         'move'
+[707:14] IDENTIFIER   'Companion'
+[707:24] TO           'to'
+[707:27] IDENTIFIER   'Jerusalem'
+[707:36] SEMICOLON    ';'
+[708:5] RBRACE       '}'
+[709:1] RBRACE       '}'
+[711:1] SCENE        'scene'
+[711:7] IDENTIFIER   'AppearanceToDisciples'
+[711:29] AT           'at'
+[711:32] IDENTIFIER   'Jerusalem'
+[711:42] LBRACE       '{'
+[712:5] CHRIST       'Christ'
+[712:12] IDENTIFIER   'thomasPresent'
+[712:25] COLON        ':'
+[712:27] BOOL         'bool'
+[712:32] ASSIGN       '='
+[712:34] FALSE        'false'
+[712:39] SEMICOLON    ';'
+[713:5] MOVE         'move'
+[713:10] IDENTIFIER   'Disciples'
+[713:20] TO           'to'
+[713:23] IDENTIFIER   'Jerusalem'
+[713:32] SEMICOLON    ';'
+[714:5] MOVE         'move'
+[714:10] IDENTIFIER   'Jesus'
+[714:16] TO           'to'
+[714:19] IDENTIFIER   'Jerusalem'
+[714:28] SEMICOLON    ';'
+[715:5] SPEAK        'speak'
+[715:11] IDENTIFIER   'Jesus'
+[715:16] COMMA        ','
+[715:18] TEXT_LITERAL 'Peace be with you.'
+[715:38] SEMICOLON    ';'
+[716:5] IF           'if'
+[716:8] NOT          'not'
+[716:12] IDENTIFIER   'thomasPresent'
+[716:26] LBRACE       '{'
+[717:9] MOVE         'move'
+[717:14] IDENTIFIER   'Thomas'
+[717:21] TO           'to'
+[717:24] IDENTIFIER   'Jerusalem'
+[717:33] SEMICOLON    ';'
+[718:9] SPEAK        'speak'
+[718:15] IDENTIFIER   'Disciples'
+[718:24] COMMA        ','
+[718:26] TEXT_LITERAL 'Thomas, we have seen the Lord!'
+[718:58] SEMICOLON    ';'
+[719:9] SPEAK        'speak'
+[719:15] IDENTIFIER   'Thomas'
+[719:21] COMMA        ','
+[719:23] TEXT_LITERAL 'I will not believe until I see and touch his wounds.'
+[719:77] SEMICOLON    ';'
+[720:5] RBRACE       '}'
+[721:1] RBRACE       '}'
+[723:1] SCENE        'scene'
+[723:7] IDENTIFIER   'ThomasBelieves'
+[723:22] AT           'at'
+[723:25] IDENTIFIER   'Jerusalem'
+[723:35] LBRACE       '{'
+[724:5] CHRIST       'Christ'
+[724:12] IDENTIFIER   'thomasDoubts'
+[724:24] COLON        ':'
+[724:26] BOOL         'bool'
+[724:31] ASSIGN       '='
+[724:33] TRUE         'true'
+[724:37] SEMICOLON    ';'
+[725:5] MOVE         'move'
+[725:10] IDENTIFIER   'Jesus'
+[725:16] TO           'to'
+[725:19] IDENTIFIER   'Jerusalem'
+[725:28] SEMICOLON    ';'
+[726:5] SPEAK        'speak'
+[726:11] IDENTIFIER   'Jesus'
+[726:16] COMMA        ','
+[726:18] TEXT_LITERAL 'Thomas, touch my hands. Stop doubting and believe.'
+[726:70] SEMICOLON    ';'
+[727:5] IDENTIFIER   'thomasDoubts'
+[727:18] ASSIGN       '='
+[727:20] FALSE        'false'
+[727:25] SEMICOLON    ';'
+[728:5] IF           'if'
+[728:8] NOT          'not'
+[728:12] IDENTIFIER   'thomasDoubts'
+[728:25] LBRACE       '{'
+[729:9] SPEAK        'speak'
+[729:15] IDENTIFIER   'Thomas'
+[729:21] COMMA        ','
+[729:23] TEXT_LITERAL 'My Lord and my God!'
+[729:44] SEMICOLON    ';'
+[730:5] RBRACE       '}'
+[731:1] RBRACE       '}'
+[733:1] SCENE        'scene'
+[733:7] IDENTIFIER   'Ascension'
+[733:17] AT           'at'
+[733:20] IDENTIFIER   'MountOfOlives'
+[733:34] LBRACE       '{'
+[734:5] CHRIST       'Christ'
+[734:12] IDENTIFIER   'appearanceDays'
+[734:26] COLON        ':'
+[734:28] INT          'int'
+[734:32] ASSIGN       '='
+[734:34] INT_LITERAL  '40'
+[734:36] SEMICOLON    ';'
+[735:5] CHRIST       'Christ'
+[735:12] IDENTIFIER   'day'
+[735:15] COLON        ':'
+[735:17] INT          'int'
+[735:21] ASSIGN       '='
+[735:23] INT_LITERAL  '0'
+[735:24] SEMICOLON    ';'
+[736:5] CHRIST       'Christ'
+[736:12] IDENTIFIER   'ascended'
+[736:20] COLON        ':'
+[736:22] BOOL         'bool'
+[736:27] ASSIGN       '='
+[736:29] FALSE        'false'
+[736:34] SEMICOLON    ';'
+[737:5] REPEAT       'repeat'
+[737:12] IDENTIFIER   'appearanceDays'
+[737:27] LBRACE       '{'
+[738:9] IDENTIFIER   'day'
+[738:13] ASSIGN       '='
+[738:15] IDENTIFIER   'day'
+[738:19] PLUS         '+'
+[738:21] INT_LITERAL  '1'
+[738:22] SEMICOLON    ';'
+[739:9] IF           'if'
+[739:12] IDENTIFIER   'day'
+[739:16] EQ           '=='
+[739:19] INT_LITERAL  '1'
+[739:21] LBRACE       '{'
+[740:13] SPEAK        'speak'
+[740:19] IDENTIFIER   'Disciples'
+[740:28] COMMA        ','
+[740:30] TEXT_LITERAL 'He is risen and is with us.'
+[740:59] SEMICOLON    ';'
+[741:9] RBRACE       '}'
+[742:9] IF           'if'
+[742:12] IDENTIFIER   'day'
+[742:16] EQ           '=='
+[742:19] INT_LITERAL  '8'
+[742:21] LBRACE       '{'
+[743:13] SPEAK        'speak'
+[743:19] IDENTIFIER   'Jesus'
+[743:24] COMMA        ','
+[743:26] TEXT_LITERAL 'Peace be with you again.'
+[743:52] SEMICOLON    ';'
+[744:9] RBRACE       '}'
+[745:9] IF           'if'
+[745:12] IDENTIFIER   'day'
+[745:16] EQ           '=='
+[745:19] INT_LITERAL  '20'
+[745:22] LBRACE       '{'
+[746:13] SPEAK        'speak'
+[746:19] IDENTIFIER   'Jesus'
+[746:24] COMMA        ','
+[746:26] TEXT_LITERAL 'Peter, feed my sheep.'
+[746:49] SEMICOLON    ';'
+[747:9] RBRACE       '}'
+[748:9] IF           'if'
+[748:12] IDENTIFIER   'day'
+[748:16] EQ           '=='
+[748:19] INT_LITERAL  '40'
+[748:22] LBRACE       '{'
+[749:13] SPEAK        'speak'
+[749:19] IDENTIFIER   'Jesus'
+[749:24] COMMA        ','
+[749:26] TEXT_LITERAL 'Come with me to the Mount of Olives.'
+[749:64] SEMICOLON    ';'
+[750:9] RBRACE       '}'
+[751:5] RBRACE       '}'
+[752:5] MOVE         'move'
+[752:10] IDENTIFIER   'Jesus'
+[752:16] TO           'to'
+[752:19] IDENTIFIER   'MountOfOlives'
+[752:32] SEMICOLON    ';'
+[753:5] MOVE         'move'
+[753:10] IDENTIFIER   'Disciples'
+[753:20] TO           'to'
+[753:23] IDENTIFIER   'MountOfOlives'
+[753:36] SEMICOLON    ';'
+[754:5] IF           'if'
+[754:8] IDENTIFIER   'day'
+[754:12] EQ           '=='
+[754:15] IDENTIFIER   'appearanceDays'
+[754:30] LBRACE       '{'
+[755:9] SPEAK        'speak'
+[755:15] IDENTIFIER   'Jesus'
+[755:20] COMMA        ','
+[755:22] TEXT_LITERAL 'Go and make disciples of all nations.'
+[755:61] SEMICOLON    ';'
+[756:9] IDENTIFIER   'ascended'
+[756:18] ASSIGN       '='
+[756:20] TRUE         'true'
+[756:24] SEMICOLON    ';'
+[757:5] RBRACE       '}'
+[758:5] IF           'if'
+[758:8] IDENTIFIER   'ascended'
+[758:17] LBRACE       '{'
+[759:9] SPEAK        'speak'
+[759:15] IDENTIFIER   'Disciples'
+[759:24] COMMA        ','
+[759:26] TEXT_LITERAL 'He is taken up into heaven!'
+[759:55] SEMICOLON    ';'
+[760:9] MOVE         'move'
+[760:14] IDENTIFIER   'Disciples'
+[760:24] TO           'to'
+[760:27] IDENTIFIER   'Jerusalem'
+[760:36] SEMICOLON    ';'
+[761:5] RBRACE       '}'
+[762:1] RBRACE       '}'
+[763:1] EOF          ''
 
 AST 
 Program
@@ -3868,16 +3903,38 @@ Program
             Move(Jesus -> Jerusalem)
   Scene(TriumphalEntry at Jerusalem)
     Block
+      VarDecl(Christ branches: int)
+        Literal(int: 12)
+      VarDecl(Christ waved: int)
+        Literal(int: 0)
       Move(Crowd -> Jerusalem)
       Speak(Jesus)
         Literal(text: I enter Jerusalem riding on a donkey.)
       Repeat
         count:
-          Literal(int: 3)
+          Var(branches)
         body:
           Block
+            Assign(waved)
+              Binary(+)
+                Var(waved)
+                Literal(int: 1)
             Speak(Crowd)
-              Literal(text: Hosanna! Blessed is he who comes in the name of the Lord!)
+              Literal(text: We lay a palm branch on the road.)
+      If
+        cond:
+          Binary(==)
+            Var(waved)
+            Var(branches)
+        then:
+          Block
+            Repeat
+              count:
+                Literal(int: 3)
+              body:
+                Block
+                  Speak(Crowd)
+                    Literal(text: Hosanna! Blessed is he who comes in the name of the Lord!)
   Scene(CleansingTheTemple at Temple)
     Block
       VarDecl(Christ tradersPresent: bool)
@@ -4392,29 +4449,31 @@ lazarusAlive -> bool (scope=72, binding=39, ir=lazarusAlive$72$39)
 messengers -> int (scope=74, binding=40, ir=messengers$74$40)
 sent -> int (scope=74, binding=41, ir=sent$74$41)
 donkeyObtained -> bool (scope=74, binding=42, ir=donkeyObtained$74$42)
-tradersPresent -> bool (scope=80, binding=43, ir=tradersPresent$80$43)
-silver -> int (scope=83, binding=44, ir=silver$83$44)
-price -> int (scope=83, binding=45, ir=price$83$45)
-disciplesAtTable -> int (scope=85, binding=46, ir=disciplesAtTable$85$46)
-feetWashed -> int (scope=85, binding=47, ir=feetWashed$85$47)
-prayers -> int (scope=89, binding=48, ir=prayers$89$48)
-asleep -> bool (scope=89, binding=49, ir=asleep$89$49)
-denials -> int (scope=93, binding=50, ir=denials$93$50)
-warning -> text (scope=93, binding=51, ir=warning$93$51)
-condemned -> bool (scope=97, binding=52, ir=condemned$97$52)
-alive -> bool (scope=99, binding=53, ir=alive$99$53)
-others -> int (scope=99, binding=54, ir=others$99$54)
-entranceSealed -> bool (scope=102, binding=55, ir=entranceSealed$102$55)
-dayInNarrative -> int (scope=104, binding=56, ir=dayInNarrative$104$56)
-stoneRolledAway -> bool (scope=104, binding=57, ir=stoneRolledAway$104$57)
-bodyPresent -> bool (scope=104, binding=58, ir=bodyPresent$104$58)
-recognised -> bool (scope=108, binding=59, ir=recognised$108$59)
-recognised -> bool (scope=110, binding=60, ir=recognised$110$60)
-thomasPresent -> bool (scope=112, binding=61, ir=thomasPresent$112$61)
-thomasDoubts -> bool (scope=114, binding=62, ir=thomasDoubts$114$62)
-appearanceDays -> int (scope=116, binding=63, ir=appearanceDays$116$63)
-day -> int (scope=116, binding=64, ir=day$116$64)
-ascended -> bool (scope=116, binding=65, ir=ascended$116$65)
+branches -> int (scope=78, binding=43, ir=branches$78$43)
+waved -> int (scope=78, binding=44, ir=waved$78$44)
+tradersPresent -> bool (scope=82, binding=45, ir=tradersPresent$82$45)
+silver -> int (scope=85, binding=46, ir=silver$85$46)
+price -> int (scope=85, binding=47, ir=price$85$47)
+disciplesAtTable -> int (scope=87, binding=48, ir=disciplesAtTable$87$48)
+feetWashed -> int (scope=87, binding=49, ir=feetWashed$87$49)
+prayers -> int (scope=91, binding=50, ir=prayers$91$50)
+asleep -> bool (scope=91, binding=51, ir=asleep$91$51)
+denials -> int (scope=95, binding=52, ir=denials$95$52)
+warning -> text (scope=95, binding=53, ir=warning$95$53)
+condemned -> bool (scope=99, binding=54, ir=condemned$99$54)
+alive -> bool (scope=101, binding=55, ir=alive$101$55)
+others -> int (scope=101, binding=56, ir=others$101$56)
+entranceSealed -> bool (scope=104, binding=57, ir=entranceSealed$104$57)
+dayInNarrative -> int (scope=106, binding=58, ir=dayInNarrative$106$58)
+stoneRolledAway -> bool (scope=106, binding=59, ir=stoneRolledAway$106$59)
+bodyPresent -> bool (scope=106, binding=60, ir=bodyPresent$106$60)
+recognised -> bool (scope=110, binding=61, ir=recognised$110$61)
+recognised -> bool (scope=112, binding=62, ir=recognised$112$62)
+thomasPresent -> bool (scope=114, binding=63, ir=thomasPresent$114$63)
+thomasDoubts -> bool (scope=116, binding=64, ir=thomasDoubts$116$64)
+appearanceDays -> int (scope=118, binding=65, ir=appearanceDays$118$65)
+day -> int (scope=118, binding=66, ir=day$118$66)
+ascended -> bool (scope=118, binding=67, ir=ascended$118$67)
 
 ANNOTATED AST
 Program
@@ -5289,16 +5348,38 @@ Program
             Move(Jesus -> Jerusalem)
   Scene(TriumphalEntry at Jerusalem)
     Block
+      VarDecl(Christ branches: int)
+        Literal(int: 12) : int
+      VarDecl(Christ waved: int)
+        Literal(int: 0) : int
       Move(Crowd -> Jerusalem)
       Speak(Jesus)
         Literal(text: I enter Jerusalem riding on a donkey.) : text
       Repeat
         count:
-          Literal(int: 3) : int
+          Var(branches) : int -> branches$78$43
         body:
           Block
+            Assign(waved)
+              Binary(+) : int
+                Var(waved) : int -> waved$78$44
+                Literal(int: 1) : int
             Speak(Crowd)
-              Literal(text: Hosanna! Blessed is he who comes in the name of the Lord!) : text
+              Literal(text: We lay a palm branch on the road.) : text
+      If
+        cond:
+          Binary(==) : bool
+            Var(waved) : int -> waved$78$44
+            Var(branches) : int -> branches$78$43
+        then:
+          Block
+            Repeat
+              count:
+                Literal(int: 3) : int
+              body:
+                Block
+                  Speak(Crowd)
+                    Literal(text: Hosanna! Blessed is he who comes in the name of the Lord!) : text
   Scene(CleansingTheTemple at Temple)
     Block
       VarDecl(Christ tradersPresent: bool)
@@ -5306,7 +5387,7 @@ Program
       Move(Jesus -> Temple)
       If
         cond:
-          Var(tradersPresent) : bool -> tradersPresent$80$43
+          Var(tradersPresent) : bool -> tradersPresent$82$45
         then:
           Block
             Speak(Jesus)
@@ -5316,7 +5397,7 @@ Program
       If
         cond:
           Unary(not) : bool
-            Var(tradersPresent) : bool -> tradersPresent$80$43
+            Var(tradersPresent) : bool -> tradersPresent$82$45
         then:
           Block
             Speak(Jesus)
@@ -5335,12 +5416,12 @@ Program
         Literal(text: Thirty pieces of silver.) : text
       Assign(silver)
         Binary(+) : int
-          Var(silver) : int -> silver$83$44
-          Var(price) : int -> price$83$45
+          Var(silver) : int -> silver$85$46
+          Var(price) : int -> price$85$47
       If
         cond:
           Binary(==) : bool
-            Var(silver) : int -> silver$83$44
+            Var(silver) : int -> silver$85$46
             Literal(int: 30) : int
         then:
           Block
@@ -5363,18 +5444,18 @@ Program
         Literal(text: Soon I will be taken from you.) : text
       Repeat
         count:
-          Var(disciplesAtTable) : int -> disciplesAtTable$85$46
+          Var(disciplesAtTable) : int -> disciplesAtTable$87$48
         body:
           Block
             Assign(feetWashed)
               Binary(+) : int
-                Var(feetWashed) : int -> feetWashed$85$47
+                Var(feetWashed) : int -> feetWashed$87$49
                 Literal(int: 1) : int
       If
         cond:
           Binary(==) : bool
-            Var(feetWashed) : int -> feetWashed$85$47
-            Var(disciplesAtTable) : int -> disciplesAtTable$85$46
+            Var(feetWashed) : int -> feetWashed$87$49
+            Var(disciplesAtTable) : int -> disciplesAtTable$87$48
         then:
           Block
             Speak(Jesus)
@@ -5382,12 +5463,12 @@ Program
       Move(Judas -> Road)
       Assign(disciplesAtTable)
         Binary(-) : int
-          Var(disciplesAtTable) : int -> disciplesAtTable$85$46
+          Var(disciplesAtTable) : int -> disciplesAtTable$87$48
           Literal(int: 1) : int
       If
         cond:
           Binary(==) : bool
-            Var(disciplesAtTable) : int -> disciplesAtTable$85$46
+            Var(disciplesAtTable) : int -> disciplesAtTable$87$48
             Literal(int: 11) : int
         then:
           Block
@@ -5410,7 +5491,7 @@ Program
           Block
             Assign(prayers)
               Binary(+) : int
-                Var(prayers) : int -> prayers$89$48
+                Var(prayers) : int -> prayers$91$50
                 Literal(int: 1) : int
             Speak(Jesus)
               Literal(text: Stay here and keep watch while I pray.) : text
@@ -5418,7 +5499,7 @@ Program
               Literal(bool: true) : bool
             If
               cond:
-                Var(asleep) : bool -> asleep$89$49
+                Var(asleep) : bool -> asleep$91$51
               then:
                 Block
                   Speak(Peter)
@@ -5430,7 +5511,7 @@ Program
       If
         cond:
           Binary(==) : bool
-            Var(prayers) : int -> prayers$89$48
+            Var(prayers) : int -> prayers$91$50
             Literal(int: 3) : int
         then:
           Block
@@ -5462,12 +5543,12 @@ Program
               Literal(text: I do not know him!) : text
             Assign(denials)
               Binary(+) : int
-                Var(denials) : int -> denials$93$50
+                Var(denials) : int -> denials$95$52
                 Literal(int: 1) : int
       If
         cond:
           Binary(==) : bool
-            Var(denials) : int -> denials$93$50
+            Var(denials) : int -> denials$95$52
             Literal(int: 3) : int
         then:
           Block
@@ -5476,7 +5557,7 @@ Program
             Speak(Peter)
               Literal(text: I remember what he told me:) : text
             Speak(Peter)
-              Var(warning) : text -> warning$93$51
+              Var(warning) : text -> warning$95$53
             Speak(Peter)
               Literal(text: What have I done?) : text
             Move(Peter -> Road)
@@ -5509,7 +5590,7 @@ Program
         Literal(bool: true) : bool
       If
         cond:
-          Var(condemned) : bool -> condemned$97$52
+          Var(condemned) : bool -> condemned$99$54
         then:
           Block
             Speak(Pilate)
@@ -5528,7 +5609,7 @@ Program
       If
         cond:
           Binary(==) : bool
-            Var(others) : int -> others$99$54
+            Var(others) : int -> others$101$56
             Literal(int: 2) : int
         then:
           Block
@@ -5543,7 +5624,7 @@ Program
       If
         cond:
           Unary(not) : bool
-            Var(alive) : bool -> alive$99$53
+            Var(alive) : bool -> alive$101$55
         then:
           Block
             Speak(Followers)
@@ -5564,7 +5645,7 @@ Program
         Literal(bool: true) : bool
       If
         cond:
-          Var(entranceSealed) : bool -> entranceSealed$102$55
+          Var(entranceSealed) : bool -> entranceSealed$104$57
         then:
           Block
             Move(JosephArimathea -> Road)
@@ -5581,7 +5662,7 @@ Program
       If
         cond:
           Binary(==) : bool
-            Var(dayInNarrative) : int -> dayInNarrative$104$56
+            Var(dayInNarrative) : int -> dayInNarrative$106$58
             Literal(int: 3) : int
         then:
           Block
@@ -5592,9 +5673,9 @@ Program
       If
         cond:
           Binary(and) : bool
-            Var(stoneRolledAway) : bool -> stoneRolledAway$104$57
+            Var(stoneRolledAway) : bool -> stoneRolledAway$106$59
             Unary(not) : bool
-              Var(bodyPresent) : bool -> bodyPresent$104$58
+              Var(bodyPresent) : bool -> bodyPresent$106$60
         then:
           Block
             Speak(Women)
@@ -5631,7 +5712,7 @@ Program
       If
         cond:
           Unary(not) : bool
-            Var(recognised) : bool -> recognised$108$59
+            Var(recognised) : bool -> recognised$110$61
         then:
           Block
             Speak(Companion)
@@ -5649,7 +5730,7 @@ Program
         Literal(bool: true) : bool
       If
         cond:
-          Var(recognised) : bool -> recognised$110$60
+          Var(recognised) : bool -> recognised$112$62
         then:
           Block
             Speak(Cleopas)
@@ -5667,7 +5748,7 @@ Program
       If
         cond:
           Unary(not) : bool
-            Var(thomasPresent) : bool -> thomasPresent$112$61
+            Var(thomasPresent) : bool -> thomasPresent$114$63
         then:
           Block
             Move(Thomas -> Jerusalem)
@@ -5687,7 +5768,7 @@ Program
       If
         cond:
           Unary(not) : bool
-            Var(thomasDoubts) : bool -> thomasDoubts$114$62
+            Var(thomasDoubts) : bool -> thomasDoubts$116$64
         then:
           Block
             Speak(Thomas)
@@ -5702,17 +5783,17 @@ Program
         Literal(bool: false) : bool
       Repeat
         count:
-          Var(appearanceDays) : int -> appearanceDays$116$63
+          Var(appearanceDays) : int -> appearanceDays$118$65
         body:
           Block
             Assign(day)
               Binary(+) : int
-                Var(day) : int -> day$116$64
+                Var(day) : int -> day$118$66
                 Literal(int: 1) : int
             If
               cond:
                 Binary(==) : bool
-                  Var(day) : int -> day$116$64
+                  Var(day) : int -> day$118$66
                   Literal(int: 1) : int
               then:
                 Block
@@ -5721,7 +5802,7 @@ Program
             If
               cond:
                 Binary(==) : bool
-                  Var(day) : int -> day$116$64
+                  Var(day) : int -> day$118$66
                   Literal(int: 8) : int
               then:
                 Block
@@ -5730,7 +5811,7 @@ Program
             If
               cond:
                 Binary(==) : bool
-                  Var(day) : int -> day$116$64
+                  Var(day) : int -> day$118$66
                   Literal(int: 20) : int
               then:
                 Block
@@ -5739,7 +5820,7 @@ Program
             If
               cond:
                 Binary(==) : bool
-                  Var(day) : int -> day$116$64
+                  Var(day) : int -> day$118$66
                   Literal(int: 40) : int
               then:
                 Block
@@ -5750,8 +5831,8 @@ Program
       If
         cond:
           Binary(==) : bool
-            Var(day) : int -> day$116$64
-            Var(appearanceDays) : int -> appearanceDays$116$63
+            Var(day) : int -> day$118$66
+            Var(appearanceDays) : int -> appearanceDays$118$65
         then:
           Block
             Speak(Jesus)
@@ -5760,7 +5841,7 @@ Program
               Literal(bool: true) : bool
       If
         cond:
-          Var(ascended) : bool -> ascended$116$65
+          Var(ascended) : bool -> ascended$118$67
         then:
           Block
             Speak(Disciples)
@@ -6523,131 +6604,152 @@ SCOPE_EXIT
 SCENE_END SendingForTheDonkey
 SCENE_START TriumphalEntry AT Jerusalem
 SCOPE_ENTER
+DECL branches$78$43 : int
+branches$78$43 = 12
+DECL waved$78$44 : int
+waved$78$44 = 0
 MOVE Crowd, Jerusalem
 SPEAK Jesus, "I enter Jerusalem riding on a donkey."
-CHECK_NONNEG 3
-t57 = 3
+CHECK_NONNEG branches$78$43
+t57 = branches$78$43
 L59:
 IF_FALSE t57 > 0 GOTO L60
 SCOPE_ENTER
-SPEAK Crowd, "Hosanna! Blessed is he who comes in the name of the Lord!"
+t58 = waved$78$44 + 1
+waved$78$44 = t58
+SPEAK Crowd, "We lay a palm branch on the road."
 SCOPE_EXIT
 t57 = t57 - 1
 GOTO L59
 L60:
+t59 = waved$78$44 == branches$78$43
+IF_FALSE t59 GOTO L61
+SCOPE_ENTER
+CHECK_NONNEG 3
+t60 = 3
+L62:
+IF_FALSE t60 > 0 GOTO L63
+SCOPE_ENTER
+SPEAK Crowd, "Hosanna! Blessed is he who comes in the name of the Lord!"
+SCOPE_EXIT
+t60 = t60 - 1
+GOTO L62
+L63:
+SCOPE_EXIT
+L61:
 SCOPE_EXIT
 SCENE_END TriumphalEntry
 SCENE_START CleansingTheTemple AT Temple
 SCOPE_ENTER
-DECL tradersPresent$80$43 : bool
-tradersPresent$80$43 = true
+DECL tradersPresent$82$45 : bool
+tradersPresent$82$45 = true
 MOVE Jesus, Temple
-IF_FALSE tradersPresent$80$43 GOTO L61
+IF_FALSE tradersPresent$82$45 GOTO L64
 SCOPE_ENTER
 SPEAK Jesus, "My house is a house of prayer, not a den of robbers!"
-tradersPresent$80$43 = false
+tradersPresent$82$45 = false
 SCOPE_EXIT
-L61:
-t58 = not tradersPresent$80$43
-IF_FALSE t58 GOTO L62
+L64:
+t61 = not tradersPresent$82$45
+IF_FALSE t61 GOTO L65
 SCOPE_ENTER
 SPEAK Jesus, "Now listen, and I will teach you."
 SCOPE_EXIT
-L62:
+L65:
 SCOPE_EXIT
 SCENE_END CleansingTheTemple
 SCENE_START Betrayal AT Council
 SCOPE_ENTER
-DECL silver$83$44 : int
-silver$83$44 = 0
-DECL price$83$45 : int
-price$83$45 = 30
+DECL silver$85$46 : int
+silver$85$46 = 0
+DECL price$85$47 : int
+price$85$47 = 30
 MOVE ChiefPriests, Council
 MOVE Judas, Council
 SPEAK Judas, "What will you give me if I hand him over?"
 SPEAK ChiefPriests, "Thirty pieces of silver."
-t59 = silver$83$44 + price$83$45
-silver$83$44 = t59
-t60 = silver$83$44 == 30
-IF_FALSE t60 GOTO L63
+t62 = silver$85$46 + price$85$47
+silver$85$46 = t62
+t63 = silver$85$46 == 30
+IF_FALSE t63 GOTO L66
 SCOPE_ENTER
 SPEAK Judas, "Agreed."
 SCOPE_EXIT
-L63:
+L66:
 SCOPE_EXIT
 SCENE_END Betrayal
 SCENE_START LastSupper AT UpperRoom
 SCOPE_ENTER
-DECL disciplesAtTable$85$46 : int
-disciplesAtTable$85$46 = 12
-DECL feetWashed$85$47 : int
-feetWashed$85$47 = 0
+DECL disciplesAtTable$87$48 : int
+disciplesAtTable$87$48 = 12
+DECL feetWashed$87$49 : int
+feetWashed$87$49 = 0
 MOVE Jesus, UpperRoom
 MOVE Disciples, UpperRoom
 MOVE Judas, UpperRoom
 SPEAK Jesus, "This bread is my body. I give thanks and break it."
 SPEAK Jesus, "This cup is the covenant in my blood."
 SPEAK Jesus, "Soon I will be taken from you."
-CHECK_NONNEG disciplesAtTable$85$46
-t61 = disciplesAtTable$85$46
-L64:
-IF_FALSE t61 > 0 GOTO L65
+CHECK_NONNEG disciplesAtTable$87$48
+t64 = disciplesAtTable$87$48
+L67:
+IF_FALSE t64 > 0 GOTO L68
 SCOPE_ENTER
-t62 = feetWashed$85$47 + 1
-feetWashed$85$47 = t62
+t65 = feetWashed$87$49 + 1
+feetWashed$87$49 = t65
 SCOPE_EXIT
-t61 = t61 - 1
-GOTO L64
-L65:
-t63 = feetWashed$85$47 == disciplesAtTable$85$46
-IF_FALSE t63 GOTO L66
+t64 = t64 - 1
+GOTO L67
+L68:
+t66 = feetWashed$87$49 == disciplesAtTable$87$48
+IF_FALSE t66 GOTO L69
 SCOPE_ENTER
 SPEAK Jesus, "I have washed your feet. Serve one another."
 SCOPE_EXIT
-L66:
+L69:
 MOVE Judas, Road
-t64 = disciplesAtTable$85$46 - 1
-disciplesAtTable$85$46 = t64
-t65 = disciplesAtTable$85$46 == 11
-IF_FALSE t65 GOTO L67
+t67 = disciplesAtTable$87$48 - 1
+disciplesAtTable$87$48 = t67
+t68 = disciplesAtTable$87$48 == 11
+IF_FALSE t68 GOTO L70
 SCOPE_ENTER
 SPEAK Disciples, "We will stay with you."
 SCOPE_EXIT
-L67:
+L70:
 SCOPE_EXIT
 SCENE_END LastSupper
 SCENE_START PrayerInGethsemane AT Gethsemane
 SCOPE_ENTER
-DECL prayers$89$48 : int
-prayers$89$48 = 0
-DECL asleep$89$49 : bool
-asleep$89$49 = false
+DECL prayers$91$50 : int
+prayers$91$50 = 0
+DECL asleep$91$51 : bool
+asleep$91$51 = false
 MOVE Jesus, Gethsemane
 MOVE Peter, Gethsemane
 MOVE James, Gethsemane
 MOVE John, Gethsemane
 CHECK_NONNEG 3
-t66 = 3
-L68:
-IF_FALSE t66 > 0 GOTO L69
+t69 = 3
+L71:
+IF_FALSE t69 > 0 GOTO L72
 SCOPE_ENTER
-t67 = prayers$89$48 + 1
-prayers$89$48 = t67
+t70 = prayers$91$50 + 1
+prayers$91$50 = t70
 SPEAK Jesus, "Stay here and keep watch while I pray."
-asleep$89$49 = true
-IF_FALSE asleep$89$49 GOTO L70
+asleep$91$51 = true
+IF_FALSE asleep$91$51 GOTO L73
 SCOPE_ENTER
 SPEAK Peter, "Our eyes are heavy... (the three fall asleep)"
 SPEAK Jesus, "Could you not watch with me for one hour?"
-asleep$89$49 = false
+asleep$91$51 = false
 SCOPE_EXIT
-L70:
+L73:
 SCOPE_EXIT
-t66 = t66 - 1
-GOTO L68
-L69:
-t68 = prayers$89$48 == 3
-IF_FALSE t68 GOTO L71
+t69 = t69 - 1
+GOTO L71
+L72:
+t71 = prayers$91$50 == 3
+IF_FALSE t71 GOTO L74
 SCOPE_ENTER
 SPEAK Jesus, "Rise. My betrayer is here."
 MOVE Judas, Gethsemane
@@ -6655,41 +6757,41 @@ MOVE Guards, Gethsemane
 SPEAK Judas, "Greetings, Teacher."
 SPEAK Guards, "Jesus of Nazareth, you are under arrest."
 SCOPE_EXIT
-L71:
+L74:
 SCOPE_EXIT
 SCENE_END PrayerInGethsemane
 SCENE_START PetersDenial AT Courtyard
 SCOPE_ENTER
-DECL denials$93$50 : int
-denials$93$50 = 0
-DECL warning$93$51 : text
-warning$93$51 = "Before the rooster crows, you will deny me three times."
+DECL denials$95$52 : int
+denials$95$52 = 0
+DECL warning$95$53 : text
+warning$95$53 = "Before the rooster crows, you will deny me three times."
 MOVE Jesus, Courtyard
 MOVE Peter, Courtyard
 MOVE Bystanders, Courtyard
 CHECK_NONNEG 3
-t69 = 3
-L72:
-IF_FALSE t69 > 0 GOTO L73
+t72 = 3
+L75:
+IF_FALSE t72 > 0 GOTO L76
 SCOPE_ENTER
 SPEAK Bystanders, "Were you not with Jesus?"
 SPEAK Peter, "I do not know him!"
-t70 = denials$93$50 + 1
-denials$93$50 = t70
+t73 = denials$95$52 + 1
+denials$95$52 = t73
 SCOPE_EXIT
-t69 = t69 - 1
-GOTO L72
-L73:
-t71 = denials$93$50 == 3
-IF_FALSE t71 GOTO L74
+t72 = t72 - 1
+GOTO L75
+L76:
+t74 = denials$95$52 == 3
+IF_FALSE t74 GOTO L77
 SCOPE_ENTER
 SPEAK Bystanders, "Listen, the rooster is crowing."
 SPEAK Peter, "I remember what he told me:"
-SPEAK Peter, warning$93$51
+SPEAK Peter, warning$95$53
 SPEAK Peter, "What have I done?"
 MOVE Peter, Road
 SCOPE_EXIT
-L74:
+L77:
 SCOPE_EXIT
 SCENE_END PetersDenial
 SCENE_START BeforeTheCouncil AT Council
@@ -6703,8 +6805,8 @@ SCOPE_EXIT
 SCENE_END BeforeTheCouncil
 SCENE_START TrialBeforePilate AT Praetorium
 SCOPE_ENTER
-DECL condemned$97$52 : bool
-condemned$97$52 = false
+DECL condemned$99$54 : bool
+condemned$99$54 = false
 MOVE Jesus, Praetorium
 MOVE Pilate, Praetorium
 MOVE Crowd, Praetorium
@@ -6712,79 +6814,79 @@ SPEAK Pilate, "Are you the king of the Jews?"
 SPEAK Jesus, "My kingdom is not of this world."
 SPEAK Pilate, "What shall I do with him?"
 SPEAK Crowd, "Crucify him!"
-condemned$97$52 = true
-IF_FALSE condemned$97$52 GOTO L75
+condemned$99$54 = true
+IF_FALSE condemned$99$54 GOTO L78
 SCOPE_ENTER
 SPEAK Pilate, "Take him away to be crucified."
 SCOPE_EXIT
-L75:
+L78:
 SCOPE_EXIT
 SCENE_END TrialBeforePilate
 SCENE_START Crucifixion AT Golgotha
 SCOPE_ENTER
-DECL alive$99$53 : bool
-alive$99$53 = true
-DECL others$99$54 : int
-others$99$54 = 2
+DECL alive$101$55 : bool
+alive$101$55 = true
+DECL others$101$56 : int
+others$101$56 = 2
 MOVE Jesus, Golgotha
 MOVE CriminalLeft, Golgotha
 MOVE CriminalRight, Golgotha
 MOVE Mary, Golgotha
 MOVE Followers, Golgotha
-t72 = others$99$54 == 2
-IF_FALSE t72 GOTO L76
+t75 = others$101$56 == 2
+IF_FALSE t75 GOTO L79
 SCOPE_ENTER
 SPEAK CriminalLeft, "Save yourself and us!"
 SPEAK CriminalRight, "Jesus, remember me in your kingdom."
 SCOPE_EXIT
-L76:
+L79:
 SPEAK Jesus, "It is finished."
-alive$99$53 = false
-t73 = not alive$99$53
-IF_FALSE t73 GOTO L77
+alive$101$55 = false
+t76 = not alive$101$55
+IF_FALSE t76 GOTO L80
 SCOPE_ENTER
 SPEAK Followers, "He has died."
 MOVE JosephArimathea, Golgotha
 SPEAK JosephArimathea, "Pilate has allowed me to take his body."
 SCOPE_EXIT
-L77:
+L80:
 SCOPE_EXIT
 SCENE_END Crucifixion
 SCENE_START Burial AT Tomb
 SCOPE_ENTER
-DECL entranceSealed$102$55 : bool
-entranceSealed$102$55 = false
+DECL entranceSealed$104$57 : bool
+entranceSealed$104$57 = false
 MOVE JosephArimathea, Tomb
 SPEAK JosephArimathea, "I lay his body in this tomb."
 SPEAK JosephArimathea, "Now roll the large stone across the entrance."
-entranceSealed$102$55 = true
-IF_FALSE entranceSealed$102$55 GOTO L78
+entranceSealed$104$57 = true
+IF_FALSE entranceSealed$104$57 GOTO L81
 SCOPE_ENTER
 MOVE JosephArimathea, Road
 SCOPE_EXIT
-L78:
+L81:
 SCOPE_EXIT
 SCENE_END Burial
 SCENE_START EmptyTomb AT Tomb
 SCOPE_ENTER
-DECL dayInNarrative$104$56 : int
-dayInNarrative$104$56 = 3
-DECL stoneRolledAway$104$57 : bool
-stoneRolledAway$104$57 = false
-DECL bodyPresent$104$58 : bool
-bodyPresent$104$58 = true
+DECL dayInNarrative$106$58 : int
+dayInNarrative$106$58 = 3
+DECL stoneRolledAway$106$59 : bool
+stoneRolledAway$106$59 = false
+DECL bodyPresent$106$60 : bool
+bodyPresent$106$60 = true
 MOVE MaryMagdalene, Tomb
 MOVE Women, Tomb
-t74 = dayInNarrative$104$56 == 3
-IF_FALSE t74 GOTO L79
+t77 = dayInNarrative$106$58 == 3
+IF_FALSE t77 GOTO L82
 SCOPE_ENTER
-stoneRolledAway$104$57 = true
-bodyPresent$104$58 = false
+stoneRolledAway$106$59 = true
+bodyPresent$106$60 = false
 SCOPE_EXIT
-L79:
-t75 = not bodyPresent$104$58
-t76 = stoneRolledAway$104$57 and t75
-IF_FALSE t76 GOTO L80
+L82:
+t78 = not bodyPresent$106$60
+t79 = stoneRolledAway$106$59 and t78
+IF_FALSE t79 GOTO L83
 SCOPE_ENTER
 SPEAK Women, "The stone is moved and his body is not here!"
 MOVE Messenger, Tomb
@@ -6792,7 +6894,7 @@ SPEAK Messenger, "He is not here; he has risen. Tell his disciples."
 SPEAK Women, "We will take them the news."
 MOVE Women, Jerusalem
 SCOPE_EXIT
-L80:
+L83:
 SCOPE_EXIT
 SCENE_END EmptyTomb
 SCENE_START AppearanceToMary AT Tomb
@@ -6807,128 +6909,128 @@ SCOPE_EXIT
 SCENE_END AppearanceToMary
 SCENE_START RoadToEmmaus AT EmmausRoad
 SCOPE_ENTER
-DECL recognised$108$59 : bool
-recognised$108$59 = false
+DECL recognised$110$61 : bool
+recognised$110$61 = false
 MOVE Cleopas, EmmausRoad
 MOVE Companion, EmmausRoad
 MOVE Jesus, EmmausRoad
 SPEAK Cleopas, "Have you not heard what happened in Jerusalem?"
 SPEAK Jesus, "Let me explain what the prophets said."
-t77 = not recognised$108$59
-IF_FALSE t77 GOTO L81
+t80 = not recognised$110$61
+IF_FALSE t80 GOTO L84
 SCOPE_ENTER
 SPEAK Companion, "It is getting late. Stay and eat with us."
 SCOPE_EXIT
-L81:
+L84:
 SCOPE_EXIT
 SCENE_END RoadToEmmaus
 SCENE_START SupperAtEmmaus AT Emmaus
 SCOPE_ENTER
-DECL recognised$110$60 : bool
-recognised$110$60 = false
+DECL recognised$112$62 : bool
+recognised$112$62 = false
 MOVE Cleopas, Emmaus
 MOVE Companion, Emmaus
 MOVE Jesus, Emmaus
 SPEAK Jesus, "I give thanks and break the bread."
-recognised$110$60 = true
-IF_FALSE recognised$110$60 GOTO L82
+recognised$112$62 = true
+IF_FALSE recognised$112$62 GOTO L85
 SCOPE_ENTER
 SPEAK Cleopas, "It is the Lord!"
 MOVE Cleopas, Jerusalem
 MOVE Companion, Jerusalem
 SCOPE_EXIT
-L82:
+L85:
 SCOPE_EXIT
 SCENE_END SupperAtEmmaus
 SCENE_START AppearanceToDisciples AT Jerusalem
 SCOPE_ENTER
-DECL thomasPresent$112$61 : bool
-thomasPresent$112$61 = false
+DECL thomasPresent$114$63 : bool
+thomasPresent$114$63 = false
 MOVE Disciples, Jerusalem
 MOVE Jesus, Jerusalem
 SPEAK Jesus, "Peace be with you."
-t78 = not thomasPresent$112$61
-IF_FALSE t78 GOTO L83
+t81 = not thomasPresent$114$63
+IF_FALSE t81 GOTO L86
 SCOPE_ENTER
 MOVE Thomas, Jerusalem
 SPEAK Disciples, "Thomas, we have seen the Lord!"
 SPEAK Thomas, "I will not believe until I see and touch his wounds."
 SCOPE_EXIT
-L83:
+L86:
 SCOPE_EXIT
 SCENE_END AppearanceToDisciples
 SCENE_START ThomasBelieves AT Jerusalem
 SCOPE_ENTER
-DECL thomasDoubts$114$62 : bool
-thomasDoubts$114$62 = true
+DECL thomasDoubts$116$64 : bool
+thomasDoubts$116$64 = true
 MOVE Jesus, Jerusalem
 SPEAK Jesus, "Thomas, touch my hands. Stop doubting and believe."
-thomasDoubts$114$62 = false
-t79 = not thomasDoubts$114$62
-IF_FALSE t79 GOTO L84
+thomasDoubts$116$64 = false
+t82 = not thomasDoubts$116$64
+IF_FALSE t82 GOTO L87
 SCOPE_ENTER
 SPEAK Thomas, "My Lord and my God!"
 SCOPE_EXIT
-L84:
+L87:
 SCOPE_EXIT
 SCENE_END ThomasBelieves
 SCENE_START Ascension AT MountOfOlives
 SCOPE_ENTER
-DECL appearanceDays$116$63 : int
-appearanceDays$116$63 = 40
-DECL day$116$64 : int
-day$116$64 = 0
-DECL ascended$116$65 : bool
-ascended$116$65 = false
-CHECK_NONNEG appearanceDays$116$63
-t80 = appearanceDays$116$63
-L85:
-IF_FALSE t80 > 0 GOTO L86
+DECL appearanceDays$118$65 : int
+appearanceDays$118$65 = 40
+DECL day$118$66 : int
+day$118$66 = 0
+DECL ascended$118$67 : bool
+ascended$118$67 = false
+CHECK_NONNEG appearanceDays$118$65
+t83 = appearanceDays$118$65
+L88:
+IF_FALSE t83 > 0 GOTO L89
 SCOPE_ENTER
-t81 = day$116$64 + 1
-day$116$64 = t81
-t82 = day$116$64 == 1
-IF_FALSE t82 GOTO L87
+t84 = day$118$66 + 1
+day$118$66 = t84
+t85 = day$118$66 == 1
+IF_FALSE t85 GOTO L90
 SCOPE_ENTER
 SPEAK Disciples, "He is risen and is with us."
 SCOPE_EXIT
-L87:
-t83 = day$116$64 == 8
-IF_FALSE t83 GOTO L88
+L90:
+t86 = day$118$66 == 8
+IF_FALSE t86 GOTO L91
 SCOPE_ENTER
 SPEAK Jesus, "Peace be with you again."
 SCOPE_EXIT
-L88:
-t84 = day$116$64 == 20
-IF_FALSE t84 GOTO L89
+L91:
+t87 = day$118$66 == 20
+IF_FALSE t87 GOTO L92
 SCOPE_ENTER
 SPEAK Jesus, "Peter, feed my sheep."
 SCOPE_EXIT
-L89:
-t85 = day$116$64 == 40
-IF_FALSE t85 GOTO L90
+L92:
+t88 = day$118$66 == 40
+IF_FALSE t88 GOTO L93
 SCOPE_ENTER
 SPEAK Jesus, "Come with me to the Mount of Olives."
 SCOPE_EXIT
-L90:
+L93:
 SCOPE_EXIT
-t80 = t80 - 1
-GOTO L85
-L86:
+t83 = t83 - 1
+GOTO L88
+L89:
 MOVE Jesus, MountOfOlives
 MOVE Disciples, MountOfOlives
-t86 = day$116$64 == appearanceDays$116$63
-IF_FALSE t86 GOTO L91
+t89 = day$118$66 == appearanceDays$118$65
+IF_FALSE t89 GOTO L94
 SCOPE_ENTER
 SPEAK Jesus, "Go and make disciples of all nations."
-ascended$116$65 = true
+ascended$118$67 = true
 SCOPE_EXIT
-L91:
-IF_FALSE ascended$116$65 GOTO L92
+L94:
+IF_FALSE ascended$118$67 GOTO L95
 SCOPE_ENTER
 SPEAK Disciples, "He is taken up into heaven!"
 MOVE Disciples, Jerusalem
 SCOPE_EXIT
-L92:
+L95:
 SCOPE_EXIT
 SCENE_END Ascension

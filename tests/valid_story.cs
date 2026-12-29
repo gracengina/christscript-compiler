@@ -490,10 +490,18 @@ scene SendingForTheDonkey at MountOfOlives {
 }
 
 scene TriumphalEntry at Jerusalem {
+    Christ branches: int = 12;
+    Christ waved: int = 0;
     move Crowd to Jerusalem;
     speak Jesus, "I enter Jerusalem riding on a donkey.";
-    repeat 3 {
-        speak Crowd, "Hosanna! Blessed is he who comes in the name of the Lord!";
+    repeat branches {
+        waved = waved + 1;
+        speak Crowd, "We lay a palm branch on the road.";
+    }
+    if waved == branches {
+        repeat 3 {
+            speak Crowd, "Hosanna! Blessed is he who comes in the name of the Lord!";
+        }
     }
 }
 
