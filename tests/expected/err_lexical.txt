@@ -1,0 +1,5 @@
+[LEXICAL ERROR] Line 6, Col 35: Invalid escape sequence '\n'
+[LEXICAL ERROR] Line 7, Col 31: Invalid escape sequence '\t'
+[LEXICAL ERROR] Line 8, Col 26: Invalid integer literal '9x'
+[LEXICAL ERROR] Line 9, Col 28: Unexpected character '!' (did you mean '!='?)
+[LEXICAL ERROR] Line 10, Col 18: Unterminated string literal

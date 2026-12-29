@@ -1,0 +1,2 @@
+[LEXICAL ERROR] Line 5, Col 21: Invalid integer literal '123abc'
+[LEXICAL ERROR] Line 6, Col 21: Invalid integer literal '42_foo'

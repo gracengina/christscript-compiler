@@ -1,0 +1,5 @@
+[SEMANTIC ERROR] Line 5, Col 1: Scene 'SuggestTest' references undeclared location 'Canna' (did you mean 'Cana'?)
+[SEMANTIC ERROR] Line 7, Col 5: Undeclared variable 'jar' (did you mean 'jars'?)
+[SEMANTIC ERROR] Line 8, Col 5: Undeclared character 'Jesu' in speak statement (did you mean 'Jesus'?)
+[SEMANTIC ERROR] Line 9, Col 5: Undeclared character 'Mray' in move statement (did you mean 'Mary'?)
+[SEMANTIC ERROR] Line 10, Col 5: Undeclared location 'cana' in move statement (did you mean 'Cana'?)

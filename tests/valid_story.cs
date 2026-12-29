@@ -3,6 +3,7 @@
 
 // ---------- Characters ----------
 character Gabriel;
+character Tempter;
 character Mary;
 character Elizabeth;
 character Joseph;
@@ -92,6 +93,7 @@ scene Annunciation at Nazareth {
 
 scene VisitToElizabeth at Judea {
     move Mary to Judea;
+    speak Mary, "I have come to the hill country of Judea to see you.";
     speak Elizabeth, "Blessed are you among women! Welcome, Mary.";
     speak Mary, "My soul rejoices in God.";
     move Mary to Nazareth;
@@ -240,6 +242,9 @@ scene SearchForJesus at Road {
             daysSearched = daysSearched + 1;
             speak Joseph, "Another day of searching.";
         }
+        if daysSearched == 3 {
+            speak Mary, "It is the third day. Let us look in the temple.";
+        }
     }
 }
 
@@ -272,11 +277,31 @@ scene Baptism at JordanRiver {
 scene Temptation at Wilderness {
     Christ totalDays: int = 40;
     Christ dayCount: int = 0;
+    Christ temptations: int = 0;
+    Christ resisted: int = 0;
     repeat totalDays {
         dayCount = dayCount + 1;
     }
-    if dayCount == totalDays {
-        speak Jesus, "I will worship and serve God alone.";
+    move Tempter to Wilderness;
+    repeat 3 {
+        temptations = temptations + 1;
+        if temptations == 1 {
+            speak Tempter, "You are hungry. Turn these stones into bread.";
+            speak Jesus, "People do not live on bread alone.";
+        }
+        if temptations == 2 {
+            speak Tempter, "Throw yourself from the temple. Angels will catch you.";
+            speak Jesus, "Do not put the Lord your God to the test.";
+        }
+        if temptations == 3 {
+            speak Tempter, "Bow to me, and all these kingdoms are yours.";
+            speak Jesus, "I will worship and serve God alone.";
+        }
+        resisted = resisted + 1;
+    }
+    if dayCount == totalDays and resisted == 3 {
+        move Tempter to Road;
+        move Jesus to SeaOfGalilee;
     }
 }
 
@@ -294,9 +319,10 @@ scene CallingTheFishermen at SeaOfGalilee {
     speak Jesus, "James and John, follow me.";
     speak James, "We leave our boat.";
     followers = followers + 2;
-    if followers < apostles {
-        speak Jesus, "I will choose twelve to be my apostles.";
-        followers = apostles;
+    speak Jesus, "I will choose twelve to be my apostles.";
+    repeat apostles - followers {
+        followers = followers + 1;
+        speak Jesus, "Come, you too are chosen.";
     }
 }
 
@@ -337,6 +363,10 @@ scene SermonOnTheHillside at Hillside {
     speak Jesus, "Blessed are the merciful and the peacemakers.";
     speak Jesus, "Be humble, and love one another.";
     speak Jesus, "Let us go from village to village to teach and heal.";
+    move Jesus to Nazareth;
+    speak Jesus, "Good news for this village.";
+    move Jesus to Bethany;
+    speak Jesus, "Bring me your sick, and they will be healed.";
 }
 
 scene HealingAtCapernaum at Capernaum {
@@ -447,9 +477,9 @@ scene SendingForTheDonkey at MountOfOlives {
     speak Jesus, "Two of you, go ahead and bring me a donkey.";
     repeat messengers {
         sent = sent + 1;
-        move Disciples to Road;
     }
     if sent == 2 {
+        move Disciples to Road;
         speak Disciples, "The Lord needs this donkey.";
         donkeyObtained = true;
         move Disciples to MountOfOlives;
@@ -526,6 +556,7 @@ scene PrayerInGethsemane at Gethsemane {
         speak Jesus, "Stay here and keep watch while I pray.";
         asleep = true;
         if asleep {
+            speak Peter, "Our eyes are heavy... (the three fall asleep)";
             speak Jesus, "Could you not watch with me for one hour?";
             asleep = false;
         }
@@ -697,6 +728,18 @@ scene Ascension at MountOfOlives {
     Christ ascended: bool = false;
     repeat appearanceDays {
         day = day + 1;
+        if day == 1 {
+            speak Disciples, "He is risen and is with us.";
+        }
+        if day == 8 {
+            speak Jesus, "Peace be with you again.";
+        }
+        if day == 20 {
+            speak Jesus, "Peter, feed my sheep.";
+        }
+        if day == 40 {
+            speak Jesus, "Come with me to the Mount of Olives.";
+        }
     }
     move Jesus to MountOfOlives;
     move Disciples to MountOfOlives;

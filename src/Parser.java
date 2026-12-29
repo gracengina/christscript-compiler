@@ -215,7 +215,9 @@ public class Parser {
     }
 
     private ParseError error(Token t, String msg) {
-        errors.add(String.format("[SYNTAX ERROR] Line %d, Col %d: %s", t.line, t.column, msg));
+        String report = String.format("[SYNTAX ERROR] Line %d, Col %d: %s", t.line, t.column, msg);
+        // Several unclosed blocks at end of file would repeat the same message.
+        if (errors.isEmpty() || !errors.get(errors.size() - 1).equals(report)) errors.add(report);
         return new ParseError();
     }
 
@@ -231,21 +233,39 @@ private void synchronizeTopLevel() {
         }
     }
 
+    /**
+     * Skips to the next safe point after a statement error. A block that belongs
+     * to the broken construct is skipped whole, so that its closing brace is not
+     * mistaken for the end of the enclosing block.
+     */
     private void synchronize() {
         if (isAtEnd()) return;
-        // Already at the start of the next statement or the end of the block:
-        // skipping it would cause a second, misleading error.
         switch (peek().type) {
+            // Already at the next statement or the end of the block.
             case CHRIST, SPEAK, MOVE, IF, REPEAT, RBRACE -> { return; }
             default -> { }
         }
-        advance();
+        if (!check(TokenType.LBRACE)) advance(); // always make progress
         while (!isAtEnd()) {
+            if (check(TokenType.LBRACE)) {
+                skipBlock();
+                if (match(TokenType.ELSE)) continue; // its else block goes too
+                return;
+            }
             if (previous().type == TokenType.SEMICOLON) return;
             switch (peek().type) {
-                case SCENE, CHRIST, SPEAK, MOVE, IF, REPEAT, IDENTIFIER, RBRACE -> { return; }
+                case CHRIST, SPEAK, MOVE, IF, REPEAT, RBRACE -> { return; }
                 default -> advance();
             }
         }
+    }
+
+    private void skipBlock() {
+        int depth = 0;
+        do {
+            TokenType type = advance().type;
+            if (type == TokenType.LBRACE) depth++;
+            if (type == TokenType.RBRACE) depth--;
+        } while (depth > 0 && !isAtEnd());
     }
 }

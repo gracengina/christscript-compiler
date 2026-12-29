@@ -1,0 +1,131 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Mary'
+[1:15] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'Nazareth'
+[2:18] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'Check'
+[4:13] AT           'at'
+[4:16] IDENTIFIER   'Nazareth'
+[4:25] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'helpers'
+[5:19] COLON        ':'
+[5:21] INT          'int'
+[5:25] ASSIGN       '='
+[5:27] INT_LITERAL  '3'
+[5:28] SEMICOLON    ';'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'jars'
+[6:16] COLON        ':'
+[6:18] INT          'int'
+[6:22] ASSIGN       '='
+[6:24] INT_LITERAL  '6'
+[6:25] SEMICOLON    ';'
+[7:5] CHRIST       'Christ'
+[7:12] IDENTIFIER   'each'
+[7:16] COLON        ':'
+[7:18] INT          'int'
+[7:22] ASSIGN       '='
+[7:24] IDENTIFIER   'jars'
+[7:29] SLASH        '/'
+[7:31] IDENTIFIER   'helpers'
+[7:38] SEMICOLON    ';'
+[8:5] REPEAT       'repeat'
+[8:12] IDENTIFIER   'helpers'
+[8:20] MINUS        '-'
+[8:22] INT_LITERAL  '1'
+[8:24] LBRACE       '{'
+[9:9] SPEAK        'speak'
+[9:15] IDENTIFIER   'Mary'
+[9:19] COMMA        ','
+[9:21] TEXT_LITERAL 'Fill a jar.'
+[9:34] SEMICOLON    ';'
+[10:5] RBRACE       '}'
+[11:1] RBRACE       '}'
+[12:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Mary)
+  GlobalDecl(location Nazareth)
+  Scene(Check at Nazareth)
+    Block
+      VarDecl(Christ helpers: int)
+        Literal(int: 3)
+      VarDecl(Christ jars: int)
+        Literal(int: 6)
+      VarDecl(Christ each: int)
+        Binary(/)
+          Var(jars)
+          Var(helpers)
+      Repeat
+        count:
+          Binary(-)
+            Var(helpers)
+            Literal(int: 1)
+        body:
+          Block
+            Speak(Mary)
+              Literal(text: Fill a jar.)
+
+ SYMBOL TABLE (GLOBALS) 
+{Mary=character, Nazareth=location, Check=scene}
+
+ SYMBOL TABLE (LOCAL BINDINGS) 
+helpers -> int (scope=1, binding=1, ir=helpers$1$1)
+jars -> int (scope=1, binding=2, ir=jars$1$2)
+each -> int (scope=1, binding=3, ir=each$1$3)
+
+ANNOTATED AST
+Program
+  GlobalDecl(character Mary)
+  GlobalDecl(location Nazareth)
+  Scene(Check at Nazareth)
+    Block
+      VarDecl(Christ helpers: int)
+        Literal(int: 3) : int
+      VarDecl(Christ jars: int)
+        Literal(int: 6) : int
+      VarDecl(Christ each: int)
+        Binary(/) : int
+          Var(jars) : int -> jars$1$2
+          Var(helpers) : int -> helpers$1$1
+      Repeat
+        count:
+          Binary(-) : int
+            Var(helpers) : int -> helpers$1$1
+            Literal(int: 1) : int
+        body:
+          Block
+            Speak(Mary)
+              Literal(text: Fill a jar.) : text
+
+THREE-ADDRESS CODE (IR) 
+DECLARE_CHARACTER Mary
+DECLARE_LOCATION Nazareth
+SCENE_START Check AT Nazareth
+SCOPE_ENTER
+DECL helpers$1$1 : int
+helpers$1$1 = 3
+DECL jars$1$2 : int
+jars$1$2 = 6
+CHECK_NONZERO helpers$1$1
+t0 = jars$1$2 / helpers$1$1
+DECL each$1$3 : int
+each$1$3 = t0
+t1 = helpers$1$1 - 1
+CHECK_NONNEG t1
+t2 = t1
+L0:
+IF_FALSE t2 > 0 GOTO L1
+SCOPE_ENTER
+SPEAK Mary, "Fill a jar."
+SCOPE_EXIT
+t2 = t2 - 1
+GOTO L0
+L1:
+SCOPE_EXIT
+SCENE_END Check

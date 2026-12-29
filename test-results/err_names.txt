@@ -1,0 +1,55 @@
+ TOKEN STREAM 
+[1:1] CHARACTER    'character'
+[1:11] IDENTIFIER   'Mary'
+[1:15] SEMICOLON    ';'
+[2:1] LOCATION     'location'
+[2:10] IDENTIFIER   'Nazareth'
+[2:18] SEMICOLON    ';'
+[4:1] SCENE        'scene'
+[4:7] IDENTIFIER   'Check'
+[4:13] AT           'at'
+[4:16] IDENTIFIER   'Nazareth'
+[4:25] LBRACE       '{'
+[5:5] CHRIST       'Christ'
+[5:12] IDENTIFIER   'a'
+[5:13] COLON        ':'
+[5:15] INT          'int'
+[5:19] ASSIGN       '='
+[5:21] INT_LITERAL  '1'
+[5:22] SEMICOLON    ';'
+[6:5] CHRIST       'Christ'
+[6:12] IDENTIFIER   'a'
+[6:13] COLON        ':'
+[6:15] INT          'int'
+[6:19] ASSIGN       '='
+[6:21] INT_LITERAL  '2'
+[6:22] SEMICOLON    ';'
+[7:5] SPEAK        'speak'
+[7:11] IDENTIFIER   'Nazareth'
+[7:19] COMMA        ','
+[7:21] TEXT_LITERAL 'Wrong kind.'
+[7:34] SEMICOLON    ';'
+[8:5] MOVE         'move'
+[8:10] IDENTIFIER   'Mary'
+[8:15] TO           'to'
+[8:18] IDENTIFIER   'Mary'
+[8:22] SEMICOLON    ';'
+[9:1] RBRACE       '}'
+[10:1] EOF          ''
+
+AST 
+Program
+  GlobalDecl(character Mary)
+  GlobalDecl(location Nazareth)
+  Scene(Check at Nazareth)
+    Block
+      VarDecl(Christ a: int)
+        Literal(int: 1)
+      VarDecl(Christ a: int)
+        Literal(int: 2)
+      Speak(Nazareth)
+        Literal(text: Wrong kind.)
+      Move(Mary -> Mary)
+[SEMANTIC ERROR] Line 6, Col 5: Variable 'a' is already declared in this scope
+[SEMANTIC ERROR] Line 7, Col 5: Undeclared character 'Nazareth' in speak statement
+[SEMANTIC ERROR] Line 8, Col 5: Undeclared location 'Mary' in move statement

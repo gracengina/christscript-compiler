@@ -1,0 +1,1 @@
+[SEMANTIC ERROR] Line 5, Col 5: repeat count cannot be negative (evaluates to -1)

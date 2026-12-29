@@ -1,0 +1,1 @@
+[SEMANTIC ERROR] Line 6, Col 29: Compile-time division by zero

@@ -1,0 +1,1 @@
+[SYNTAX ERROR] Line 1, Col 1: Program must contain at least one 'scene' declaration

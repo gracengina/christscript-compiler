@@ -57,8 +57,83 @@
 [8:38] GT           '>'
 [8:40] INT_LITERAL  '10'
 [8:42] SEMICOLON    ';'
-[9:1] RBRACE       '}'
-[9:2] EOF          ''
+[9:5] CHRIST       'Christ'
+[9:12] IDENTIFIER   'e'
+[9:13] COLON        ':'
+[9:15] BOOL         'bool'
+[9:20] ASSIGN       '='
+[9:22] TRUE         'true'
+[9:27] OR           'or'
+[9:30] FALSE        'false'
+[9:36] AND          'and'
+[9:40] FALSE        'false'
+[9:45] SEMICOLON    ';'
+[10:5] CHRIST       'Christ'
+[10:12] IDENTIFIER   'f'
+[10:13] COLON        ':'
+[10:15] BOOL         'bool'
+[10:20] ASSIGN       '='
+[10:22] INT_LITERAL  '1'
+[10:24] PLUS         '+'
+[10:26] INT_LITERAL  '2'
+[10:28] EQ           '=='
+[10:31] INT_LITERAL  '3'
+[10:33] NEQ          '!='
+[10:36] FALSE        'false'
+[10:41] SEMICOLON    ';'
+[11:5] CHRIST       'Christ'
+[11:12] IDENTIFIER   'g'
+[11:13] COLON        ':'
+[11:15] INT          'int'
+[11:19] ASSIGN       '='
+[11:21] MINUS        '-'
+[11:22] IDENTIFIER   'a'
+[11:24] STAR         '*'
+[11:26] INT_LITERAL  '2'
+[11:28] PLUS         '+'
+[11:30] INT_LITERAL  '20'
+[11:33] SLASH        '/'
+[11:35] INT_LITERAL  '3'
+[11:37] SLASH        '/'
+[11:39] INT_LITERAL  '2'
+[11:40] SEMICOLON    ';'
+[12:5] CHRIST       'Christ'
+[12:12] IDENTIFIER   'h'
+[12:13] COLON        ':'
+[12:15] INT          'int'
+[12:19] ASSIGN       '='
+[12:21] MINUS        '-'
+[12:23] MINUS        '-'
+[12:24] INT_LITERAL  '5'
+[12:25] SEMICOLON    ';'
+[13:5] CHRIST       'Christ'
+[13:12] IDENTIFIER   'i'
+[13:13] COLON        ':'
+[13:15] BOOL         'bool'
+[13:20] ASSIGN       '='
+[13:22] NOT          'not'
+[13:26] NOT          'not'
+[13:30] TRUE         'true'
+[13:35] OR           'or'
+[13:38] IDENTIFIER   'a'
+[13:40] NEQ          '!='
+[13:43] IDENTIFIER   'b'
+[13:44] SEMICOLON    ';'
+[14:5] CHRIST       'Christ'
+[14:12] IDENTIFIER   'j'
+[14:13] COLON        ':'
+[14:15] BOOL         'bool'
+[14:20] ASSIGN       '='
+[14:22] IDENTIFIER   'a'
+[14:24] GTE          '>='
+[14:27] INT_LITERAL  '14'
+[14:30] EQ           '=='
+[14:33] IDENTIFIER   'b'
+[14:35] LTE          '<='
+[14:38] INT_LITERAL  '20'
+[14:40] SEMICOLON    ';'
+[15:1] RBRACE       '}'
+[16:1] EOF          ''
 
 AST 
 Program
@@ -91,6 +166,51 @@ Program
           Binary(>)
             Var(a)
             Literal(int: 10)
+      VarDecl(Christ e: bool)
+        Binary(or)
+          Literal(bool: true)
+          Binary(and)
+            Literal(bool: false)
+            Literal(bool: false)
+      VarDecl(Christ f: bool)
+        Binary(!=)
+          Binary(==)
+            Binary(+)
+              Literal(int: 1)
+              Literal(int: 2)
+            Literal(int: 3)
+          Literal(bool: false)
+      VarDecl(Christ g: int)
+        Binary(+)
+          Binary(*)
+            Unary(-)
+              Var(a)
+            Literal(int: 2)
+          Binary(/)
+            Binary(/)
+              Literal(int: 20)
+              Literal(int: 3)
+            Literal(int: 2)
+      VarDecl(Christ h: int)
+        Unary(-)
+          Unary(-)
+            Literal(int: 5)
+      VarDecl(Christ i: bool)
+        Binary(or)
+          Unary(not)
+            Unary(not)
+              Literal(bool: true)
+          Binary(!=)
+            Var(a)
+            Var(b)
+      VarDecl(Christ j: bool)
+        Binary(==)
+          Binary(>=)
+            Var(a)
+            Literal(int: 14)
+          Binary(<=)
+            Var(b)
+            Literal(int: 20)
 
  SYMBOL TABLE (GLOBALS) 
 {Jesus=character, Cana=location, MathCheck=scene}
@@ -100,6 +220,12 @@ a -> int (scope=1, binding=1, ir=a$1$1)
 b -> int (scope=1, binding=2, ir=b$1$2)
 c -> int (scope=1, binding=3, ir=c$1$3)
 d -> bool (scope=1, binding=4, ir=d$1$4)
+e -> bool (scope=1, binding=5, ir=e$1$5)
+f -> bool (scope=1, binding=6, ir=f$1$6)
+g -> int (scope=1, binding=7, ir=g$1$7)
+h -> int (scope=1, binding=8, ir=h$1$8)
+i -> bool (scope=1, binding=9, ir=i$1$9)
+j -> bool (scope=1, binding=10, ir=j$1$10)
 
 ANNOTATED AST
 Program
@@ -132,6 +258,51 @@ Program
           Binary(>) : bool
             Var(a) : int -> a$1$1
             Literal(int: 10) : int
+      VarDecl(Christ e: bool)
+        Binary(or) : bool
+          Literal(bool: true) : bool
+          Binary(and) : bool
+            Literal(bool: false) : bool
+            Literal(bool: false) : bool
+      VarDecl(Christ f: bool)
+        Binary(!=) : bool
+          Binary(==) : bool
+            Binary(+) : int
+              Literal(int: 1) : int
+              Literal(int: 2) : int
+            Literal(int: 3) : int
+          Literal(bool: false) : bool
+      VarDecl(Christ g: int)
+        Binary(+) : int
+          Binary(*) : int
+            Unary(-) : int
+              Var(a) : int -> a$1$1
+            Literal(int: 2) : int
+          Binary(/) : int
+            Binary(/) : int
+              Literal(int: 20) : int
+              Literal(int: 3) : int
+            Literal(int: 2) : int
+      VarDecl(Christ h: int)
+        Unary(-) : int
+          Unary(-) : int
+            Literal(int: 5) : int
+      VarDecl(Christ i: bool)
+        Binary(or) : bool
+          Unary(not) : bool
+            Unary(not) : bool
+              Literal(bool: true) : bool
+          Binary(!=) : bool
+            Var(a) : int -> a$1$1
+            Var(b) : int -> b$1$2
+      VarDecl(Christ j: bool)
+        Binary(==) : bool
+          Binary(>=) : bool
+            Var(a) : int -> a$1$1
+            Literal(int: 14) : int
+          Binary(<=) : bool
+            Var(b) : int -> b$1$2
+            Literal(int: 20) : int
 
 THREE-ADDRESS CODE (IR) 
 DECLARE_CHARACTER Jesus
@@ -149,5 +320,31 @@ t1 = a$1$1 > 10
 t2 = t0 and t1
 DECL d$1$4 : bool
 d$1$4 = t2
+t3 = false and false
+t4 = true or t3
+DECL e$1$5 : bool
+e$1$5 = t4
+t5 = 3 == 3
+t6 = t5 != false
+DECL f$1$6 : bool
+f$1$6 = t6
+t7 = - a$1$1
+t8 = t7 * 2
+t9 = t8 + 3
+DECL g$1$7 : int
+g$1$7 = t9
+DECL h$1$8 : int
+h$1$8 = 5
+t10 = not true
+t11 = not t10
+t12 = a$1$1 != b$1$2
+t13 = t11 or t12
+DECL i$1$9 : bool
+i$1$9 = t13
+t14 = a$1$1 >= 14
+t15 = b$1$2 <= 20
+t16 = t14 == t15
+DECL j$1$10 : bool
+j$1$10 = t16
 SCOPE_EXIT
 SCENE_END MathCheck

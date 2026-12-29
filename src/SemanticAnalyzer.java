@@ -103,9 +103,8 @@ public class SemanticAnalyzer {
                 error(r.line(), r.col(), "repeat count must be of type int, got " + countType);
             } else {
                 ConstResult count = evalConstResult(r.count());
-                if (count.kind == ConstKind.OVERFLOW) {
-                    error(r.line(), r.col(), "Integer overflow in repeat count");
-                } else if (count.kind == ConstKind.VALUE && count.value < 0) {
+                // Overflow has already been reported at the operator that caused it.
+                if (count.kind == ConstKind.VALUE && count.value < 0) {
                     error(r.line(), r.col(), "repeat count cannot be negative (evaluates to " + count.value + ")");
                 }
             }
@@ -147,7 +146,7 @@ public class SemanticAnalyzer {
             if (u.op().equals("-")) {
                 if (t.equals("int")) {
                     type = "int";
-                    if (evalConstResult(u).kind == ConstKind.OVERFLOW) {
+                    if (evalConstResult(u).kind == ConstKind.OVERFLOW && !alreadyFaulty(u.operand())) {
                         error(u.line(), u.col(), "Integer overflow in constant expression");
                     }
                 }
@@ -165,7 +164,9 @@ public class SemanticAnalyzer {
                         if (lt.equals("int") && rt.equals("int")) {
                             type = "int";
                             ConstResult constResult = evalConstResult(b);
-                            if (constResult.kind == ConstKind.OVERFLOW) {
+                            if (alreadyFaulty(b.left()) || alreadyFaulty(b.right())) {
+                                // Reported where it happened; do not report it again.
+                            } else if (constResult.kind == ConstKind.OVERFLOW) {
                                 error(b.line(), b.col(), "Integer overflow in constant expression");
                             } else if (constResult.kind == ConstKind.DIVIDE_BY_ZERO) {
                                 error(b.line(), b.col(), "Compile-time division by zero");
@@ -190,6 +191,12 @@ public class SemanticAnalyzer {
         }
         exprTypes.put(expr, type);
         return type;
+    }
+
+    /** True if a constant fault lies inside this operand, so it is already reported. */
+    private boolean alreadyFaulty(ASTNode.Expr e) {
+        ConstKind kind = evalConstResult(e).kind;
+        return kind == ConstKind.OVERFLOW || kind == ConstKind.DIVIDE_BY_ZERO;
     }
 
     /** Suggests only names of the kind that is valid at this point. */

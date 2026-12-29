@@ -1,0 +1,1 @@
+[SEMANTIC ERROR] Line 5, Col 5: Variable 'x' cannot share a name with a global declaration

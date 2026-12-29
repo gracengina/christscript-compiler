@@ -1,0 +1,2 @@
+[SEMANTIC ERROR] Line 5, Col 39: Integer overflow in constant expression
+[SEMANTIC ERROR] Line 6, Col 41: Integer overflow in constant expression

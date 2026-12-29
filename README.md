@@ -26,7 +26,7 @@ The pipeline reports the token stream, AST, globals, local bindings, annotated A
 powershell -ExecutionPolicy Bypass -File run_tests.ps1
 ```
 
-The script compiles the sources and records valid and invalid test output under `test-results/`. Tab characters contribute one source column. Eager Boolean evaluation is used consistently. Integer arithmetic uses signed 32-bit values; overflow and constant division by zero are rejected by the semantic analyser.
+The script compiles the sources and records all test output under `test-results/`. An invalid test passes only when its diagnostics match `tests/expected/` exactly. Tab characters contribute one source column. Eager Boolean evaluation is used consistently. Integer arithmetic uses signed 32-bit values; overflow and constant division by zero are rejected by the semantic analyser.
 
 ## Original Improvement: Name Suggestions
 

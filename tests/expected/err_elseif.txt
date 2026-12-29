@@ -1,0 +1,1 @@
+[SYNTAX ERROR] Line 8, Col 12: Expected '{'

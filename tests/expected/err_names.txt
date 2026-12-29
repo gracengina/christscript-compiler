@@ -1,0 +1,3 @@
+[SEMANTIC ERROR] Line 6, Col 5: Variable 'a' is already declared in this scope
+[SEMANTIC ERROR] Line 7, Col 5: Undeclared character 'Nazareth' in speak statement
+[SEMANTIC ERROR] Line 8, Col 5: Undeclared location 'Mary' in move statement
