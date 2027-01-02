@@ -61,3 +61,4 @@ Program
           Literal(int: 10)
           Var(zero)
 [SEMANTIC ERROR] Line 6, Col 29: Compile-time division by zero
+Symbol table, annotated AST and IR skipped because of semantic errors.

@@ -1,0 +1,2 @@
+[SYNTAX ERROR] Line 4, Col 1: Expected '}' to close block
+[SYNTAX ERROR] Line 5, Col 19: Expected expression, found ';'

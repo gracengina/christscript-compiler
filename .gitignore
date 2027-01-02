@@ -2,3 +2,5 @@ build/
 test-results/build/
 *.class
 .DS_Store
+~$*
+build/

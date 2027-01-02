@@ -33,12 +33,15 @@ $invalidTests = @(
     "err_overflow",
     "err_division",
     "err_repeat",
-    "err_suggest"
+    "err_suggest",
+    "err_missing_at",
+    "err_unclosed_scene",
+    "err_missing_brace"
 )
 
 # Runs one program, saves all of its output and returns the exit code and output lines.
 function Invoke-Test($name) {
-    $lines = @(& java -cp build Main "tests/$name.cs" 2>&1 | ForEach-Object { "$_" })
+    $lines = @(& java -cp build Main --tokens --ast --symbols --annotated --ir "tests/$name.cs" 2>&1 | ForEach-Object { "$_" })
     $code = $LASTEXITCODE
     [System.IO.File]::WriteAllLines("$PSScriptRoot/test-results/$name.txt", [string[]]$lines)
     return @{ Code = $code; Lines = $lines }

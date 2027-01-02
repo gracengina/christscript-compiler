@@ -39,3 +39,4 @@ Program
           Var(x)
           Literal(int: 1)
 [SEMANTIC ERROR] Line 5, Col 5: Variable 'x' cannot share a name with a global declaration
+Symbol table, annotated AST and IR skipped because of semantic errors.

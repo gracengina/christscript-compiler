@@ -3,6 +3,7 @@ import java.util.*;
 public class Parser {
     private final List<Token> tokens;
     private int current = 0;
+    private int blockDepth = 0; // number of blocks currently open
     public final List<String> errors = new ArrayList<>();
 
     private static class ParseError extends RuntimeException {
@@ -18,18 +19,20 @@ public class Parser {
         List<ASTNode.SceneDecl> scenes = new ArrayList<>();
 
         while (check(TokenType.CHARACTER) || check(TokenType.LOCATION)) {
+            int declStart = current;
             Token kw = advance();
             try {
                 Token name = consume(TokenType.IDENTIFIER, "Expected identifier after '" + kw.lexeme + "'");
                 consume(TokenType.SEMICOLON, "Expected ';' after global declaration");
                 globals.add(new ASTNode.GlobalDecl(kw.lexeme, name.lexeme, kw.line, kw.column));
-            } catch (ParseError e) { synchronizeTopLevel(); }
+            } catch (ParseError e) { synchronizeTopLevel(declStart); }
         }
 
         while (!isAtEnd()) {
+            int declStart = current;
             try {
                 scenes.add(parseScene());
-            } catch (ParseError e) { synchronizeTopLevel(); }
+            } catch (ParseError e) { synchronizeTopLevel(declStart); }
         }
 
         if (scenes.isEmpty() && errors.isEmpty()) {
@@ -50,15 +53,30 @@ public class Parser {
     }
 
     private ASTNode.Block parseBlock() {
-        Token open = consume(TokenType.LBRACE, "Expected '{'");
-        List<ASTNode.Stmt> stmts = new ArrayList<>();
-        while (!check(TokenType.RBRACE) && !isAtEnd()) {
-            try {
-                stmts.add(parseStatement());
-            } catch (ParseError e) { synchronize(); }
+        Token open;
+        if (check(TokenType.LBRACE)) {
+            open = advance();
+        } else if (blockDepth > 0 && unmatchedClosers(true) > blockDepth) {
+            // There is a spare '}' ahead, so only the '{' was forgotten.
+            open = peek();
+            error(open, "Expected '{'");
+        } else {
+            throw error(peek(), "Expected '{'");
         }
-        consume(TokenType.RBRACE, "Expected '}' to close block");
-        return new ASTNode.Block(stmts, open.line, open.column);
+
+        blockDepth++;
+        try {
+            List<ASTNode.Stmt> stmts = new ArrayList<>();
+            while (!check(TokenType.RBRACE) && !isAtEnd() && !atUnclosedScene()) {
+                try {
+                    stmts.add(parseStatement());
+                } catch (ParseError e) { synchronize(); }
+            }
+            consume(TokenType.RBRACE, "Expected '}' to close block");
+            return new ASTNode.Block(stmts, open.line, open.column);
+        } finally {
+            blockDepth--;
+        }
     }
 
     private ASTNode.Stmt parseStatement() {
@@ -221,16 +239,38 @@ public class Parser {
         return new ParseError();
     }
 
-private void synchronizeTopLevel() {
-        if (isAtEnd()) return;
-        advance(); // always make progress, even on stray '}'
-        while (!isAtEnd()) {
-            if (previous().type == TokenType.SEMICOLON) return;
-            switch (peek().type) {
-                case CHARACTER, LOCATION, SCENE -> { return; }
-                default -> advance();
+    private boolean isTopLevelStart() {
+        return check(TokenType.CHARACTER) || check(TokenType.LOCATION) || check(TokenType.SCENE);
+    }
+
+    /** Counts the '}' tokens ahead that have no '{' ahead to match them. */
+    private int unmatchedClosers(boolean stopAtTopLevel) {
+        int nested = 0, unmatched = 0;
+        for (int i = current; i < tokens.size(); i++) {
+            TokenType type = tokens.get(i).type;
+            if (stopAtTopLevel && (type == TokenType.CHARACTER
+                    || type == TokenType.LOCATION || type == TokenType.SCENE)) break;
+            if (type == TokenType.LBRACE) nested++;
+            if (type == TokenType.RBRACE) {
+                if (nested > 0) nested--;
+                else unmatched++;
             }
         }
+        return unmatched;
+    }
+
+    /**
+     * True at a 'scene' that shows an earlier '}' is missing. A scene that is
+     * merely nested still has the enclosing block's '}' somewhere after it.
+     */
+    private boolean atUnclosedScene() {
+        return check(TokenType.SCENE) && unmatchedClosers(false) == 0;
+    }
+
+    // Skips to the next declaration. A ';' may be inside a broken scene's body.
+    private void synchronizeTopLevel(int declStart) {
+        if (current == declStart) advance(); // always make progress, even on stray '}'
+        while (!isAtEnd() && !isTopLevelStart()) advance();
     }
 
     /**
@@ -239,14 +279,14 @@ private void synchronizeTopLevel() {
      * mistaken for the end of the enclosing block.
      */
     private void synchronize() {
-        if (isAtEnd()) return;
+        if (isAtEnd() || atUnclosedScene()) return;
         switch (peek().type) {
             // Already at the next statement or the end of the block.
             case CHRIST, SPEAK, MOVE, IF, REPEAT, RBRACE -> { return; }
             default -> { }
         }
         if (!check(TokenType.LBRACE)) advance(); // always make progress
-        while (!isAtEnd()) {
+        while (!isAtEnd() && !atUnclosedScene()) {
             if (check(TokenType.LBRACE)) {
                 skipBlock();
                 if (match(TokenType.ELSE)) continue; // its else block goes too
@@ -266,6 +306,6 @@ private void synchronizeTopLevel() {
             TokenType type = advance().type;
             if (type == TokenType.LBRACE) depth++;
             if (type == TokenType.RBRACE) depth--;
-        } while (depth > 0 && !isAtEnd());
+        } while (depth > 0 && !isAtEnd() && !atUnclosedScene());
     }
 }

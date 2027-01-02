@@ -66,3 +66,4 @@ Program
 [SEMANTIC ERROR] Line 6, Col 5: Undeclared character 'Unknown' in speak statement
 [SEMANTIC ERROR] Line 6, Col 5: speak message must be of type text, got int
 [SEMANTIC ERROR] Line 7, Col 5: repeat count cannot be negative (evaluates to -3)
+Symbol table, annotated AST and IR skipped because of semantic errors.

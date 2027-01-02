@@ -47,3 +47,4 @@ Program
             Speak(C)
               Literal(text: This block is skipped.)
 [SEMANTIC ERROR] Line 5, Col 5: repeat count cannot be negative (evaluates to -1)
+Symbol table, annotated AST and IR skipped because of semantic errors.

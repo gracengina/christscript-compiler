@@ -1,4 +1,4 @@
 ChristScript Compiler Test Summary
 Valid tests: 5
-Invalid tests: 18
+Invalid tests: 21
 Result: PASS

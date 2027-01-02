@@ -90,3 +90,4 @@ Program
         Var(inner)
 [SEMANTIC ERROR] Line 12, Col 17: Undeclared variable 'deepest'
 [SEMANTIC ERROR] Line 14, Col 13: Undeclared variable 'inner'
+Symbol table, annotated AST and IR skipped because of semantic errors.
